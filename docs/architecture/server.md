@@ -65,9 +65,10 @@ apps/server/src/
 `index.ts`:
 1. `http/https.globalAgent` → `keepAlive` (soğuk TLS el sıkışması analiz gecikmesinin en büyük tek kalemiydi).
 2. `loadConfig()`; hata → süreç açılmaz.
-3. **Prod kontrolü:** `NODE_ENV=production` iken `DELTAG_API_KEYS` (en az bir statik anahtar) **ya da**
-   `X402_ENABLED`+`X402_PAY_TO` yoksa hata verir. Yani yalnızca "üretilmiş anahtarlarla" çalışan bir prod
-   deploy'u için de en az bir statik anahtar gerekir.
+3. **Prod kontrolü** (`productionAuthProblem`, `config/index.ts`): `NODE_ENV=production` iken `DELTAG_API_KEYS`
+   (statik anahtar), açık anahtar üretimi (`BARET_KEY_ISSUANCE` sonucu açık) **ya da** `X402_ENABLED`+`X402_PAY_TO`
+   yoksa hata verir. Mainnet sunucusu yalnız üretilmiş anahtarlarla çalışır (`render.yaml` `baret-api-mainnet`);
+   kilit: `test/production-auth.test.ts`.
 4. `buildApp(config)`, `SIGTERM/SIGINT` → `app.close()` (anahtar deposu son sayaçlarını diske yazar), `listen(0.0.0.0:PORT)`.
 
 `app.ts` sırayla: `KeyStore` + limiter'lar → CORS hook → `x-request-id` (`onSend`) → IP rate limit → RPC adapter

@@ -1,6 +1,6 @@
 import http from "node:http";
 import https from "node:https";
-import { loadConfig } from "./config/index.js";
+import { loadConfig, productionAuthProblem } from "./config/index.js";
 import { buildApp } from "./app.js";
 
 // The Horizon + Soroban RPC clients (both axios-based) default to Node's
@@ -16,15 +16,8 @@ https.globalAgent = new https.Agent({ keepAlive: true, maxSockets: 50 });
 
 const config = loadConfig();
 
-if (config.nodeEnv === "production") {
-  const hasKeys = config.apiKeys.length > 0;
-  const hasX402 = config.x402.enabled && config.x402.payTo.length > 0;
-  if (!hasKeys && !hasX402) {
-    throw new Error(
-      "Production requires DELTAG_API_KEYS and/or X402_ENABLED with X402_PAY_TO",
-    );
-  }
-}
+const authProblem = productionAuthProblem(config);
+if (authProblem) throw new Error(authProblem);
 
 const app = await buildApp(config);
 
