@@ -52,12 +52,12 @@ Source of truth: `apps/extension/manifest.config.ts` (crxjs `defineManifest`, on
 | Background | Chrome `service_worker` (module); Firefox `background.scripts` (module, needs Firefox ≥ 128) |
 | Content script | `src/content/index.ts`, `<all_urls>`, `document_start`, `all_frames: false` (default isolated world) |
 | Web-accessible | `inpage.js`, `assets/*` (the inpage entry has a **stable filename** so the content script can inject it; hashed chunks need the wildcard) |
-| Permissions | `storage`, `alarms` (declared, currently **unused**), `notifications`, `windows` (opens the sign popup window) |
-| Host permissions | Horizon + Soroban RPC (testnet and pubnet), friendbot, `x402.org`, `http://localhost:8080/*` |
+| Permissions | `storage`, `notifications`, `windows` (opens the sign popup window). `alarms` was dropped for store review (SOW2): nothing used it. Justification per permission: [`store-submission.md`](./store-submission.md) |
+| Host permissions | Horizon + Soroban RPC (testnet and pubnet), friendbot, and the analyze server: `https://baret-stellar.onrender.com/*` in store builds (`chrome`/`firefox` modes; the mainnet analyze host is not requested because the UI only creates testnet wallets), `http://localhost:8080/*` only in the `development` (vite dev) build. The unused `x402.org` entries were removed |
 | CSP (extension pages) | `script-src 'self'; object-src 'self';` |
-| Firefox extra | `browser_specific_settings.gecko.id = baret@baret.dev`, `strict_min_version 128.0` |
+| Firefox extra | `browser_specific_settings.gecko.id = baret@baret.dev`, `strict_min_version 128.0`, `data_collection_permissions.required = ["financialAndPaymentInfo"]` (the transaction and public address go to the analyze server; AMO requires the declaration for new add-ons since 2025-11-03) |
 
-Note: the hosted analyze server (`https://baret-stellar.onrender.com`) is **not** in `host_permissions`; the packaged build reaches it through the server's CORS headers (`apps/server/src/api/cors.ts`).
+Note: the analyze server and SEP-1 `stellar.toml` hosts also answer with CORS headers (`apps/server/src/api/cors.ts`), so anchor tomls on other domains are fetched without a host permission.
 
 Build (`apps/extension/vite.config.ts`): React plugin + `vite-plugin-node-polyfills` (`buffer`, `crypto`) + `@crxjs/vite-plugin`. Extra rollup entry `inpage` → `inpage.js`. Output `dist/` (Chrome) and `dist-firefox/`.
 
@@ -97,7 +97,7 @@ src/background/
 ### 3.2 Service-worker lifecycle (MV3)
 
 The worker is not persistent. Module-level state (decrypted seed, sub-key cache, cached passphrase, pending sign queue, attempt-limiter counters, the 8-second monitor loop) **dies with the worker**. On the next wake `bootstrap()` rehydrates only
-non-secret state from the keystore and sets the phase to `locked`, so a suspended worker means the user must unlock again. This is deliberate: key material must not be persisted just to survive worker restarts. There is no keep-alive alarm (`alarms` is declared but unused).
+non-secret state from the keystore and sets the phase to `locked`, so a suspended worker means the user must unlock again. This is deliberate: key material must not be persisted just to survive worker restarts. There is no keep-alive alarm (the `alarms` permission is not requested).
 
 ### 3.3 State machine
 
@@ -216,8 +216,8 @@ silent trust it can't attribute. Never call `indexedDB.open()` with another vers
 
 ## 9. Analyze client and policy
 
-`baret/analyze-client.ts` posts `{ network, transactionXdr, userWallet: authority G…, policy }` to `<base>/v1/analyze` (base: `https://baret-stellar.onrender.com` in packaged builds, `http://localhost:8080` in dev), 45 s timeout (Render free cold start ≈ 32 s when measured), and normalises the
-response to `allow | advisory | block`. It never throws: an unreachable server yields an `offline` advisory with the finding `ANALYZE_UNREACHABLE`. In that state the sign screen shows a **Retry** button and does not offer a one-click Sign: signing without a check needs the same 1.5 s press-and-hold as a Blocked override (`popup/SignRequest.tsx`). While the first analysis is slow the screen says the analyzer is waking up after 6 s. `ws.connect` also fires `warmUpAnalyzer()` (a `GET /health`, at most once per 5 minutes, failures ignored) so the hosted server is usually awake by the first sign prompt. Automatic x402 payments do not call the analyzer at all (see `LIMITATIONS.md`). The API key is hard-coded to the public demo key in `messaging/handlers.ts`. The server's `attestation` field is ignored (no client-side verification yet).
+`baret/analyze-client.ts` posts `{ network, transactionXdr, userWallet: authority G…, policy }` to `<base>/v1/analyze`. The base follows the request's network (`ANALYZE_BASE_URLS`): `https://baret-stellar.onrender.com` for testnet and `https://baret-api-mainnet.onrender.com` for pubnet in packaged builds, `http://localhost:8080` for both in dev. Each server is bound to one network. The UI has no network switch (onboarding always creates a testnet wallet, and no screen calls `network.set`), so in practice only the testnet path runs; the pubnet path is ready for when mainnet is offered, which also needs the mainnet host in `host_permissions`, 45 s timeout (Render free cold start ≈ 32 s when measured), and normalises the
+response to `allow | advisory | block`. It never throws: an unreachable server yields an `offline` advisory with the finding `ANALYZE_UNREACHABLE`. In that state the sign screen shows a **Retry** button and does not offer a one-click Sign: signing without a check needs the same 1.5 s press-and-hold as a Blocked override (`popup/SignRequest.tsx`). While the first analysis is slow the screen says the analyzer is waking up after 6 s. `ws.connect` also fires `warmUpAnalyzer({ network })` (a `GET /health` to that network's server, at most once per 5 minutes per server, failures ignored) so the hosted server is usually awake by the first sign prompt. Automatic x402 payments do not call the analyzer at all (see `LIMITATIONS.md`). The API key comes from `baret/analyze-key.ts`: testnet uses the public demo key; the mainnet server has none, so on first pubnet use the extension creates its own with `POST /v1/keys` (name `baret-extension`), keeps it in `storage.local` (`baret.analyzeKey.pubnet.v1`, `analyze-key-storage.ts`) and, on a 401, drops it and retries once with a new one. If no key can be issued the call ends as the `offline` advisory above. That key is an anonymous, rate-limited API key, not a wallet secret. The server's `attestation` field is ignored (no client-side verification yet).
 
 **SEP-10 challenges are decided before the server is asked.** `tx.analyzeRequest` first runs `sep/sep10-challenge.ts` on transaction payloads. A SEP-10 login challenge (sequence 0, first operation `manage_data("<domain> auth")` sourced from the logging-in account) looks like a harmless `manage_data` transaction to the analyze server, and so does a forged one carrying a payment or `account_merge`; the recognizer separates them. Anything challenge-shaped (an `… auth` first operation, or sequence 0) never reaches the server:
 

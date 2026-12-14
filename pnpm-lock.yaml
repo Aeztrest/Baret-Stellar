@@ -20,8 +20,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@stellar/stellar-sdk':
-        specifier: ^16.0.1
-        version: 16.2.0
+        specifier: ^16.4.1
+        version: 16.4.1
       bip39:
         specifier: ^3.1.0
         version: 3.1.0
@@ -36,10 +36,10 @@ importers:
         version: 0.468.0(react@18.3.1)
       passkey-kit:
         specifier: ^0.14.0
-        version: 0.14.0(@stellar/stellar-sdk@16.2.0)
+        version: 0.14.0(@stellar/stellar-sdk@16.4.1)
       passkey-kit-sdk:
         specifier: ^0.8.0
-        version: 0.8.0(@stellar/stellar-sdk@16.2.0)
+        version: 0.8.0(@stellar/stellar-sdk@16.4.1)
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -114,14 +114,14 @@ importers:
         specifier: 10.3.0
         version: 10.3.0
       '@stellar/stellar-sdk':
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^16.4.1
+        version: 16.4.1
       '@x402/core':
-        specifier: ~2.14.0
-        version: 2.14.0
+        specifier: ~2.31.0
+        version: 2.31.0
       '@x402/stellar':
-        specifier: ~2.14.0
-        version: 2.14.0
+        specifier: ~2.31.0
+        version: 2.31.0
       dotenv:
         specifier: ^16.4.7
         version: 16.6.1
@@ -166,8 +166,11 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       '@stellar/stellar-sdk':
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^16.4.1
+        version: 16.4.1
+      '@vercel/analytics':
+        specifier: ^2.0.1
+        version: 2.0.1(react@18.3.1)
       framer-motion:
         specifier: ^11.15.0
         version: 11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -230,8 +233,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/baret-adapter
       '@stellar/stellar-sdk':
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^16.4.1
+        version: 16.4.1
       framer-motion:
         specifier: ^11.15.0
         version: 11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -288,8 +291,8 @@ importers:
   packages/agent-guard:
     dependencies:
       '@stellar/stellar-sdk':
-        specifier: ^16.2.0
-        version: 16.2.0
+        specifier: ^16.4.1
+        version: 16.4.1
     devDependencies:
       '@stellar-thorn/swig-guard':
         specifier: workspace:*
@@ -299,10 +302,10 @@ importers:
         version: 25.9.1
       passkey-kit:
         specifier: ^0.14.0
-        version: 0.14.0(@stellar/stellar-sdk@16.2.0)
+        version: 0.14.0(@stellar/stellar-sdk@16.4.1)
       passkey-kit-sdk:
         specifier: ^0.8.0
-        version: 0.8.0(@stellar/stellar-sdk@16.2.0)
+        version: 0.8.0(@stellar/stellar-sdk@16.4.1)
       tsup:
         specifier: ^8
         version: 8.5.1(jiti@1.21.7)(postcss@8.5.15)(tsx@4.22.4)(typescript@5.9.3)
@@ -319,8 +322,8 @@ importers:
   packages/baret-adapter:
     devDependencies:
       '@stellar/stellar-sdk':
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^16.4.1
+        version: 16.4.1
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
@@ -358,8 +361,8 @@ importers:
   packages/swig-guard:
     devDependencies:
       '@stellar/stellar-sdk':
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^16.4.1
+        version: 16.4.1
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
@@ -1824,18 +1827,8 @@ packages:
     engines: {node: '>=20.0.0'}
     deprecated: This package is now rolled into @stellar/stellar-sdk. Please use @stellar/stellar-sdk to continue receiving updates and support.
 
-  '@stellar/stellar-base@15.0.0':
-    resolution: {integrity: sha512-XQhxUr9BYiEcFcgc4oWcCMR9QJCny/GmmGsuwPKf/ieIcOeb5149KLHYx9mJCA0ea8QbucR2/GzV58QbXOTxQA==}
-    engines: {node: '>=20.0.0'}
-    deprecated: This package is now rolled into @stellar/stellar-sdk. Please use @stellar/stellar-sdk to continue receiving updates and support.
-
   '@stellar/stellar-sdk@14.6.1':
     resolution: {integrity: sha512-A1rQWDLdUasXkMXnYSuhgep+3ZZzyuXJKdt5/KAIc0gkmSp906HTvUpbT4pu+bVr41tu0+J4Ugz9J4BQAGGytg==}
-    engines: {node: '>=20.0.0'}
-    hasBin: true
-
-  '@stellar/stellar-sdk@15.1.0':
-    resolution: {integrity: sha512-GsJUcWx2yboVzYdhTe/LHS3V1wVLSHkUkglC5bBoYWGJt31vzIhbSGno60NP9CdCTNkLJdnrsLJ63oA58Zvh5A==}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -1844,8 +1837,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@stellar/stellar-sdk@16.2.0':
-    resolution: {integrity: sha512-FV/Rm11QvrFzR5X9fIfb6Pg30KyYyrRkNezELGFmYDAYrzoPTjqo7vklnEPd2HEontzjJmZizWk8CjyIh5vp0w==}
+  '@stellar/stellar-sdk@16.4.1':
+    resolution: {integrity: sha512-0kT+ShOUE6dc0smLEsajuizss1hvlGDsCooM88FqgxNOCKpY8IuQPzCs75RNKMSMITz+dX7KZ5qGhQ2EWGMTTg==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -1899,6 +1892,35 @@ packages:
   '@types/webextension-polyfill@0.12.5':
     resolution: {integrity: sha512-uKSAv6LgcVdINmxXMKBuVIcg/2m5JZugoZO8x20g7j2bXJkPIl/lVGQcDlbV+aXAiTyXT2RA5U5mI4IGCDMQeg==}
 
+  '@vercel/analytics@2.0.1':
+    resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
+    peerDependencies:
+      '@remix-run/react': ^2
+      '@sveltejs/kit': ^1 || ^2
+      next: '>= 13'
+      nuxt: '>= 3'
+      react: ^18 || ^19 || ^19.0.0-rc
+      svelte: '>= 4'
+      vue: ^3
+      vue-router: ^4
+    peerDependenciesMeta:
+      '@remix-run/react':
+        optional: true
+      '@sveltejs/kit':
+        optional: true
+      next:
+        optional: true
+      nuxt:
+        optional: true
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
+      vue-router:
+        optional: true
+
   '@vitejs/plugin-react@4.7.0':
     resolution: {integrity: sha512-gUu9hwfWvvEDBBmgtAowQCojwZmJ5mcLn3aufeCsitijs3+f2NsrPtlAWIR6OPiqljl96GVCUbLe0HyqIpVaoA==}
     engines: {node: ^14.18.0 || >=16.0.0}
@@ -1937,11 +1959,12 @@ packages:
   '@webcomponents/custom-elements@1.6.0':
     resolution: {integrity: sha512-CqTpxOlUCPWRNUPZDxT5v2NnHXA4oox612iUGnmTUGQFhZ1Gkj8kirtl/2wcF6MqX7+PqqicZzOCBKKfIn0dww==}
 
-  '@x402/core@2.14.0':
-    resolution: {integrity: sha512-+xTM6hfGduYvFcQ7QwKvCwommL6+zqzqmr5IuPojbt+RZjo4QUjSkHW+arMtPoIKRLxWAI+e6P4UJMMblwG+Dw==}
+  '@x402/core@2.31.0':
+    resolution: {integrity: sha512-7ToCOwHfftfFEERW5Mp6Fc5U1+JrtCLTkbQnEVsBl13IutltP9lWIBYi/J+zy8vQWaLUmACq8A2qywzdt/RRIQ==}
 
-  '@x402/stellar@2.14.0':
-    resolution: {integrity: sha512-k1nFP58A86hnfcqZT9ORDGHBbPHnUHdWRu3ov9Rp7fXrkxFIZRa3RrzcjP8UFowE4q2po0gPcZBUNfFJj7xoJA==}
+  '@x402/stellar@2.31.0':
+    resolution: {integrity: sha512-UCohyXXxTdcvnhU2YrELCMj0WATzgLwAZk2gAe3ewDA5pp0m1M+ndw/bJoHFvJ9vs/5WpKUOukKwwzhLxC5Pcg==}
+    engines: {node: '>=22.0.0'}
 
   abstract-logging@2.0.1:
     resolution: {integrity: sha512-2BjRTZxTPvheOvGbBslFSYOUkr+SjPtOnrLP33f+VIWLzezQpZcqVg7ja3L4dBXmzzgwT+a029jRx5PCi3JuiA==}
@@ -2018,14 +2041,14 @@ packages:
   avvio@9.2.0:
     resolution: {integrity: sha512-2t/sy01ArdHHE0vRH5Hsay+RtCZt3dLPji7W7/MMOCEgze5b7SNDC4j5H6FnVgPkI1MTNFGzHdHrVXDDl7QSSQ==}
 
-  axios@1.15.0:
-    resolution: {integrity: sha512-wWyJDlAatxk30ZJer+GeCWS209sA42X+N5jU2jy6oHTp7ufw8uzUTVFBX9+wTfAlhiJXGS0Bq7X6efruWjuK9Q==}
-
   axios@1.16.1:
     resolution: {integrity: sha512-caYkukvroVPO8KrzuJEb50Hm07KwfBZPEC3VeFHTsqWHvKTsy54hjJz9BS/cdaypROE2rH6xvm9mHX4fgWkr3A==}
 
   axios@1.18.0:
     resolution: {integrity: sha512-E32NzpYKp++W7XRe52rHiXV2ehxmh3wbdgO7MHeFM+vqxLBYHzt0ElkiImtOBxtOmyp0yoC8C6uESVV84Y2/hw==}
+
+  axios@1.20.0:
+    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
   base32.js@0.1.0:
     resolution: {integrity: sha512-n3TkB02ixgBOhTvANakDb4xaMXnYUVkNoRFJjQflcqMQhyEKxEHdj3E6N8t8sUQ0mjH/3/JxzlXuz3ul/J90pQ==}
@@ -2502,6 +2525,10 @@ packages:
 
   form-data@4.0.5:
     resolution: {integrity: sha512-8RipRLol37bNs2bhoV67fiTEvdTrbMUYcFTiy3+wuuOnUog2QBHCZWXDRijWQfAkhBj2Uf5UnVaiWwA5vdd82w==}
+    engines: {node: '>= 6'}
+
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
 
   fraction.js@5.3.4:
@@ -3274,6 +3301,10 @@ packages:
     resolution: {integrity: sha512-kCZr2V3ch9i00x8zXRhjUNVcjG9ijES5dDudkXvUVCT5QlJNQWElSJdZqyPemffHoLNUYwOcou0Fy+ojN0uHSQ==}
     engines: {node: '>= 18'}
 
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
+
   sonic-boom@4.2.1:
     resolution: {integrity: sha512-w6AxtubXa2wTXAUsZMMWERrsIRAdrK0Sc+FUytWvYAhBJLyuI4llrMIC1DtlNSdI99EI86KZum2MMq3EAZlF9Q==}
 
@@ -3651,6 +3682,9 @@ packages:
 
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -4740,15 +4774,6 @@ snapshots:
       buffer: 6.0.3
       sha.js: 2.4.12
 
-  '@stellar/stellar-base@15.0.0':
-    dependencies:
-      '@noble/curves': 1.9.7
-      '@stellar/js-xdr': 4.0.0
-      base32.js: 0.1.0
-      bignumber.js: 9.3.1
-      buffer: 6.0.3
-      sha.js: 2.4.12
-
   '@stellar/stellar-sdk@14.6.1':
     dependencies:
       '@stellar/stellar-base': 14.1.0
@@ -4763,20 +4788,6 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
-
-  '@stellar/stellar-sdk@15.1.0':
-    dependencies:
-      '@stellar/stellar-base': 15.0.0
-      axios: 1.15.0
-      bignumber.js: 9.3.1
-      commander: 14.0.3
-      eventsource: 2.0.2
-      feaxios: 0.0.23
-      randombytes: 2.1.0
-      toml: 3.0.0
-      urijs: 1.19.11
-    transitivePeerDependencies:
-      - debug
 
   '@stellar/stellar-sdk@16.0.0-rc.1':
     dependencies:
@@ -4796,19 +4807,19 @@ snapshots:
       - debug
       - supports-color
 
-  '@stellar/stellar-sdk@16.2.0':
+  '@stellar/stellar-sdk@16.4.1':
     dependencies:
       '@noble/ed25519': 3.1.0
       '@noble/hashes': 2.2.0
       '@stellar/js-xdr': 4.0.0
-      axios: 1.18.0
+      axios: 1.20.0
       base32.js: 0.1.0
       bignumber.js: 11.1.5
       buffer: 6.0.3
       commander: 14.0.3
       eventsource: 4.1.1
       feaxios: 0.0.23
-      smol-toml: 1.8.0
+      smol-toml: 1.9.1
       uint8array-extras: 1.5.0
     transitivePeerDependencies:
       - debug
@@ -4875,6 +4886,10 @@ snapshots:
 
   '@types/webextension-polyfill@0.12.5': {}
 
+  '@vercel/analytics@2.0.1(react@18.3.1)':
+    optionalDependencies:
+      react: 18.3.1
+
   '@vitejs/plugin-react@4.7.0(vite@6.4.3(@types/node@25.9.1)(jiti@1.21.7)(tsx@4.22.4))':
     dependencies:
       '@babel/core': 7.29.7
@@ -4937,14 +4952,14 @@ snapshots:
 
   '@webcomponents/custom-elements@1.6.0': {}
 
-  '@x402/core@2.14.0':
+  '@x402/core@2.31.0':
     dependencies:
-      zod: 3.25.76
+      zod: 4.6.7
 
-  '@x402/stellar@2.14.0':
+  '@x402/stellar@2.31.0':
     dependencies:
-      '@stellar/stellar-sdk': 14.6.1
-      '@x402/core': 2.14.0
+      '@stellar/stellar-sdk': 16.4.1
+      '@x402/core': 2.31.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -5031,14 +5046,6 @@ snapshots:
       '@fastify/error': 4.2.0
       fastq: 1.20.1
 
-  axios@1.15.0:
-    dependencies:
-      follow-redirects: 1.16.0
-      form-data: 4.0.5
-      proxy-from-env: 2.1.0
-    transitivePeerDependencies:
-      - debug
-
   axios@1.16.1:
     dependencies:
       follow-redirects: 1.16.0
@@ -5053,6 +5060,16 @@ snapshots:
     dependencies:
       follow-redirects: 1.16.0
       form-data: 4.0.5
+      https-proxy-agent: 5.0.1
+      proxy-from-env: 2.1.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+
+  axios@1.20.0:
+    dependencies:
+      follow-redirects: 1.16.0
+      form-data: 4.0.7
       https-proxy-agent: 5.0.1
       proxy-from-env: 2.1.0
     transitivePeerDependencies:
@@ -5678,6 +5695,14 @@ snapshots:
       hasown: 2.0.4
       mime-types: 2.1.35
 
+  form-data@4.0.7:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.4
+      mime-types: 2.1.35
+
   fraction.js@5.3.4: {}
 
   framer-motion@11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
@@ -6059,19 +6084,19 @@ snapshots:
       pbkdf2: 3.1.6
       safe-buffer: 5.2.1
 
-  passkey-kit-sdk@0.8.0(@stellar/stellar-sdk@16.2.0):
+  passkey-kit-sdk@0.8.0(@stellar/stellar-sdk@16.4.1):
     dependencies:
-      '@stellar/stellar-sdk': 16.2.0
+      '@stellar/stellar-sdk': 16.4.1
       buffer: 6.0.3
 
-  passkey-kit@0.14.0(@stellar/stellar-sdk@16.2.0):
+  passkey-kit@0.14.0(@stellar/stellar-sdk@16.4.1):
     dependencies:
       '@openzeppelin/relayer-plugin-channels': 0.20.0
       '@simplewebauthn/browser': 13.3.0
-      '@stellar/stellar-sdk': 16.2.0
+      '@stellar/stellar-sdk': 16.4.1
       base64url: 3.0.1
       buffer: 6.0.3
-      passkey-kit-sdk: 0.8.0(@stellar/stellar-sdk@16.2.0)
+      passkey-kit-sdk: 0.8.0(@stellar/stellar-sdk@16.4.1)
       sac-sdk: 0.4.3
     transitivePeerDependencies:
       - debug
@@ -6464,6 +6489,8 @@ snapshots:
   siginfo@2.0.0: {}
 
   smol-toml@1.8.0: {}
+
+  smol-toml@1.9.1: {}
 
   sonic-boom@4.2.1:
     dependencies:
@@ -6906,3 +6933,5 @@ snapshots:
   yocto-queue@0.1.0: {}
 
   zod@3.25.76: {}
+
+  zod@4.6.7: {}

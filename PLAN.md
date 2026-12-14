@@ -69,7 +69,7 @@ Ayrıntı: [`ARCHITECTURE.md`](./ARCHITECTURE.md) ve `docs/architecture/*`. Kıs
 | Sahte sayaçlar (Scrybe `ORACLE_STATS` "48,210", `RECENT_QUESTIONS`) | ✅ silindi (T1.1) | `apps/showcase/src/sites/scrybe/Scrybe.tsx` |
 | Eklenti analiz timeout'u 25 sn (Render cold start ≈ 30 sn) | ✅ 45 sn + ısıtma + Retry/basılı tutma (T1.2) | `apps/extension/src/background/baret/analyze-client.ts` |
 | Attestation eklentide/showcase'te doğrulanmıyor; canlıda kapalı | ⏳ | `docs/implementation-status.md` §1 |
-| Stellar SDK sürümleri | 🚫 ertelendi (T0.4) | eklenti `^16.0.1`, diğerleri `^15.1.0`; ihtiyacımız olan API iki majörde de aynı |
+| Stellar SDK sürümleri | ✅ SOW2 (2026-12-11) | Hepsi `^16.4.1` (protocol 30 ledger header'ını okuyan ilk 16.x); bkz. [`docs/release-notes-protocol-30.md`](./docs/release-notes-protocol-30.md) |
 | SEP-1/6/10 (anchor) kodu | 🟡 SEP-10 tanıyıcı + giriş, SEP-1 toml, SEP-6 `/info`, Options → Anchors var (T2.1, T2.2); yatırma/çekme, kayıtlar, çekme koruması ⏳ | `apps/extension/src/background/sep/` |
 | `spend_log` sınırsız `Vec` (kontrat) | ✅ v2'de sınırlı (T3.1, 2026-10-02); eklenti v2'de (T3.2, 2026-10-11) | `contracts/contracts/merchant-spend-policy/src/lib.rs` |
 | Varsayılan tavan 1 / 5 / **25** USDC | ✅ 0.5 / 2 / 5 (T1.6) | `apps/extension/src/background/x402/handlers.ts` |

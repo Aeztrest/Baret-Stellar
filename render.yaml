@@ -16,7 +16,7 @@ services:
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
-        value: "20"
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: LOG_LEVEL
@@ -48,3 +48,50 @@ services:
       # çıktısındaki (veya apps/server/.env'deki) X402_MERCHANT_SECRET.
       - key: X402_MERCHANT_SECRET
         sync: false
+
+  # ── Mainnet (pubnet) analysis server ─────────────────────────────────────
+  # Separate deployment bound to Stellar mainnet, for agent-guard on pubnet.
+  # Always-on paid plan (free instances sleep and lose their disk) with a
+  # persistent disk at BARET_DATA_DIR, so issued API keys and per-key counts
+  # survive restarts and deploys. The owner creates/pays for this service in
+  # the Render dashboard; nothing here deploys it by itself.
+  - type: web
+    name: baret-api-mainnet
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: corepack enable && corepack prepare pnpm@9.15.0 --activate && pnpm install --frozen-lockfile --prod=false && pnpm --filter @stellar-thorn/server build
+    startCommand: node apps/server/dist/index.js
+    healthCheckPath: /health
+    autoDeploy: false
+    disk:
+      name: baret-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: STELLAR_NETWORK
+        value: pubnet
+      - key: STELLAR_HORIZON_URL
+        value: https://horizon.stellar.org
+      # SDF runs no public mainnet Soroban RPC. Enter a provider URL in the
+      # dashboard (developers.stellar.org/docs/data/rpc/rpc-providers); it may
+      # carry an access token, so it is never written here.
+      - key: STELLAR_SOROBAN_RPC_URL
+        sync: false
+      - key: DELTAG_TRUST_PROXY
+        value: "true"
+      # No DELTAG_API_KEYS on purpose: the public demo key must not reach
+      # mainnet. Every request uses a key issued with POST /v1/keys, which is
+      # what makes per-key usage counts possible (keys-report script).
+      - key: BARET_DATA_DIR
+        value: /var/data
+      - key: BARET_KEY_ISSUANCE
+        value: open
+      - key: X402_ENABLED
+        value: "false"

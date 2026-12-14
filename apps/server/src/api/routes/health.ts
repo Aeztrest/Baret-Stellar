@@ -12,8 +12,10 @@ export function registerHealthRoutes(
   createRpc: () => StellarRpcAdapter,
   healthDeps?: HealthDeps,
 ) {
+  // `network` lets anyone check which Stellar network a hosted endpoint is
+  // bound to (testnet and mainnet run as separate deployments).
   app.get("/health", async (_req, reply: FastifyReply) => {
-    return reply.send({ status: "ok" });
+    return reply.send({ status: "ok", network: config.stellar.network });
   });
 
   app.get("/health/ready", async (req, reply: FastifyReply) => {

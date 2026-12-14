@@ -18,7 +18,7 @@
     "@stellar-thorn/ext-protocol": "workspace:*",
     "@stellar-thorn/swig-guard": "workspace:*",
     "@stellar-thorn/ui": "workspace:*",
-    "@stellar/stellar-sdk": "^16.0.1",
+    "@stellar/stellar-sdk": "^16.4.1",
     "bip39": "^3.1.0",
     "ed25519-hd-key": "^2.0.0",
     "framer-motion": "^11.15.0",

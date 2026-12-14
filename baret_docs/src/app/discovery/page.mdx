@@ -105,7 +105,7 @@ Every option the `policy` object understands, with descriptions, related finding
     The OpenAPI 3.0 description of this server, generated live (it reflects the server's own URL, network and settings). Cached for a minute.
   </Property>
   <Property name="GET /health" type="liveness">
-    `{ "status": "ok" }` as long as the process is up.
+    `{ "status": "ok", "network": "testnet" }` as long as the process is up. `network` is `testnet` or `pubnet`: the network this deployment is bound to.
   </Property>
   <Property name="GET /health/ready" type="readiness">
     Checks the Soroban RPC (and the x402 facilitator when enabled). `200` with `status: "ready"`, or `503` with `status: "degraded"` and per-check results.

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Ban, Bot, Check, ClipboardCopy, Download, KeyRound, ScanSearch, ShieldAlert, WifiOff } from "lucide-react";
 import { cn } from "@stellar-thorn/ui";
 import { PUBLIC_API_URL, type Meta } from "./api";
-import { buildAgentPrompt, estimateTokens } from "./agentPrompt";
+import { buildAgentPrompt, estimateTokens } from "./agent-prompt-text";
 import { maskKey } from "./snippets";
 import { CodeBlock, CopyButton, ghostButton, primaryButton, Tabs, useCopy } from "./ui";
 

@@ -1,0 +1,76 @@
+# Instawards SOW2: kapsam ve ilerleme
+
+> Stellar Türkiye Instawards ikinci SOW'unun (gönderim 2026-11-05, önerilen başlangıç 2026-11-10, chapter lead İrem Koçi) kodla karşılaştırılmış takibi.
+> Kaynak: SOW ve Customer Development Plan PDF'leri sahiptedir, repoda değildir. Birinci SOW: [`instawards-sow.md`](./instawards-sow.md).
+> Son güncelleme: 2026-12-14. Kod: PR #67 (`feat/sow2`).
+
+## Kapsam kararı
+
+- SOW2 bu repoda (`Baret-Stellar`) teslim edilir. SOW bu kodu adlandırıyor ve çok zincirli işi kapsam dışı sayıyor. SOW2'den sonra repo dondurulur.
+- **Yalnız SOW'daki işler.** Kapsam dışı (SOW §4.1) ve yapılmayanlar: kontrat denetimi, eklentideki on-chain limitlerin mainnet'e taşınması, yeni dedektör/itibar verisi, passkey ve ücret sponsorluğu, `apps/wallet` smart wallet, mevcut korumanın ötesinde SEP-6, diğer zincirler.
+- Eski isimler kalır (`@stellar-thorn/*`, `DELTAG_*`, `swig-guard`): yeniden adlandırmak yayımlanmış kullanıcıları bozar.
+
+## Durum
+
+| ID | İş | Kod | Kalan (kim) |
+|---|---|---|---|
+| TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası, liste metni, kontrol listesi | Showcase deploy; ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
+| TS.3 | Docs sitesi, kurulum rehberi, analytics | 🟡 kurulum rehberi ✅ | Analytics sağlayıcısı seçimi ve hesap (sahip), sonra ekleme; `baret_docs` yayını için hesap/proje (sahip) |
+| TS.4 | Barındırılan mainnet analizi | ✅ `render.yaml` servisi, `/health` ağı gösteriyor, fail-closed testi | Render'da servis + ödeme + `STELLAR_SOROBAN_RPC_URL` girişi, deploy (sahip) |
+| TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
+| TS.6 | `agent-guard` 0.2.0 | ✅ kod, CHANGELOG, README | Mainnet servisi canlı olduktan sonra `npm publish` (sahip, etkileşimli terminal) |
+| TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ şablonlar: [`pilot-templates.md`](./pilot-templates.md) | Kayıtlar, notlar, read-out (sahip) |
+
+## TS.1: protocol 30
+
+Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-30.md). Özet:
+
+- Kök neden doğrulandı: SDK < 16.4.0 / < 17.3.0, `getLatestLedger()` ve `getLedgers()`'ta `XDR Read Error: unknown StellarValueType member for value 3` veriyor. Simülasyon ve gönderim etkilenmiyor.
+- Bozulan akışlar: NovaSwap ve LaunchPad onay senaryoları, Scrybe/Cortex x402 ödemesi, eklentinin x402 ödemesi, agent-guard spend-policy ödemesi, haftalık `chain-check`. ClaimHub etkilenmedi (5 Kasım oturumu bu yüzden onunla yapıldı).
+- Seçim: her yerde `@stellar/stellar-sdk` ^16.4.1, `@x402/*` ~2.31.0, Node ≥ 22. 17.x'in XDR yeniden yazımı karar veren kodda sessiz davranış değişikliği riski taşıdığı için alınmadı.
+- Yükseltmenin ortaya çıkardığı hata: SDK 16'da boş alan `null` geliyor; hesap ele geçirme dedektörü her `setOptions`'ı "master key kaldırıldı" sayıyordu. Düzeltildi (`apps/server/src/risk/detectors/account.ts`).
+- Kontratlar ve mainnet kontratı değişmedi (`soroban-sdk` 30 dependabot dalı açık duruyor; gerek görülmedi).
+- Yerel ortamda bulunan bir sorun daha düzeltildi: macOS'ta `AgentPrompt.tsx` ile `agentPrompt.ts` büyük/küçük harf yüzünden çakışıyor, showcase typecheck'i kırıyordu; ikincisi `agent-prompt-text.ts` oldu.
+
+## TS.2: store
+
+- Manifest: kullanılmayan `alarms` izni ve `x402.org` host izinleri çıkarıldı; analiz sunucusu (`baret-stellar.onrender.com`) store build'inde izinli, `localhost` yalnız dev build'de. Açıklama "Stellar testnet wallet…" ile başlıyor. Firefox: `data_collection_permissions.required = ["financialAndPaymentInfo"]` (önceki `[]` AMO'nun yeni kurallarına uymuyordu).
+- Gizlilik politikası: showcase `/privacy` (`apps/showcase/src/pages/PrivacyPage.tsx`), footer'da link.
+- Gönderim adımları, izin gerekçeleri, liste metni: [`store-submission.md`](./store-submission.md). AMO, küçültülmüş kod yüzünden kaynak arşivi ister; komutu orada.
+- **Ağ (2026-12-14):** sahip önce mainnet'in açık kalmasını istedi, sonra "her şey SOW'a uygun olsun" dedi. SOW D1 eklentinin "açıkça testnet" etiketlenmesini, §4.1 de eklentinin denetime kadar testnet'te kalmasını söylüyor. Kontrolde arayüzde zaten ağ değiştirme olmadığı görüldü (kurulum hep testnet cüzdanı oluşturur). Sonuç: liste, manifest, `/install` ve `/privacy` testnet diyor; store build'i mainnet sunucu iznini istemiyor. Pubnet isteklerini mainnet sunucusuna yönlendiren ve anahtarı kendisi alan kod (`apps/extension/src/background/baret/analyze-key.ts`) birim testli altyapı olarak duruyor, kullanıcıya açık değil.
+
+## TS.3: docs, kurulum, analytics
+
+- Kurulum rehberi: `/install` tek sayfa. Store linkleri `InstallPage.tsx` → `STORE_LINKS`; dolunca store kurulumu öne geçer, geliştirici modu yedek kalır. Sayfa testnet uyarısını ve gizlilik linkini gösterir.
+- Analytics: Vercel Web Analytics (`apps/showcase/src/main.tsx`; çerezsiz, sorgu dizesi ve `#` kısmı gönderilmeden atılır). `/privacy` sağlayıcıyı adıyla yazıyor. Vercel'de açıldı (2026-12-14); kod `main`'e girince sayım başlar. DataPocket da önerildi; genç bir servis olduğu ve işletenin/sunucu yerinin belirtilmediği için şimdilik eklenmedi.
+- Showcase adresi: `https://baret-stellar.vercel.app` (Vercel projesi `baret-stellar`, `main` dalından otomatik yayın). `usebaret.com` başka projeye ait; SOW alan adı şart koşmuyor. Store'ların istediği gizlilik linki (`/privacy`), kurulum sayfası (`/install`), ziyaret sayısı ve pilot demoları buna bağlı. Web Analytics 2026-12-14'te açıldı; `/privacy` ve sayaç kodu ancak `feat/sow2` `main`'e girince yayına çıkar.
+- Docs sitesi (`baret_docs`): yayın için hesap/proje adımı sahipte.
+
+## TS.4–TS.5: mainnet sunucusu ve anahtarlar
+
+- `render.yaml` → `baret-api-mainnet`: `pubnet`, `starter` planı, `/var/data`'da 1 GB disk, `autoDeploy: false`, demo anahtarı yok, RPC URL'si panelden (`sync: false`). Adımlar: `DEPLOY.md` §1b.
+- `/health` → `{"status":"ok","network":"pubnet"}`. RPC'ye ulaşılamazsa `/v1/analyze` hata döner, asla karar dönmez (`apps/server/test/api/network-binding.test.ts`).
+- Yeniden başlatma, gerçek süreçle denendi (2026-12-11): iki pilot anahtarı, üç analiz, SIGTERM, aynı `BARET_DATA_DIR` ile yeniden başlatma → sayılar korundu. Yazım atomik (geçici dosya + `rename`).
+- Anahtar başına rapor: `keys-report` (`DEPLOY.md` §1b). SOW'un istediği ekran görüntüsü bu tablodur.
+
+## TS.6: agent-guard 0.2.0
+
+- `network: "pubnet"` ve sunucu verilmemişse varsayılan `https://baret-api-mainnet.onrender.com`; `BARET_API_URL` önce gelir; testnet varsayılanı `localhost:8080` kaldı. Fail-closed değişmedi.
+- **Yayından önce:** mainnet servisi canlı ve `/health` `pubnet` diyor olmalı. Render farklı bir adres verirse `packages/agent-guard/src/config.ts` → `DEFAULT_SERVER_URLS.pubnet`, README ve CHANGELOG düzeltilir.
+- Yayın: sahip, etkileşimli terminalde `cd packages/agent-guard && npm publish` (2FA). `prepublishOnly` typecheck + test + build'i koşar.
+- Mainnet servisi canlı olunca kök `README.md` → "At a glance" (şu an "Testnet only") ve `LIMITATIONS.md` mainnet adresiyle güncellenir.
+
+## Kanıtlar (SOW §6.1)
+
+| Teslimat | Kanıt | Durum |
+|---|---|---|
+| D1 | Chrome ve AMO linki ya da gönderim onayı | ⏳ sahip |
+| D1 | Docs sitesi URL'si | ⏳ sahip |
+| D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
+| D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık; kodun `main`'e girmesi ve birkaç gün veri |
+| D2 | Mainnet `/health` URL'si | ⏳ deploy |
+| D2 | npm'de agent-guard 0.2.0 | ⏳ yayın |
+| D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | ⏳ sahip |
+| D2 | Anahtar başına sayıların ekran görüntüsü | ⏳ pilot anahtarları |
+| D3 | YouTube linkleri, oturum notları, geliştirici commit/tx linkleri, read-out | ⏳ sahip |

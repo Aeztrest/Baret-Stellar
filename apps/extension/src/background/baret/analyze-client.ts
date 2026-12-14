@@ -17,12 +17,19 @@ import type {
 } from "@stellar-thorn/ext-protocol";
 
 // Dev builds talk to the local apps/server; packaged (chrome/firefox)
-// builds must point at the hosted analyze server, or every analysis call
+// builds must point at the hosted analyze servers, or every analysis call
 // fails with ANALYZE_UNREACHABLE for anyone who isn't running apps/server
-// on their own machine — which is everyone testing the deployed showcase.
-const DEFAULT_BASE_URL = import.meta.env.PROD
-  ? "https://baret-stellar.onrender.com"
-  : "http://localhost:8080";
+// on their own machine. A server is bound to one network (a request for the
+// other gets WRONG_NETWORK), so each network has its own host. Keep the
+// pubnet host in step with `host_permissions` in manifest.config.ts and with
+// DEFAULT_SERVER_URLS in packages/agent-guard.
+export const ANALYZE_BASE_URLS: Record<StellarNetwork, string> = import.meta.env.PROD
+  ? {
+      testnet: "https://baret-stellar.onrender.com",
+      pubnet: "https://baret-api-mainnet.onrender.com",
+    }
+  : { testnet: "http://localhost:8080", pubnet: "http://localhost:8080" };
+const DEFAULT_BASE_URL = ANALYZE_BASE_URLS.testnet;
 // Render's free plan sleeps after 15 min idle; the first request after that
 // answered in about 32 s when measured. Leave room for it instead of giving
 // up mid-wake and showing an "unchecked" advisory for a healthy server.
@@ -30,7 +37,7 @@ export const ANALYZE_TIMEOUT_MS = 45_000;
 
 const WARM_UP_INTERVAL_MS = 5 * 60_000;
 const WARM_UP_TIMEOUT_MS = 60_000;
-let lastWarmUpAt = 0;
+const lastWarmUpAt = new Map<string, number>();
 
 const trimBase = (base?: string) => (base ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
 
@@ -40,14 +47,17 @@ const trimBase = (base?: string) => (base ?? DEFAULT_BASE_URL).replace(/\/+$/, "
  * limiting. Failures are ignored on purpose, because the analyze call reports
  * its own.
  */
-export async function warmUpAnalyzer(opts: Pick<AnalyzeClientOptions, "baseUrl"> = {}): Promise<void> {
+export async function warmUpAnalyzer(
+  opts: { baseUrl?: string; network?: StellarNetwork } = {},
+): Promise<void> {
+  const base = trimBase(opts.baseUrl ?? ANALYZE_BASE_URLS[opts.network ?? "testnet"]);
   const now = Date.now();
-  if (now - lastWarmUpAt < WARM_UP_INTERVAL_MS) return;
-  lastWarmUpAt = now;
+  if (now - (lastWarmUpAt.get(base) ?? 0) < WARM_UP_INTERVAL_MS) return;
+  lastWarmUpAt.set(base, now);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), WARM_UP_TIMEOUT_MS);
   try {
-    await fetch(`${trimBase(opts.baseUrl)}/health`, { signal: controller.signal });
+    await fetch(`${base}/health`, { signal: controller.signal });
   } catch {
     /* analysis surfaces its own failure */
   } finally {
@@ -57,7 +67,13 @@ export async function warmUpAnalyzer(opts: Pick<AnalyzeClientOptions, "baseUrl">
 
 export interface AnalyzeClientOptions {
   baseUrl?: string;
-  apiKey?: string;
+  /** A fixed key, or a lookup run per request (the pubnet key is issued on first use). */
+  apiKey?: string | (() => Promise<string | null>);
+  /**
+   * Called once when the server answers 401; the request is then retried with
+   * a fresh `apiKey()` lookup. Lets a revoked or lost issued key be replaced.
+   */
+  onUnauthorized?: () => Promise<void>;
 }
 
 export interface AnalyzeRequest {
@@ -96,27 +112,30 @@ export async function analyzeTransaction(
   req: AnalyzeRequest,
   opts: AnalyzeClientOptions = {},
 ): Promise<AnalyzeResponse> {
-  const url = `${trimBase(opts.baseUrl)}/v1/analyze`;
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-  if (opts.apiKey) headers["Authorization"] = `Bearer ${opts.apiKey}`;
+  const url = `${trimBase(opts.baseUrl ?? ANALYZE_BASE_URLS[req.network])}/v1/analyze`;
+  const body = JSON.stringify({
+    network: req.network,
+    transactionXdr: req.transactionXdr,
+    userWallet: req.userWallet,
+    policy: req.policy ?? {},
+  });
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ANALYZE_TIMEOUT_MS);
 
+  const send = async () => {
+    const key = typeof opts.apiKey === "function" ? await opts.apiKey() : opts.apiKey;
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (key) headers["Authorization"] = `Bearer ${key}`;
+    return fetch(url, { method: "POST", headers, body, signal: controller.signal });
+  };
+
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        network: req.network,
-        transactionXdr: req.transactionXdr,
-        userWallet: req.userWallet,
-        policy: req.policy ?? {},
-      }),
-      signal: controller.signal,
-    });
+    let res = await send();
+    if (res.status === 401 && opts.onUnauthorized) {
+      await opts.onUnauthorized();
+      res = await send();
+    }
     if (!res.ok) {
       return offlineResponse(`Analyze server returned HTTP ${res.status}`);
     }

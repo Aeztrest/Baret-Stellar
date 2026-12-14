@@ -37,6 +37,7 @@ const FOOTER_LINKS = [
   ...NAV_LINKS,
   { label: "Security", to: "/#security" },
   { label: "FAQ", to: "/#faq" },
+  { label: "Privacy", to: "/privacy" },
 ];
 
 /** The Baret hard-hat mark. Theme-aware ink tile, orange dome and brim. */

@@ -19,7 +19,7 @@ Other scripts (from this directory or via `pnpm --filter @stellar-thorn/server`)
 ## Try it
 
 ```bash
-curl -s localhost:8080/health                                   # {"status":"ok"}
+curl -s localhost:8080/health                                   # {"status":"ok","network":"testnet"}
 KEY=$(curl -s -X POST localhost:8080/v1/keys -H 'content-type: application/json' -d '{"name":"dev"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).key')
 curl -s localhost:8080/v1/analyze -H "Authorization: Bearer $KEY" -H 'content-type: application/json' \
   -d '{"network":"testnet","transactionXdr":"<base64 envelope>","userWallet":"G…","policy":{"blockAccountMerge":true}}'

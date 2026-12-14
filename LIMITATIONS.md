@@ -56,7 +56,7 @@ The server's environment variables still use the old project name (`DELTAG_*`); 
 
 ### Developer API keys
 
-- Keys created with `POST /v1/keys` are stored as SHA-256 hashes in `keys.json` under `BARET_DATA_DIR`. **On hosts with an ephemeral disk (Render's free plan, containers without a volume) that file is wiped on every restart or spin-down**, so issued keys stop working and developers must create new ones. Mount a persistent disk/volume on `BARET_DATA_DIR` to keep them. `GET /v1/meta` reports `auth.keyIssuance.persistent`, but that only says the directory was writable, not that the disk survives restarts.
+- Keys created with `POST /v1/keys` are stored as SHA-256 hashes in `keys.json` under `BARET_DATA_DIR`. **On hosts with an ephemeral disk (Render's free plan, containers without a volume) that file is wiped on every restart or spin-down**, so issued keys stop working and developers must create new ones. Mount a persistent disk/volume on `BARET_DATA_DIR` to keep them; the mainnet service in `render.yaml` (`baret-api-mainnet`) does, at `/var/data`. The hosted testnet server still runs on the free plan. `GET /v1/meta` reports `auth.keyIssuance.persistent`, but that only says the directory was writable, not that the disk survives restarts.
 - Per-key and per-IP limits are counted in process memory. With several instances each keeps its own counters, so enforce the real limit at the edge.
 - The per-IP throttle on key creation (and the per-IP rate limit) trusts `X-Forwarded-For` when `DELTAG_TRUST_PROXY` is on. If the platform in front of the server passes through a client-supplied header, callers can spoof their IP and dodge those throttles. Per-key limits are not affected.
 - Key creation is open by default so anyone can try the API, and there is no email or captcha. That is a deliberate trade-off; set `BARET_KEY_ISSUANCE=closed` for a private deployment.
@@ -124,4 +124,4 @@ The post-sign monitor flags **unknown transactions** (drift), by polling Horizon
 
 - **Standalone wallet (`apps/wallet`):** the smart-wallet address is a placeholder (the authority account), the network is fixed to testnet, and it has no x402 mandates or sub-keys.
 - **Showcase:** testnet only. Demo "danger" scenarios use real (testnet) attack transactions and a throw-away, publicly embedded demo issuer/drainer key.
-- **Contracts:** `merchant-spend-policy` is deployed on testnet only. `payment-guard` is a superseded design kept for reference; its testnet deployment (v2) predates the current source (v3 was not redeployed).
+- **Contracts:** `merchant-spend-policy` is deployed on testnet and, unaudited and with small amounts on purpose, on mainnet (addresses in `packages/agent-guard/src/spend-policy.ts`). The browser extension's on-chain caps use the testnet deployment only. `payment-guard` is a superseded design kept for reference; its testnet deployment (v2) predates the current source (v3 was not redeployed).

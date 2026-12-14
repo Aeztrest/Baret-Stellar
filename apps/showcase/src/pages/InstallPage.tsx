@@ -18,6 +18,16 @@ interface ArtefactSpec {
   href: string;
 }
 
+/**
+ * Store listing URLs. Fill each one in once Google / Mozilla approve the
+ * listing; the page then leads with the store install and keeps the
+ * developer-mode download below as the fallback (docs/store-submission.md).
+ */
+const STORE_LINKS: Record<Exclude<Browser, "other">, string | null> = {
+  chrome: null,
+  firefox: null,
+};
+
 const ARTEFACTS: Record<Exclude<Browser, "other">, ArtefactSpec> = {
   chrome:  { label: "Baret for Chrome / Brave / Edge", href: "/baret-chrome.zip" },
   firefox: { label: "Baret for Firefox",               href: "/baret-firefox.zip" },
@@ -53,6 +63,8 @@ export default function InstallPage() {
 
       <main className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-36 pb-24">
         <Hero browserCopy={browserCopy} />
+
+        <StoreCard browser={primaryKey} />
 
         <DownloadCard
           primary={{ key: primaryKey, spec: ARTEFACTS[primaryKey] }}
@@ -107,8 +119,14 @@ function Hero({ browserCopy }: { browserCopy: string }) {
         A Stellar wallet with a transaction firewall. It simulates every
         transaction, checks it against your policy, and caps what each agent can
         spend over x402, the machine-payments protocol, all before your keys
-        ever sign. It loads like a developer build until the store listings land.
+        ever sign.
       </motion.p>
+
+      <p className="mt-4 text-sm text-muted-foreground max-w-2xl leading-relaxed">
+        <b className="text-foreground">Testnet only.</b> Baret runs on the Stellar testnet: it holds free test XLM,
+        not real funds. See the <Link to="/privacy" className="text-primary underline">privacy policy</Link> for
+        what it sends to the analysis server.
+      </p>
 
       <motion.p
         initial={{ opacity: 0 }}
@@ -118,6 +136,34 @@ function Hero({ browserCopy }: { browserCopy: string }) {
       >
         <MonitorSmartphone size={12} className="text-muted-foreground" /> {browserCopy}
       </motion.p>
+    </section>
+  );
+}
+
+/* ─────────────────────────── store card ─────────────────────────── */
+
+function StoreCard({ browser }: { browser: Exclude<Browser, "other"> }) {
+  const href = STORE_LINKS[browser];
+  const store = browser === "chrome" ? "Chrome Web Store" : "Firefox Add-ons";
+  return (
+    <section className="mb-6">
+      <SpotlightCard className="rounded-2xl p-5 sm:p-6">
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-4">
+            {browser === "chrome" ? <Chrome size={20} /> : <Globe2 size={20} />}
+            <span className="flex-1">
+              <span className="block font-display font-semibold uppercase tracking-tight">Install from the {store}</span>
+              <span className="block text-[12px] text-muted-foreground mt-0.5">Recommended. Updates arrive automatically.</span>
+            </span>
+            <ArrowRight size={16} className="text-primary" />
+          </a>
+        ) : (
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            <b className="text-foreground">{store} listing pending review.</b> Until it is approved, install the
+            build below in developer mode. It is the same code the store will ship.
+          </p>
+        )}
+      </SpotlightCard>
     </section>
   );
 }
@@ -199,10 +245,10 @@ function InstallSteps({ primary, downloaded }: { primary: Exclude<Browser, "othe
       <header className="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
           <Eyebrow index="01">Three steps to live</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[-0.02em]">Load it like a developer would.</h2>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[-0.02em]">Or load it in developer mode.</h2>
         </div>
         <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <Sparkles size={11} /> Web Store / AMO publish pending
+          <Sparkles size={11} /> No store account needed
         </span>
       </header>
 

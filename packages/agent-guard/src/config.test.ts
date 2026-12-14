@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolvePolicy } from "./config.js";
+import { DEFAULT_SERVER_URLS, loadConfig, resolvePolicy } from "./config.js";
 import { BALANCED_POLICY, STRICT_POLICY } from "@stellar-thorn/swig-guard";
 
 describe("resolvePolicy", () => {
@@ -35,5 +35,32 @@ describe("resolvePolicy", () => {
 
   it("throws a clear error for malformed JSON", () => {
     expect(() => resolvePolicy("{not valid json")).toThrow(/Invalid policy JSON/);
+  });
+});
+
+describe("loadConfig server URL", () => {
+  // A config path that never exists, so the developer's own ~/.baret file
+  // cannot leak into the test.
+  const opts = (env: NodeJS.ProcessEnv) => ({ env, configPath: "/nonexistent/baret-config.json" });
+
+  it("uses the hosted mainnet server on pubnet when nothing names a server", () => {
+    const c = loadConfig({ network: "pubnet" }, opts({}));
+    expect(c.serverUrl).toBe(DEFAULT_SERVER_URLS.pubnet);
+    expect(c.serverUrl).toMatch(/^https:\/\//);
+  });
+
+  it("keeps a local server as the testnet default", () => {
+    expect(loadConfig({}, opts({})).serverUrl).toBe("http://localhost:8080");
+  });
+
+  it("lets BARET_API_URL override the network default", () => {
+    const c = loadConfig({}, opts({ BARET_NETWORK: "pubnet", BARET_API_URL: "https://my-server.example" }));
+    expect(c.network).toBe("pubnet");
+    expect(c.serverUrl).toBe("https://my-server.example");
+  });
+
+  it("lets an explicit serverUrl win over BARET_API_URL", () => {
+    const c = loadConfig({ serverUrl: "https://explicit.example" }, opts({ BARET_API_URL: "https://env.example" }));
+    expect(c.serverUrl).toBe("https://explicit.example");
   });
 });

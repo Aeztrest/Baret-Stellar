@@ -30,7 +30,19 @@ export const HORIZON_ENDPOINTS: Record<StellarNetwork, string> = {
   pubnet: "https://horizon.stellar.org",
 };
 
-export const DEFAULT_SERVER_URL = "http://localhost:8080";
+/**
+ * Analyze server used when nothing (explicit option, BARET_API_URL, config
+ * file) names one. On pubnet that is Baret's hosted mainnet server, so a
+ * mainnet agent gets pre-sign checks without running a server of its own; it
+ * needs an API key from `POST /v1/keys` on that server (BARET_API_KEY). On
+ * testnet it stays a local server, as in 0.1.x.
+ */
+export const DEFAULT_SERVER_URLS: Record<StellarNetwork, string> = {
+  testnet: "http://localhost:8080",
+  pubnet: "https://baret-api-mainnet.onrender.com",
+};
+/** The testnet default. Kept for callers that imported it from 0.1.x. */
+export const DEFAULT_SERVER_URL = DEFAULT_SERVER_URLS.testnet;
 export const DEFAULT_NETWORK: StellarNetwork = "testnet";
 
 /** Raw, unresolved config. every field optional, any layer may supply it. */
@@ -187,7 +199,7 @@ export function loadConfig(
   const policy = resolvePolicy(pick("policy"));
 
   return {
-    serverUrl: (pick("serverUrl") as string) ?? DEFAULT_SERVER_URL,
+    serverUrl: (pick("serverUrl") as string) ?? DEFAULT_SERVER_URLS[network],
     apiKey: pick("apiKey") as string | undefined,
     network,
     policy,

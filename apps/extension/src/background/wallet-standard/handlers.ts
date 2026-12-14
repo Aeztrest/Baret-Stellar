@@ -114,7 +114,7 @@ export const wsConnect: WsHandler = async (raw) => {
   if (!origin) throw new Error("Origin required");
   // Connecting comes before signing: wake a sleeping hosted analyzer now so the
   // first sign prompt doesn't wait on a cold start.
-  void warmUpAnalyzer();
+  void warmUpAnalyzer({ network: getState().network });
   if (getState().phase === "locked") {
     const unlocked = await waitForUnlock();
     if (!unlocked) {

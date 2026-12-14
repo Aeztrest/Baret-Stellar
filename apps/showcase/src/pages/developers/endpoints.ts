@@ -372,9 +372,9 @@ export const ENDPOINTS: Endpoint[] = [
     path: "/health",
     auth: "none",
     summary: "Liveness",
-    description: "Answers as long as the process is up. Not rate limited.",
+    description: "Answers as long as the process is up, with the Stellar network the server is bound to. Not rate limited.",
     status: 200,
-    responseExample: { status: "ok" },
+    responseExample: { status: "ok", network: "testnet" },
     runnable: true,
   },
   {

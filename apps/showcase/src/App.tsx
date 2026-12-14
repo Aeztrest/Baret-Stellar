@@ -98,6 +98,7 @@ const LaunchPad = lazy(() => import("./sites/launchpad/LaunchPad"));
 const Scrybe       = lazy(() => import("./sites/scrybe/Scrybe"));
 const Cortex       = lazy(() => import("./sites/cortex/Cortex"));
 const InstallPage  = lazy(() => import("./pages/InstallPage"));
+const PrivacyPage  = lazy(() => import("./pages/PrivacyPage"));
 const HomePage     = lazy(() => import("./pages/HomePage"));
 const DocsPage     = lazy(() => import("./pages/DocsPage"));
 const AgentsPage   = lazy(() => import("./pages/AgentsPage"));
@@ -144,6 +145,7 @@ export default function App() {
             <Route path="/scrybe"    element={<RouteShell><Scrybe /></RouteShell>} />
             <Route path="/cortex"    element={<RouteShell><Cortex /></RouteShell>} />
             <Route path="/install"   element={<RouteShell><InstallPage /></RouteShell>} />
+            <Route path="/privacy"   element={<RouteShell><PrivacyPage /></RouteShell>} />
           </Routes>
         </BrowserRouter>
         <ShToaster />

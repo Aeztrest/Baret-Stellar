@@ -2,6 +2,7 @@ import {
   Address,
   Asset,
   Operation,
+  type OperationRecord,
   scValToNative,
   Transaction,
   xdr,
@@ -137,7 +138,7 @@ export function extractEstimatedChanges(
 }
 
 function applyClassicOperationEffects(
-  op: Operation,
+  op: OperationRecord,
   opSource: string,
   native: Map<string, NativeBalanceChange>,
   assets: Map<string, AssetBalanceChange>,
@@ -152,8 +153,8 @@ function applyClassicOperationEffects(
         applyNative(native, o.destination, stroops);
       } else {
         const asset = canonicalAssetFromSdk(o.asset);
-        applyAsset(assets, opSource, asset, -stroops, o.asset.getCode(), o.asset.getIssuer());
-        applyAsset(assets, o.destination, asset, stroops, o.asset.getCode(), o.asset.getIssuer());
+        applyAsset(assets, opSource, asset, -stroops, o.asset.getCode(), o.asset.getIssuer() ?? null);
+        applyAsset(assets, o.destination, asset, stroops, o.asset.getCode(), o.asset.getIssuer() ?? null);
       }
       break;
     }
@@ -216,7 +217,7 @@ function applyClassicOperationEffects(
       const o = op as Operation.Clawback;
       const stroops = decimalToStroops(o.amount);
       const asset = canonicalAssetFromSdk(o.asset);
-      applyAsset(assets, o.from, asset, -stroops, o.asset.getCode(), o.asset.getIssuer());
+      applyAsset(assets, o.from, asset, -stroops, o.asset.getCode(), o.asset.getIssuer() ?? null);
       break;
     }
     default:
@@ -233,7 +234,7 @@ function applyClassicOperationEffects(
  * that's about to be signed.
  */
 function parseStaticApproveOperation(
-  op: Operation,
+  op: OperationRecord,
   allowances: SorobanAllowanceChange[],
 ): void {
   if (op.type !== "invokeHostFunction") return;
@@ -373,7 +374,7 @@ function applyPathLeg(
   if (asset.isNative()) {
     applyNative(native, accountId, stroops);
   } else {
-    applyAsset(assets, accountId, canonicalAssetFromSdk(asset), stroops, asset.getCode(), asset.getIssuer());
+    applyAsset(assets, accountId, canonicalAssetFromSdk(asset), stroops, asset.getCode(), asset.getIssuer() ?? null);
   }
 }
 
