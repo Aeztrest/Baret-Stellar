@@ -15,6 +15,10 @@ npm run lint
 npm run build          # CI runs lint + build
 ```
 
+## Deploy
+
+Live at **https://baret-docs.vercel.app** (Vercel project `baret-docs`, root directory `baret_docs`, production branch `main`). `vercel.json` here pins `npm ci` and `npm run build`: without it Vercel applied the repository root's pnpm install command and the build failed. The project skips a build when a commit does not touch this folder.
+
 ## Content
 
 | Page | File |
