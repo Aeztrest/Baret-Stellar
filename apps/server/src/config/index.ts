@@ -270,4 +270,19 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   };
 }
 
+/**
+ * A production server must have at least one way in that is not "anyone":
+ * static keys, keys issued with POST /v1/keys, or paid x402. Issued keys are
+ * enough on their own: the mainnet server runs on them alone so the public
+ * demo key never reaches mainnet and usage is counted per key.
+ */
+export function productionAuthProblem(config: AppConfig): string | null {
+  if (config.nodeEnv !== "production") return null;
+  const hasKeys = config.apiKeys.length > 0;
+  const hasIssuedKeys = config.developer.keyIssuance;
+  const hasX402 = config.x402.enabled && config.x402.payTo.length > 0;
+  if (hasKeys || hasIssuedKeys || hasX402) return null;
+  return "Production requires DELTAG_API_KEYS, BARET_KEY_ISSUANCE=open, or X402_ENABLED with X402_PAY_TO";
+}
+
 export { networkSchema };
