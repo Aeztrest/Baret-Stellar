@@ -2,7 +2,7 @@
 
 > Stellar Türkiye Instawards ikinci SOW'unun (gönderim 2026-11-05, önerilen başlangıç 2026-11-10, chapter lead İrem Koçi) kodla karşılaştırılmış takibi.
 > Kaynak: SOW ve Customer Development Plan PDF'leri sahiptedir, repoda değildir. Birinci SOW: [`instawards-sow.md`](./instawards-sow.md).
-> Son güncelleme: 2026-12-11. Kod dalı: `feat/sow2` (henüz merge edilmedi).
+> Son güncelleme: 2026-12-14. Kod: PR #67 (`feat/sow2`).
 
 ## Kapsam kararı
 
@@ -14,7 +14,7 @@
 
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
-| TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ `feat/sow2` | Push sonrası CI linki; demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
+| TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
 | TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası, liste metni, kontrol listesi | Showcase deploy; ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | 🟡 kurulum rehberi ✅ | Analytics sağlayıcısı seçimi ve hesap (sahip), sonra ekleme; `baret_docs` yayını için hesap/proje (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ `render.yaml` servisi, `/health` ağı gösteriyor, fail-closed testi | Render'da servis + ödeme + `STELLAR_SOROBAN_RPC_URL` girişi, deploy (sahip) |
@@ -67,7 +67,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 |---|---|---|
 | D1 | Chrome ve AMO linki ya da gönderim onayı | ⏳ sahip |
 | D1 | Docs sitesi URL'si | ⏳ sahip |
-| D1 | Protocol 30 sürüm notu + test koşusu linki | 🟡 not hazır; CI linki push sonrası, tarayıcı koşusu sahipte |
+| D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık; kodun `main`'e girmesi ve birkaç gün veri |
 | D2 | Mainnet `/health` URL'si | ⏳ deploy |
 | D2 | npm'de agent-guard 0.2.0 | ⏳ yayın |

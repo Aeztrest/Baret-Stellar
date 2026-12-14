@@ -51,7 +51,8 @@ Not changed: the deployed mainnet contract, the Soroban contracts' `soroban-sdk`
 | Soroban auth flow on testnet, SDK 16.4.1: simulate a SAC `transfer`, sign the address auth entry with `authorizeEntry`, re-simulate, submit, poll | `SUCCESS`, tx [`ad55055e…17af2a567`](https://stellar.expert/explorer/testnet/tx/ad55055e73de0237598d208b992ef364fa1cabe830daeef881054c717af2a567) |
 | Unit tests (`pnpm -r test`) | server 184, extension 294, agent-guard 30, wallet 16, swig-guard 19, wallet-adapter 3, ext-protocol 3: all pass |
 | `pnpm typecheck`, builds (server, showcase, wallet, agent-guard, extension Chrome + Firefox) | pass |
-| CI run on the pushed branch | link added after push |
+| CI run on the branch (build, typecheck, lint, all tests) | [run 49335766126](https://github.com/Aeztrest/Baret-Stellar/actions/runs/49335766126), passed |
+| `chain-check` against live testnet on protocol 30 (reads the latest ledger, 6248473) | [run 49336248268](https://github.com/Aeztrest/Baret-Stellar/actions/runs/49336248268), passed 2026-12-14 |
 | Each showcase demo in a browser with the extension, on testnet | pending: to be recorded by the owner |
 
 The browser run is the last step: until it is recorded, the flows above are fixed by the SDK change and covered by the tests listed, but not yet clicked through end to end.
