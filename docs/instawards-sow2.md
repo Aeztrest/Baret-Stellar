@@ -17,7 +17,7 @@
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
 | TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
-| TS.4 | Barındırılan mainnet analizi | ✅ `render.yaml` servisi, `/health` ağı gösteriyor, fail-closed testi | Render'da servis + ödeme + `STELLAR_SOROBAN_RPC_URL` girişi, deploy (sahip) |
+| TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
 | TS.6 | `agent-guard` 0.2.0 | ✅ kod, CHANGELOG, README | Mainnet servisi canlı olduktan sonra `npm publish` (sahip, etkileşimli terminal) |
 | TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ şablonlar: [`pilot-templates.md`](./pilot-templates.md) | Kayıtlar, notlar, read-out (sahip) |
@@ -49,7 +49,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 ## TS.4–TS.5: mainnet sunucusu ve anahtarlar
 
-- `render.yaml` → `baret-api-mainnet`: `pubnet`, `starter` planı, `/var/data`'da 1 GB disk, `autoDeploy: false`, demo anahtarı yok, RPC URL'si panelden (`sync: false`). Adımlar: `DEPLOY.md` §1b.
+- `render.yaml` → `baret-api-mainnet`: `pubnet`, `starter` planı, `/var/data`'da 1 GB disk, `autoDeploy: false`, demo anahtarı yok, RPC URL'si panelden (`sync: false`). Adımlar: `DEPLOY.md` §1b. İlk deploy açılışta çöktü (prod kontrolü statik anahtar istiyordu); PR #69 üretilmiş anahtarları yeterli saydı.
 - `/health` → `{"status":"ok","network":"pubnet"}`. RPC'ye ulaşılamazsa `/v1/analyze` hata döner, asla karar dönmez (`apps/server/test/api/network-binding.test.ts`).
 - Yeniden başlatma, gerçek süreçle denendi (2026-12-11): iki pilot anahtarı, üç analiz, SIGTERM, aynı `BARET_DATA_DIR` ile yeniden başlatma → sayılar korundu. Yazım atomik (geçici dosya + `rename`).
 - Anahtar başına rapor: `keys-report` (`DEPLOY.md` §1b). SOW'un istediği ekran görüntüsü bu tablodur.
@@ -57,7 +57,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 ## TS.6: agent-guard 0.2.0
 
 - `network: "pubnet"` ve sunucu verilmemişse varsayılan `https://baret-api-mainnet.onrender.com`; `BARET_API_URL` önce gelir; testnet varsayılanı `localhost:8080` kaldı. Fail-closed değişmedi.
-- **Yayından önce:** mainnet servisi canlı ve `/health` `pubnet` diyor olmalı. Render farklı bir adres verirse `packages/agent-guard/src/config.ts` → `DEFAULT_SERVER_URLS.pubnet`, README ve CHANGELOG düzeltilir.
+- **Yayından önce:** mainnet servisi canlı ve `/health` `pubnet` diyor (2026-12-15 doğrulandı); adres varsayılanla aynı, kodda değişiklik gerekmedi.
 - Yayın: sahip, etkileşimli terminalde `cd packages/agent-guard && npm publish` (2FA). `prepublishOnly` typecheck + test + build'i koşar.
 - Mainnet servisi canlı olunca kök `README.md` → "At a glance" (şu an "Testnet only") ve `LIMITATIONS.md` mainnet adresiyle güncellenir.
 
