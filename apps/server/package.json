@@ -11,13 +11,14 @@
     "test:watch": "vitest",
     "lint": "tsc -p tsconfig.json --noEmit",
     "x402-setup": "tsx src/scripts/x402-setup.ts",
-    "chain-check": "tsx src/scripts/chain-check.ts"
+    "chain-check": "tsx src/scripts/chain-check.ts",
+    "keys-report": "tsx src/scripts/keys-report.ts"
   },
   "dependencies": {
     "@fastify/rate-limit": "10.3.0",
-    "@stellar/stellar-sdk": "^15.1.0",
-    "@x402/core": "~2.14.0",
-    "@x402/stellar": "~2.14.0",
+    "@stellar/stellar-sdk": "^16.4.1",
+    "@x402/core": "~2.31.0",
+    "@x402/stellar": "~2.31.0",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
     "pino": "^9.6.0",
@@ -30,6 +31,6 @@
     "vitest": "^2.1.8"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

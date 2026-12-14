@@ -94,7 +94,7 @@ Sözlük: ✅ uygulanmış · 🟡 kısmen · ⏳ planlanmış/kodda yok · 🗃
 | Özellik | Durum | Not |
 |---|---|---|
 | Post-sign monitör | 🟡 | **Horizon polling (8 sn)**, WebSocket değil; authority + smart wallet adreslerinde. Bilinmeyen işlem → `drift` alarmı + bildirim |
-| `chrome.alarms` ile yeniden bağlanma/`reconcile` | ⏳ | `alarms` izni manifestte var, kodda kullanılmıyor |
+| `chrome.alarms` ile yeniden bağlanma/`reconcile` | ⏳ | Uygulanmadı; kullanılmayan `alarms` izni store incelemesi için manifestten çıkarıldı (SOW2, 2026-12-11) |
 | IndexedDB `monitor`, `prefs` mağazaları | ⏳ | Şemada oluşturuluyor, **kullanılmıyor** (monitör imleci `storage.local`'da) |
 
 ## 3. Policy alanları: nerede uygulanıyor
@@ -138,16 +138,21 @@ Bu doküman yazılırken canlı testnet doğrulaması yapılmamıştı. **Sonrad
 | `merchant-spend-policy` v1 | 🗃️ emekli (2026-10-11'e kadar eklenti kullanıyordu); testnet: `CCWTPB4F…SQ2DHQ5S`, wasm `122e762a…f3b834` |
 | `merchant-spend-policy` v2 (kaynaktaki sürüm): sınırlı harcama kaydı (15 dk dilim, ≤ 97 kayıt), kalıcı `revoke`, mandate ≤ 365 gün, `Spent`/`StatusChanged` event'leri, `PolicyError` | ✅ 20 test; testnet `CCL7DJY2…S7MPNH`, wasm `cda12f8a…6e8611` (11.4 KB, `--optimize`); canlı prova kaydı `contracts/contracts/merchant-spend-policy/DEPLOYMENT.md` · eklenti testnet'te bu kontratı kullanır (aşağıdaki satır) |
 | Eklentinin v2'ye geçişi: ağ başına kontrat adresi, alt anahtarın bağlı olduğu adresi saklaması, eski adrese bağlı anahtarın imzada kullanılmaması ve bir sonraki elle onayda yenisinin kurulması, mandate süresinin 365 günle sınırlanması | 🟡 kodda ve birim testlerinde (2026-10-11; 294 eklenti testi, `chain-check` v2 kontratını canlı buldu) · ⚠️ tarayıcıda uçtan uca kontrol listesi v2 ile **koşulmadı**; pubnet girdisi bilerek `null` · `apps/extension/src/background/swig/smart-wallet-config.ts`, `apps/extension/src/background/db/sub-keys.ts`, `apps/extension/src/background/swig/sub-key-lifecycle.ts`, `apps/extension/src/background/x402/handlers.ts` (`mandateSeconds`) |
-| `agent-guard` npm'den kurulabilir (paketlenmiş `dist`, `baret limits` komutları, gömülü mainnet/testnet kontrat adresleri) | ✅ npm'de: `@stellar-thorn/agent-guard@0.1.0` (2026-10-11). Yayından sonra boş bir klasöre kayıt defterinden kuruldu: `baret --help`, iki giriş noktası ve mainnet'teki yetkinin okunması çalıştı. Testnet'te uçtan uca kurulum + ödeme, yayından önce `npm pack` çıktısıyla denendi (2026-10-07); yayımlanan paketle tekrarlanmadı · `packages/agent-guard/tsup.config.ts` |
+| `agent-guard` npm'den kurulabilir (paketlenmiş `dist`, `baret limits` komutları, gömülü mainnet/testnet kontrat adresleri) | ✅ npm'de: `@stellar-thorn/agent-guard@0.1.0` (2026-10-11). 0.2.0 (SDK ^16.4.1, pubnet'te barındırılan mainnet sunucusu varsayılan) repoda hazır, yayımlanmadı. Yayından sonra boş bir klasöre kayıt defterinden kuruldu: `baret --help`, iki giriş noktası ve mainnet'teki yetkinin okunması çalıştı. Testnet'te uçtan uca kurulum + ödeme, yayından önce `npm pack` çıktısıyla denendi (2026-10-07); yayımlanan paketle tekrarlanmadı · `packages/agent-guard/tsup.config.ts` |
 | Agent cüzdanı için zincir üstü tavan (`agent-guard` `spend-policy`: cüzdan kurulumu, policy, merchant yetkisi, yalnız agent anahtarıyla ödeme) | ✅ testnet'te uçtan uca (2026-10-02, 2026-10-03): tavan içi ödeme, `#5`/`#4`/`#6`/`#11` retleri · `packages/agent-guard/src/spend-policy.ts`, `packages/agent-guard/scripts/spend-policy.ts` |
 | `payment-guard` (custodial vault) | 🗃️ Ürün dışı; kodu ve 26 testi duruyor; testnet'teki v2 bayat (v3 yeniden deploy edilmedi) |
-| Mainnet: `merchant-spend-policy` v2 + bir agent cüzdanı (0.5 / 2 USDC tavan) | ✅ 2026-10-07: kontrat `CCFFBHBK…VMDKDNOS`, cüzdan `CC5RDVZP…ZQZ2SGN`; agent yalnız kendi anahtarıyla 0.1 USDC ödedi, tavan üstü ve durdurulmuş ödeme reddedildi; 2026-10-11'de aynı ödeme npm'den kurulan paketle tekrarlandı (`7fe15801…`). Kayıt: `contracts/contracts/merchant-spend-policy/DEPLOYMENT.md`, özet [`instawards-sow.md`](./instawards-sow.md) · Eklenti, sunucu, showcase hâlâ yalnız testnet |
+| Mainnet: `merchant-spend-policy` v2 + bir agent cüzdanı (0.5 / 2 USDC tavan) | ✅ 2026-10-07: kontrat `CCFFBHBK…VMDKDNOS`, cüzdan `CC5RDVZP…ZQZ2SGN`; agent yalnız kendi anahtarıyla 0.1 USDC ödedi, tavan üstü ve durdurulmuş ödeme reddedildi; 2026-10-11'de aynı ödeme npm'den kurulan paketle tekrarlandı (`7fe15801…`). Kayıt: `contracts/contracts/merchant-spend-policy/DEPLOYMENT.md`, özet [`instawards-sow.md`](./instawards-sow.md) · Eklenti ve showcase kullanıcıya yalnız testnet sunar (eklentide mainnet analiz altyapısı var, §7); sunucunun mainnet servisi tanımlı ama deploy edilmedi |
 
 ## 7. Dağıtım ve dokümantasyon
 
 | Özellik | Durum |
 |---|---|
-| Chrome Web Store / AMO | ⏳ (unpacked/geçici) |
+| Chrome Web Store / AMO | 🟡 Gönderime hazır (SOW2, 2026-12-11): en az izinli manifest, Firefox veri beyanı, `/privacy`, liste metni ve adımlar [`store-submission.md`](./store-submission.md); gönderilmedi (sahip) |
+| Protocol 30 (SDK ^16.4.1) | ✅ kodda ve testlerde, `chain-check` testnet'te geçiyor (2026-12-11) · ⏳ showcase demolarının tarayıcıda eklentiyle koşusu · [`release-notes-protocol-30.md`](./release-notes-protocol-30.md) |
+| Barındırılan mainnet analiz sunucusu | 🟡 `render.yaml` → `baret-api-mainnet` (kalıcı disk, `/health` ağı gösterir); deploy edilmedi (sahip) · `DEPLOY.md` §1b |
+| Eklentide mainnet analizi | 🟡 yalnız altyapı (2026-12-14): pubnet istekleri `baret-api-mainnet.onrender.com`'a yönlenir, eklenti ilk kullanımda kendi API anahtarını alır (`apps/extension/src/background/baret/analyze-key.ts`), birim testli. Arayüzde ağ değiştirme yok ve store build'i mainnet sunucusu iznini istemiyor, yani kullanıcıya açık değil. SOW2 gereği eklenti testnet olarak listelenir; on-chain tavan mainnet'te yok (`smart-wallet-config.ts` pubnet `null`) |
+| Showcase ziyaret sayacı | 🟡 Vercel Web Analytics kodda (`apps/showcase/src/main.tsx`, sorgu dizesi atılır); Vercel'de açık (2026-12-14), kod `main`'e girince yayına çıkar · `https://baret-stellar.vercel.app` |
+| Anahtar başına kullanım raporu | ✅ `apps/server/src/scripts/keys-report.ts`; yeniden başlatmada korunma gerçek süreçle denendi (2026-12-11) |
 | Sunucu Render free, showcase Vercel | ✅ |
 | `docker compose` | 🟡 Dockerfile filtre adı düzeltilmiş görünüyor (çalışma ağacında); `frozen-lockfile` + kısmi manifest kopyası ile derlemenin çalıştığı **doğrulanmadı** |
 | `baret_docs` deploy tanımı | ⏳ (CI yalnız lint+build ediyor) |

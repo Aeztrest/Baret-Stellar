@@ -9,7 +9,7 @@ const ACCOUNT_FLAGS: Array<{ bit: number; name: string }> = [
   { bit: 8, name: "AUTH_CLAWBACK_ENABLED" },
 ];
 
-function flagNames(mask: number | undefined): string[] {
+function flagNames(mask: number | null | undefined): string[] {
   if (!mask) return [];
   return ACCOUNT_FLAGS.filter((f) => (mask & f.bit) !== 0).map((f) => f.name);
 }
@@ -59,7 +59,9 @@ export function detectAccountFindings(tx: Transaction): RiskFinding[] {
     if (op.type !== "setOptions") continue;
     const o = op as Operation.SetOptions;
 
-    if (o.masterWeight !== undefined && Number(o.masterWeight) === 0) {
+    // stellar-sdk 16 decodes an absent optional field as null, not undefined, and
+    // Number(null) is 0: compare with != null so an unset weight is not "removed".
+    if (o.masterWeight != null && Number(o.masterWeight) === 0) {
       findings.push({
         code: "MASTER_KEY_REMOVED",
         severity: "high",
@@ -89,7 +91,7 @@ export function detectAccountFindings(tx: Transaction): RiskFinding[] {
       medium: o.medThreshold,
       high: o.highThreshold,
     };
-    if (Object.values(thresholds).some((t) => t !== undefined)) {
+    if (Object.values(thresholds).some((t) => t != null)) {
       findings.push({
         code: "THRESHOLD_CHANGE_DETECTED",
         severity: "medium",
@@ -98,14 +100,14 @@ export function detectAccountFindings(tx: Transaction): RiskFinding[] {
           operationIndex: index,
           account,
           thresholds: Object.fromEntries(
-            Object.entries(thresholds).filter(([, v]) => v !== undefined),
+            Object.entries(thresholds).filter(([, v]) => v != null),
           ),
         },
       });
     }
 
-    const set = flagNames(o.setFlags as number | undefined);
-    const cleared = flagNames(o.clearFlags as number | undefined);
+    const set = flagNames(o.setFlags as number | null | undefined);
+    const cleared = flagNames(o.clearFlags as number | null | undefined);
     if (set.length > 0 || cleared.length > 0) {
       findings.push({
         code: "SET_OPTIONS_RISKY",

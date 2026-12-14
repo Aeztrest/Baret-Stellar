@@ -334,7 +334,7 @@ export function buildOpenApi(opts: { serverUrl: string; config: AppConfig }): Sc
           tags: ["Health"],
           operationId: "health",
           summary: "Liveness",
-          responses: { "200": { description: "The process is up.", content: json(obj({ status: str(undefined, { example: "ok" }) }, ["status"])) } },
+          responses: { "200": { description: "The process is up, and the Stellar network it is bound to.", content: json(obj({ status: str(undefined, { example: "ok" }), network: str("`testnet` or `pubnet`.", { enum: ["testnet", "pubnet"], example: config.stellar.network }) }, ["status", "network"])) } },
         },
       },
       "/health/ready": {

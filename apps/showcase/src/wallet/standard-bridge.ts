@@ -352,7 +352,7 @@ const freighterAdapter: StellarWalletProvider = {
           };
         },
         validUntilLedgerSeq,
-        opts?.networkPassphrase,
+        opts?.networkPassphrase ?? SHOWCASE_NETWORK_PASSPHRASE,
       );
 
       return {

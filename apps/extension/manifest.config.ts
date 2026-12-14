@@ -11,13 +11,17 @@ import pkg from "./package.json" with { type: "json" };
  */
 export default defineManifest(({ mode }) => {
   const isFirefox = mode === "firefox";
+  // `vite` (dev server) runs in "development"; store builds use the
+  // "chrome" / "firefox" modes. Only dev builds talk to a local server.
+  const isDev = mode === "development";
 
   return {
     manifest_version: 3,
     name: "Baret Smart Wallet",
     short_name: "Baret",
     version: pkg.version,
-    description: "The Stellar wallet that reads every transaction before you sign, tells you what it does, and blocks the dangerous ones.",
+    // Store listings must say testnet (Instawards SOW2); keep under Chrome's 132-character limit.
+    description: "Stellar testnet wallet that reads every transaction before you sign, says what it does, and blocks the dangerous ones.",
 
     icons: {
       "16":  "icons/16.png",
@@ -64,12 +68,14 @@ export default defineManifest(({ mode }) => {
       },
     ],
 
+    // Least privilege; each one is justified for store review in
+    // docs/store-submission.md.
     // `windows` is required for `browser.windows.create()`, opening the
     // BARET popup as a focused window when a dApp queues a sign or
     // connect request, so the user doesn't have to manually click the
     // extension icon. MV3 disallows programmatic `chrome.action.openPopup()`,
     // so we render the popup HTML inside a small popup-style window instead.
-    permissions: ["storage", "alarms", "notifications", "windows"],
+    permissions: ["storage", "notifications", "windows"],
 
     host_permissions: [
       // Stellar testnet: Horizon classic + Soroban RPC + friendbot.
@@ -79,11 +85,12 @@ export default defineManifest(({ mode }) => {
       // Stellar pubnet: Horizon + a public Soroban RPC.
       "https://horizon.stellar.org/*",
       "https://soroban-rpc.creit.tech/*",
-      // x402 facilitator (Built-on-Stellar / Coinbase CDP).
-      "https://www.x402.org/*",
-      "https://x402.org/*",
-      // Baret analyze server (dev + production placeholder).
-      "http://localhost:8080/*",
+      // Baret analyze server: the hosted testnet one in store builds
+      // (ANALYZE_BASE_URLS in background/baret/analyze-client.ts), a local
+      // apps/server in dev. The UI only creates testnet wallets, so the
+      // mainnet analyze host is not requested (least privilege for review);
+      // add it here the day the UI offers mainnet.
+      ...(isDev ? ["http://localhost:8080/*"] : ["https://baret-stellar.onrender.com/*"]),
     ],
 
     content_security_policy: {
@@ -99,7 +106,10 @@ export default defineManifest(({ mode }) => {
               // supports `type: "module"`, which we require for the ES-module
               // background bundle.
               strict_min_version: "128.0",
-              data_collection_permissions: { required: [] as never[] },
+              // The transaction about to be signed and the wallet's public
+              // address go to the Baret analysis server for a verdict; that
+              // check is the core feature, so it is declared as required.
+              data_collection_permissions: { required: ["financialAndPaymentInfo"] },
             },
           },
         }

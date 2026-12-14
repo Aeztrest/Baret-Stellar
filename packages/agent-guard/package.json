@@ -1,6 +1,6 @@
 {
   "name": "@stellar-thorn/agent-guard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Transaction firewall and on-chain spending limits for autonomous agent wallets on Stellar: SDK + `baret` CLI.",
   "license": "MIT",
   "author": "Aeztrest",
@@ -25,7 +25,7 @@
   ],
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -43,7 +43,7 @@
       "import": "./dist/spend-policy.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
   "publishConfig": {
     "access": "public"
   },
@@ -57,7 +57,7 @@
     "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "^16.2.0"
+    "@stellar/stellar-sdk": "^16.4.1"
   },
   "devDependencies": {
     "@stellar-thorn/swig-guard": "workspace:*",

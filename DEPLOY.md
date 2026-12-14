@@ -5,6 +5,7 @@ Bu monorepo 4 parça halinde yayınlanır. Hepsi ücretsiz katmanlarda barınabi
 | Parça | Tür | Nereye | Ücret |
 |-------|-----|--------|-------|
 | `apps/server` | Fastify Node API | **Render** (free web service) | 0 ₺ (15 dk hareketsizlikte uyur) |
+| `apps/server` (mainnet) | Aynı sunucu, `STELLAR_NETWORK=pubnet` | **Render** (`starter` + 1 GB disk, §1b) | Ücretli (sahip öder) |
 | `apps/showcase` | Vite/React SPA → backend'e `/api/v1/analyze` ile bağlanır | **Vercel** | 0 ₺ |
 | `apps/wallet` | Vite/React SPA (statik; analiz için yine API sunucusuna bağlanır, bkz. §3) | **Vercel / Cloudflare Pages** | 0 ₺ |
 | `apps/extension` | Tarayıcı eklentisi | Lokal build → tarayıcıya yükle (yayın değil) | 0 ₺ |
@@ -26,11 +27,39 @@ Repoyu bir GitHub reposuna push'la (Render Git ister).
    - Env'ler `render.yaml` içinde hazır (Stellar testnet RPC'leri, `DELTAG_API_KEYS=dev-key-change-me`, `X402_ENABLED=false`, `DELTAG_TRUST_PROXY=true`).
    - **Elle girmen gereken:** `X402_MERCHANT_SECRET` (`sync:false`). Bunu vermezsen `/demo/scrybe` ve `/demo/cortex` hiç kayıt olmaz ve Scrybe/Cortex sitelerinde her soru "not found" verir. Değeri yerelde `pnpm --filter @stellar-thorn/server x402-setup` üretir (`apps/server/.env` içine yazar); merchant hesabı testnet'te fonlanır ve USDC trustline'ı eklenir. Opsiyonel: `BARET_SIGNING_SECRET` (imzalı karar, bkz. `docs/x402-defense.md` §10).
 3. Deploy bitince sana bir URL verir. Bu repo için canlı adres `https://baret-stellar.onrender.com`'dur (`vercel.json` buna işaret eder).
-4. Test et: `https://<URL>/health` → `{"status":"ok"}`; `https://<URL>/health/ready` → Soroban RPC hazırsa `{"status":"ready",…}`; `https://<URL>/openapi.json` → canlı API şeması.
+4. Test et: `https://<URL>/health` → `{"status":"ok","network":"testnet"}`; `https://<URL>/health/ready` → Soroban RPC hazırsa `{"status":"ready",…}`; `https://<URL>/openapi.json` → canlı API şeması.
 
 > Blueprint kullanmak istemezsen: **New → Web Service** → repo → Build/Start komutlarını ve env'leri elle gir (bkz. `apps/server/.env.production.example`).
 
 **Free plan notu:** servis 15 dk istek almazsa uyur; sonraki ilk istek ~30 sn sürer. Demo için sorun değil.
+
+---
+
+## 1b) Mainnet analiz sunucusu → Render (SOW2 D2)
+
+`render.yaml`'daki ikinci servis `baret-api-mainnet`: aynı kod, `STELLAR_NETWORK=pubnet`, her zaman açık `starter` planı ve `/var/data`'ya bağlı 1 GB kalıcı disk (`BARET_DATA_DIR`). `autoDeploy: false`: deploy'u sahip elle başlatır.
+
+1. Render → Blueprint'i yeniden senkronla (veya **New → Blueprint**); `baret-api-mainnet` görünür. Plan ve disk ücretlidir: onayı sahip verir.
+2. **Elle girilecek:** `STELLAR_SOROBAN_RPC_URL` (`sync:false`). SDF mainnet için herkese açık Soroban RPC çalıştırmıyor; bir sağlayıcı seç (developers.stellar.org/docs/data/rpc/rpc-providers). URL erişim token'ı içerebilir: repoya, loglara, sohbete yazma.
+3. `DELTAG_API_KEYS` **bilerek yok**: herkese açık demo anahtarı mainnet'e gitmez. Her istek `POST /v1/keys` ile üretilmiş bir anahtarla gelir, sayılar da anahtar başına tutulur.
+4. Test: `https://baret-api-mainnet.onrender.com/health` → `{"status":"ok","network":"pubnet"}`. Adres farklı çıkarsa `packages/agent-guard/src/config.ts` → `DEFAULT_SERVER_URLS.pubnet`, agent-guard README ve CHANGELOG'u **npm publish'ten önce** düzelt.
+5. Mainnet RPC'ye ulaşılamazsa `/v1/analyze` hata döner, asla karar dönmez; agent-guard bunu "imzalama" sayar (`apps/server/test/api/network-binding.test.ts`).
+
+**Pilot anahtarları ve sayılar.** Her pilot geliştiriciye bir anahtar:
+
+```bash
+curl -s -X POST https://baret-api-mainnet.onrender.com/v1/keys \
+  -H 'content-type: application/json' -d '{"name":"pilot-<isim>"}'
+```
+
+Anahtar başına kullanım (Render → servis → **Shell**; salt okunur, çalışan sunucunun yanında güvenli):
+
+```bash
+BARET_DATA_DIR=/var/data node apps/server/dist/scripts/keys-report.js          # tablo (SOW ekran görüntüsü)
+BARET_DATA_DIR=/var/data node apps/server/dist/scripts/keys-report.js --json   # rapor için
+```
+
+Yerelde aynı komut: `pnpm --filter @stellar-thorn/server keys-report`. Anahtarlar ve sayılar yeniden başlatmada korunur: dosya atomik yazılır (geçici dosya + `rename`), SIGTERM'de bekleyen sayılar diske boşaltılır.
 
 ---
 

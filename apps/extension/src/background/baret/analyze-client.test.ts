@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ANALYZE_TIMEOUT_MS, analyzeTransaction, warmUpAnalyzer } from "./analyze-client";
+import { ANALYZE_BASE_URLS, ANALYZE_TIMEOUT_MS, analyzeTransaction, warmUpAnalyzer } from "./analyze-client";
 
 const REQ = {
   network: "testnet" as const,
@@ -96,5 +96,17 @@ describe("warmUpAnalyzer", () => {
     fetchMock.mockRejectedValue(new TypeError("offline"));
     await expect(warmUpAnalyzer({ baseUrl: BASE })).resolves.toBeUndefined();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("per-network analyze server", () => {
+  it("sends a pubnet request to the pubnet server and a testnet one to the testnet server", async () => {
+    fetchMock.mockImplementation(async () =>
+      jsonResponse({ safe: true, reasons: [], riskFindings: [], estimatedChanges: null, simulationWarnings: [] }),
+    );
+    await analyzeTransaction({ ...REQ, network: "pubnet" });
+    await analyzeTransaction(REQ);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(`${ANALYZE_BASE_URLS.pubnet}/v1/analyze`);
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(`${ANALYZE_BASE_URLS.testnet}/v1/analyze`);
   });
 });

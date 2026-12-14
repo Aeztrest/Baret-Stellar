@@ -25,16 +25,23 @@ npm install @stellar-thorn/agent-guard     # SDK
 npx baret --help                           # CLI (installed as `baret`)
 ```
 
-Node ≥ 20, ESM only. The one runtime dependency is `@stellar/stellar-sdk` 16; everything else is bundled.
+Node ≥ 22 (what `@stellar/stellar-sdk` 16 requires), ESM only. The one runtime dependency is `@stellar/stellar-sdk` 16; everything else is bundled.
 From a checkout of the monorepo instead: `pnpm install && pnpm build:guard && pnpm build:agent-guard`, then `node packages/agent-guard/dist/cli.js`.
 
 The package has two independent parts:
 
-- **Transaction firewall** (`AgentWallet`, `baret analyze | sign | submit`): needs a reachable Baret analyze server. The hosted one runs on **testnet** only; for mainnet analysis run your own (`apps/server` in the repo).
+- **Transaction firewall** (`AgentWallet`, `baret analyze | sign | submit`): needs a reachable Baret analyze server. On **pubnet** the default is Baret's hosted mainnet server, `https://baret-api-mainnet.onrender.com` (`GET /health` answers `{"status":"ok","network":"pubnet"}`), so a mainnet agent needs no server of its own. On **testnet** the default is a local server (`apps/server` in the repo). `BARET_API_URL` overrides either.
 - **On-chain spending limits** (`@stellar-thorn/agent-guard/spend-policy`, `baret limits …`): needs no server, only Soroban RPC. Works on testnet and mainnet; the deployed contract addresses are built in.
 
-For the firewall: run your own server (`pnpm dev:server`, see the repo root) or use a hosted one. The server needs an API key: create a free one with `POST /v1/keys`
-(see the developer portal at `/developers` on the showcase, or `apps/server`'s `GET /openapi.json`) and pass it as `BARET_API_KEY`.
+For the firewall the server needs an API key. Create a free one with `POST /v1/keys` on the server you use and pass it as `BARET_API_KEY`:
+
+```bash
+curl -s -X POST https://baret-api-mainnet.onrender.com/v1/keys \
+  -H 'content-type: application/json' -d '{"name":"my-agent"}'
+# → {"key":"baret_…", …}  shown once; store it as BARET_API_KEY
+```
+
+If the server cannot be reached or answers with an error, nothing is signed (fail-closed).
 
 ---
 
@@ -192,7 +199,7 @@ Resolved highest-priority first: **explicit options/flags → env → `~/.baret/
 
 | Setting | Env var | Notes |
 |---------|---------|-------|
-| Server URL | `BARET_API_URL` | default `http://localhost:8080` |
+| Server URL | `BARET_API_URL` | default: `https://baret-api-mainnet.onrender.com` on pubnet, `http://localhost:8080` on testnet |
 | API key | `BARET_API_KEY` | A key from `POST /v1/keys` (`baret_…`) or one of the server's `DELTAG_API_KEYS` |
 | Network | `BARET_NETWORK` | `testnet` (default) or `pubnet` |
 | Policy | `BARET_POLICY` | template id or inline JSON |

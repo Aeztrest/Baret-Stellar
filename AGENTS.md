@@ -20,7 +20,7 @@ x402 harcamalarına cüzdanda ve zincirde tavan koyar. pnpm monorepo, **testnet*
 ## Komutlar
 
 ```bash
-pnpm install                                     # Node ≥ 20, pnpm 9.15
+pnpm install                                     # Node ≥ 22, pnpm 9.15
 pnpm dev:server        # :8080   (apps/server/.env gerekir; örnek: apps/server/.env.example)
 pnpm dev:showcase      # :5175   (/api → :8080 proxy)
 pnpm dev:wallet        # :5180

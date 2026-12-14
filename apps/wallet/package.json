@@ -14,7 +14,7 @@
     "@stellar-thorn/swig-guard": "workspace:*",
     "@stellar-thorn/ui": "workspace:*",
     "@stellar-thorn/wallet-adapter": "workspace:*",
-    "@stellar/stellar-sdk": "^15.1.0",
+    "@stellar/stellar-sdk": "^16.4.1",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.468.0",
     "qrcode": "^1.5.4",

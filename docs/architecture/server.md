@@ -56,7 +56,8 @@ apps/server/src/
 ├── x402/                        facilitator-client.ts, merchant-config.ts (demo satıcı)
 ├── mcp/server.ts                MCP araç tanımları + çağrı
 ├── scripts/x402-setup.ts        Tek seferlik satıcı anahtarı/USDC trustline kurulumu
-└── scripts/chain-check.ts       Testnet canlılık kontrolü: MerchantSpendPolicy çalışıyor mu, smart-wallet wasm ve USDC var mı (çıkış kodu 1 = sorun)
+├── scripts/chain-check.ts       Testnet canlılık kontrolü: MerchantSpendPolicy çalışıyor mu, smart-wallet wasm ve USDC var mı (çıkış kodu 1 = sorun)
+└── scripts/keys-report.ts       Anahtar başına kullanım tablosu (`keys.json`'ı salt okur; `--json`)
 ```
 
 ## 2. Başlatma
@@ -127,7 +128,8 @@ Statik anahtar `timingSafeEqual` ile (SHA-256 özetleri üzerinden, uzunluk sız
   (`persistent:false`). Okunamayan dosya `keys.json.corrupt-<ts>` diye kenara alınır, üzerine yazılmaz.
 - Üst sınır `BARET_MAX_ISSUED_KEYS` (10.000), dolunca `POST /v1/keys` → 503 `UNAVAILABLE`.
 - Kullanım günlük sayaçları 30 günden eskiyse budanır. Yazma 2 sn debounce'lu, kapanışta zorlanır.
-- **Ephemeral disk uyarısı:** Render free gibi hostlarda `keys.json` her yeniden başlatmada silinir; kalıcı disk/volume gerekir (bkz. `DEPLOY.md`, `LIMITATIONS.md`).
+- **Ephemeral disk uyarısı:** Render free gibi hostlarda `keys.json` her yeniden başlatmada silinir; kalıcı disk/volume gerekir (bkz. `DEPLOY.md`, `LIMITATIONS.md`). `render.yaml`'daki mainnet servisi (`baret-api-mainnet`) bu yüzden `/var/data`'ya bağlı kalıcı disk kullanır (DEPLOY §1b).
+- **Rapor:** `pnpm --filter @stellar-thorn/server keys-report` (canlıda `node apps/server/dist/scripts/keys-report.js`) anahtar adı, önek, toplam / 7 gün / 30 gün ve `POST /v1/analyze` sayısını basar; hash'i basmaz, dosyaya yazmaz.
 
 ### 4.4 Limitler
 
@@ -155,7 +157,7 @@ Tarayıcının **okuyabildiği** başlıklar: `x-request-id`, `x-ratelimit-*`, `
 |---|---|---|---|
 | GET | `/` | yok | Ad, sürüm (`API_VERSION`), ağ, keşif linkleri |
 | GET | `/openapi.json` | yok | Canlı OpenAPI 3.0 (`buildOpenApi`, 60 sn cache, `Vary: Host`) |
-| GET | `/health` | yok | `{status:"ok"}` (rate-limit muaf) |
+| GET | `/health` | yok | `{status:"ok", network}` (`network`: `testnet` ya da `pubnet`) (rate-limit muaf); bir deployment'ın hangi ağa bağlı olduğunu herkese gösterir |
 | GET | `/health/ready` | yok | Soroban RPC `getNetwork` + passphrase kontrolü (+ x402 açıksa facilitator `getSupported`); 200 `ready` / 503 `degraded` |
 | GET | `/v1/meta` | yok | Ağ, USDC, auth modları, limitler, x402, attestation `signerPublicKey` |
 | GET | `/v1/detectors` | yok | `DETECTOR_CATALOG` (`?status=active|reserved`, `?category=`) |

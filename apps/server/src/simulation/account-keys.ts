@@ -2,6 +2,7 @@ import {
   Address,
   Asset,
   Operation,
+  type OperationRecord,
   Transaction,
   StrKey,
   xdr,
@@ -63,7 +64,7 @@ export function collectTxAccounts(tx: Transaction): TxAccountSet {
 }
 
 function walkOperation(
-  op: Operation,
+  op: OperationRecord,
   classic: Set<string>,
   contracts: Set<string>,
   assets: Set<string>,

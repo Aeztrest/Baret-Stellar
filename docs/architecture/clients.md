@@ -25,8 +25,11 @@ Bu yüzden tarayıcıdan bakınca API **aynı origin**'dir (CORS gerekmez).
 | `/cortex` | `sites/cortex/Cortex.tsx` | x402 saldırı konsolu (drift / asset-swap / blind) |
 | `/developers` | `pages/developers/*` | Herkese açık API portalı |
 | `/agents` | `pages/AgentsPage.tsx` | `agent-guard` SDK/CLI kontrol sayfası + canlı playground |
-| `/install` | `pages/InstallPage.tsx` | Eklenti zip indirme (`/baret-chrome.zip`, `/baret-firefox.zip`) + kurulum adımları |
+| `/install` | `pages/InstallPage.tsx` | Tek sayfalık kurulum rehberi: store linki (`STORE_LINKS`, onaya kadar boş → "pending review"), eklenti zip indirme (`/baret-chrome.zip`, `/baret-firefox.zip`) + geliştirici modu adımları, testnet uyarısı |
+| `/privacy` | `pages/PrivacyPage.tsx` | Eklenti ve site için gizlilik politikası (store listelerinden linklenir); neyin cihazda kalıp neyin analiz sunucusuna gittiğini koda göre anlatır |
 | `/docs` | `pages/DocsPage.tsx` | `docs/` dosyalarına GitHub linkleri |
+
+Ziyaret sayacı: `src/main.tsx` Vercel Web Analytics'i (`@vercel/analytics`) bağlar; çerez kullanmaz, URL'nin sorgu dizesi ve `#` kısmı gönderilmeden atılır. Yalnız Vercel'de, projede Analytics açıksa veri toplanır; `/privacy` bunu adıyla anlatır.
 
 Her rota `ErrorBoundary` + `Suspense` (lazy) ile sarılıdır; `RouteMeta` rota başına `<title>`/OG meta'yı yazar.
 
@@ -83,7 +86,7 @@ Görsel varlık kataloğu: [`apps/showcase/ASSET_PROMPTS.md`](../../apps/showcas
 Dosyalar: `pages/developers/{DevelopersPage,KeyPanel,Playground,Reference,Detectors,AgentPrompt}.tsx`, `endpoints.ts` (elle yazılmış referans kataloğu),
 `samples.ts` (Playground için hazır işlemler: normal ödeme + saldırılar; **yalnız analiz edilir, asla imzalanmaz/gönderilmez**),
 `snippets.ts` (cURL/JS/Python/Go), `hooks.ts`, `api.ts` (`callApi`, `PUBLIC_API_URL`).
-`AgentPrompt.tsx` + `agentPrompt.ts` + `agent-prompt.md`: bir AI ajanına yapıştırılan, ajanın **kendi cüzdanının** imza yoluna Baret'i bağlatan hazır prompt
+`AgentPrompt.tsx` + `agent-prompt-text.ts` + `agent-prompt.md`: bir AI ajanına yapıştırılan, ajanın **kendi cüzdanının** imza yoluna Baret'i bağlatan hazır prompt
 (`{{API_URL}}`, `{{NETWORK}}` yer tutucuları doldurulur). **Anahtar prompt'a hiç gömülmez**: prompt ajana anahtarı `BARET_API_KEY` ortam değişkeninden okumasını söyler,
 anahtarı sohbete yapıştırtmaz, ayarlı değilse durup insana nasıl üreteceğini anlatır ve anahtarı yalnız insan açıkça isterse kendisi üretir; ölü anahtar (`401`) BLOCK'tur, ajan
 kendi başına yenisini üretmez. Portal, anahtarı ortama koyacak satırı (`export`, `.env`, PowerShell) ekranda maskeli gösterir, **Copy** tam anahtarı kopyalar.

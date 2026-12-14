@@ -2,6 +2,7 @@ import {
   Address,
   Asset,
   Operation,
+  type OperationRecord,
   Transaction,
   xdr,
 } from "@stellar/stellar-sdk";
@@ -63,7 +64,7 @@ export function decodeTransactionOperations(
 }
 
 function decodeOperation(
-  op: Operation,
+  op: OperationRecord,
   index: number,
   contractSet: Set<string>,
   assetSet: Set<string>,

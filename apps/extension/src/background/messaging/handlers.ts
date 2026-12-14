@@ -65,6 +65,8 @@ import {
   newRequestId,
 } from "../wallet-standard/sign-queue";
 import { analyzeTransaction } from "../baret/analyze-client";
+import { analyzeKeyOptions } from "../baret/analyze-key";
+import { pubnetAnalyzeKeySlot } from "../baret/analyze-key-storage";
 import { analyzeSep10Challenge } from "../sep/sep10-challenge";
 import { trustlineException } from "../sep/trustline-exception";
 import { verifyWithdrawal, type WithdrawVerdict } from "../sep/withdraw-verify";
@@ -1124,7 +1126,7 @@ const txAnalyzeRequestHandler: Handler<"tx.analyzeRequest"> = async ({
         ? { ...policy, blockTrustlineChanges: false, blockUnlimitedTrustlines: false }
         : policy,
     },
-    { apiKey: "dev-key-change-me" },
+    analyzeKeyOptions(snap.network, pubnetAnalyzeKeySlot),
   );
   const withNote = exception ? { ...result, reasons: [...result.reasons, exception.note] } : result;
   return annotateWithdrawal(withNote, withdrawal);
