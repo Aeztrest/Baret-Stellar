@@ -6,7 +6,8 @@ Bu monorepo 4 parça halinde yayınlanır. Hepsi ücretsiz katmanlarda barınabi
 |-------|-----|--------|-------|
 | `apps/server` | Fastify Node API | **Render** (free web service) | 0 ₺ (15 dk hareketsizlikte uyur) |
 | `apps/server` (mainnet) | Aynı sunucu, `STELLAR_NETWORK=pubnet` | **Render** (`starter` + 1 GB disk, §1b) | Ücretli (sahip öder) |
-| `apps/showcase` | Vite/React SPA → backend'e `/api/v1/analyze` ile bağlanır | **Vercel** | 0 ₺ |
+| `apps/showcase` | Vite/React SPA → backend'e `/api/v1/analyze` ile bağlanır | **Vercel** (`baret-stellar.vercel.app`) | 0 ₺ |
+| `baret_docs` | Next.js API doküman sitesi | **Vercel** (`baret-docs.vercel.app`, kök dizin `baret_docs`, bkz. `baret_docs/README.md`) | 0 ₺ |
 | `apps/wallet` | Vite/React SPA (statik; analiz için yine API sunucusuna bağlanır, bkz. §3) | **Vercel / Cloudflare Pages** | 0 ₺ |
 | `apps/extension` | Tarayıcı eklentisi | Lokal build → tarayıcıya yükle (yayın değil) | 0 ₺ |
 

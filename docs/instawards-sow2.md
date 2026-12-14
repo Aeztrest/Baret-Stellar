@@ -15,8 +15,8 @@
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
-| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası, liste metni, kontrol listesi | Showcase deploy; ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
-| TS.3 | Docs sitesi, kurulum rehberi, analytics | 🟡 kurulum rehberi ✅ | Analytics sağlayıcısı seçimi ve hesap (sahip), sonra ekleme; `baret_docs` yayını için hesap/proje (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
+| TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ `render.yaml` servisi, `/health` ağı gösteriyor, fail-closed testi | Render'da servis + ödeme + `STELLAR_SOROBAN_RPC_URL` girişi, deploy (sahip) |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
 | TS.6 | `agent-guard` 0.2.0 | ✅ kod, CHANGELOG, README | Mainnet servisi canlı olduktan sonra `npm publish` (sahip, etkileşimli terminal) |
@@ -45,7 +45,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 - Kurulum rehberi: `/install` tek sayfa. Store linkleri `InstallPage.tsx` → `STORE_LINKS`; dolunca store kurulumu öne geçer, geliştirici modu yedek kalır. Sayfa testnet uyarısını ve gizlilik linkini gösterir.
 - Analytics: Vercel Web Analytics (`apps/showcase/src/main.tsx`; çerezsiz, sorgu dizesi ve `#` kısmı gönderilmeden atılır). `/privacy` sağlayıcıyı adıyla yazıyor. Vercel'de açıldı (2026-12-14); kod `main`'e girince sayım başlar. DataPocket da önerildi; genç bir servis olduğu ve işletenin/sunucu yerinin belirtilmediği için şimdilik eklenmedi.
 - Showcase adresi: `https://baret-stellar.vercel.app` (Vercel projesi `baret-stellar`, `main` dalından otomatik yayın). `usebaret.com` başka projeye ait; SOW alan adı şart koşmuyor. Store'ların istediği gizlilik linki (`/privacy`), kurulum sayfası (`/install`), ziyaret sayısı ve pilot demoları buna bağlı. Web Analytics 2026-12-14'te açıldı; `/privacy` ve sayaç kodu ancak `feat/sow2` `main`'e girince yayına çıkar.
-- Docs sitesi (`baret_docs`): yayın için hesap/proje adımı sahipte.
+- Docs sitesi: `https://baret-docs.vercel.app` (Vercel projesi `baret-docs`, `main`'den otomatik yayın; `baret_docs/README.md` → Deploy).
 
 ## TS.4–TS.5: mainnet sunucusu ve anahtarlar
 
@@ -66,7 +66,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 | Teslimat | Kanıt | Durum |
 |---|---|---|
 | D1 | Chrome ve AMO linki ya da gönderim onayı | ⏳ sahip |
-| D1 | Docs sitesi URL'si | ⏳ sahip |
+| D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık; kodun `main`'e girmesi ve birkaç gün veri |
 | D2 | Mainnet `/health` URL'si | ⏳ deploy |

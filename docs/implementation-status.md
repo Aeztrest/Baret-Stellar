@@ -155,4 +155,4 @@ Bu doküman yazılırken canlı testnet doğrulaması yapılmamıştı. **Sonrad
 | Anahtar başına kullanım raporu | ✅ `apps/server/src/scripts/keys-report.ts`; yeniden başlatmada korunma gerçek süreçle denendi (2026-12-11) |
 | Sunucu Render free, showcase Vercel | ✅ |
 | `docker compose` | 🟡 Dockerfile filtre adı düzeltilmiş görünüyor (çalışma ağacında); `frozen-lockfile` + kısmi manifest kopyası ile derlemenin çalıştığı **doğrulanmadı** |
-| `baret_docs` deploy tanımı | ⏳ (CI yalnız lint+build ediyor) |
+| `baret_docs` deploy tanımı | ✅ Vercel projesi `baret-docs`, `https://baret-docs.vercel.app` (2026-12-14), `main`'den otomatik · `baret_docs/vercel.json` |
