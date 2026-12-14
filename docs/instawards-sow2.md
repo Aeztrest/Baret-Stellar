@@ -68,8 +68,8 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 | D1 | Chrome ve AMO linki ya da gönderim onayı | ⏳ sahip |
 | D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
-| D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık; kodun `main`'e girmesi ve birkaç gün veri |
-| D2 | Mainnet `/health` URL'si | ⏳ deploy |
+| D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
+| D2 | Mainnet `/health` URL'si | ✅ https://baret-api-mainnet.onrender.com/health (2026-12-15) |
 | D2 | npm'de agent-guard 0.2.0 | ⏳ yayın |
 | D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | ⏳ sahip |
 | D2 | Anahtar başına sayıların ekran görüntüsü | ⏳ pilot anahtarları |
