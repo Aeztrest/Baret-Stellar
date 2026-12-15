@@ -17,7 +17,8 @@ export default defineManifest(({ mode }) => {
 
   return {
     manifest_version: 3,
-    name: "Baret Smart Wallet",
+    // The Monad build is listed on the Chrome Web Store as "Baret"; this name keeps the two apart.
+    name: "Baret for Stellar",
     short_name: "Baret",
     version: pkg.version,
     // Store listings must say testnet (Instawards SOW2); keep under Chrome's 132-character limit.

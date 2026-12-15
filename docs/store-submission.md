@@ -1,9 +1,9 @@
 # Store gönderimi: Chrome Web Store ve Firefox AMO
 
 > SOW2 Deliverable 1 (TS.2). Sahibin her store panelinde izleyeceği kontrol listesi ve yapıştırılacak metinler.
-> Listede kullanılan metinler İngilizcedir (store'da görünen metin). Son güncelleme: 2026-12-11.
+> Listede kullanılan metinler İngilizcedir (store'da görünen metin). Son güncelleme: 2026-12-16.
 
-Gönderimi sahip kendi geliştirici hesaplarıyla yapar. Chrome geliştirici kaydı tek seferlik bir ücret ister; AMO ücretsizdir. Kanıt: her store'un gönderim onayı (inceleme sürüyorsa) ya da liste linki.
+Gönderimi sahip kendi geliştirici hesaplarıyla yapar. Chrome geliştirici hesabı zaten açık (Monad sürümü aynı hesapta), yeni kayıt ücreti yok; AMO ücretsizdir. Kanıt: her store'un gönderim onayı (inceleme sürüyorsa) ya da liste linki.
 
 ## 1. Paketleri temiz ağaçtan üret
 
@@ -19,7 +19,7 @@ Gönderilen sürüm numarası `apps/extension/package.json` → `version`. Her y
 
 ## 2. Hem iki store'da ortak
 
-- **Ad:** Baret Smart Wallet
+- **Ad:** Baret for Stellar. Chrome Web Store'daki "Baret" (`djhblncjpmnnnllhaobkjdpleokpmjjg`) Monad sürümüdür; Stellar eklentisi ona yeni sürüm olarak **yüklenmez**, aynı geliştirici hesabında **New item** olarak açılır.
 - **Kısa açıklama** (manifest'teki, ≤132 karakter): `Stellar testnet wallet that reads every transaction before you sign, says what it does, and blocks the dangerous ones.`
 - **Gizlilik politikası URL'si:** `https://baret-stellar.vercel.app/privacy` (sayfa: `apps/showcase/src/pages/PrivacyPage.tsx`). Showcase'i bu sürümle deploy etmeden gönderme: inceleyici linki açar.
 - **Testnet etiketi (SOW D1 şartı):** açıklamanın ilk satırı ve ekran görüntüleri testnet olduğunu göstermeli (popup üst şeridinde "Testnet" yazar). Arayüz yalnız testnet cüzdanı oluşturur; ağ değiştirme düğmesi yoktur.

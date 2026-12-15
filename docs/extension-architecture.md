@@ -47,7 +47,7 @@ Source of truth: `apps/extension/manifest.config.ts` (crxjs `defineManifest`, on
 
 | Field | Value |
 |---|---|
-| Name / version | `Baret Smart Wallet`, version from `package.json` |
+| Name / version | `Baret for Stellar`, version from `package.json` |
 | Action / options | popup `src/popup/index.html`; Chrome `options_page`, Firefox `options_ui` (`open_in_tab`) |
 | Background | Chrome `service_worker` (module); Firefox `background.scripts` (module, needs Firefox ≥ 128) |
 | Content script | `src/content/index.ts`, `<all_urls>`, `document_start`, `all_frames: false` (default isolated world) |
