@@ -70,6 +70,7 @@ Panel: Chrome Web Store Developer Dashboard → **New item** → `baret-chrome.z
 - **Remote code:** No. Tüm kod pakette; sunucudan yalnız JSON karar gelir.
 - **Data usage:** "Financial and payment information" işaretle (imzalanacak işlem ve açık adres analiz sunucusuna gider). Diğerleri hayır. Üç beyan kutusunu (satmıyoruz, ilgisiz amaçla kullanmıyoruz, kredi için kullanmıyoruz) işaretle.
 - **Visibility:** Public (ya da önce Unlisted). İnceleme süresi Google'a bağlıdır.
+- **Beklenen uyarı:** gönderirken "Geniş Ana Makine İzinleri" (broad host permissions) uyarısı çıkar; sebep `<all_urls>` içerik betiği. Engel değildir, yalnız incelemeyi uzatabilir. `activeTab` ya da site listesine geçilmez: dApp'ler cüzdanı kendisi çağıramaz olur.
 
 ## 4. Firefox AMO
 
