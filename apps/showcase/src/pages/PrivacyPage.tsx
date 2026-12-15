@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Last updated {UPDATED}</p>
         <h1 className="mt-4 font-display text-4xl sm:text-5xl font-semibold uppercase tracking-[-0.03em]">Privacy policy</h1>
         <p className="mt-6 text-muted-foreground leading-relaxed">
-          This covers the Baret browser extension ("Baret Smart Wallet") and this website. Baret runs on the
+          This covers the Baret browser extension ("Baret for Stellar") and this website. Baret runs on the
           Stellar <b className="text-foreground">testnet</b>: it holds test tokens, not real funds. We do not sell
           data, show ads or track you across sites.
         </p>
