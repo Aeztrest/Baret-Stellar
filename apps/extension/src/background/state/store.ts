@@ -25,14 +25,17 @@ export function getSnapshot(): WalletStateSnapshot {
 export function dispatch(action: Action): WalletState {
   const prev = snapshot(current);
   current = reduce(current, action);
-  const next = snapshot(current);
-  if (!shallowEqual(prev, next)) {
-    for (const l of listeners) {
-      try { l(next, prev); }
-      catch (err) { console.error("[BARET] state listener threw:", err); }
-    }
-  }
+  notify(prev);
   return current;
+}
+
+function notify(prev: WalletStateSnapshot): void {
+  const next = snapshot(current);
+  if (shallowEqual(prev, next)) return;
+  for (const l of listeners) {
+    try { l(next, prev); }
+    catch (err) { console.error("[BARET] state listener threw:", err); }
+  }
 }
 
 export function subscribe(l: Listener): () => void {
@@ -40,9 +43,16 @@ export function subscribe(l: Listener): () => void {
   return () => listeners.delete(l);
 }
 
-/** Replace the current state wholesale. only for cold-boot rehydration. */
+/**
+ * Replace the current state wholesale. only for cold-boot rehydration.
+ * Listeners are told: a page that asked for state while the worker was still
+ * reading the keystore got the "uninitialized" default and would otherwise
+ * stay on the setup screen with a wallet already on disk.
+ */
 export function rehydrate(s: WalletState): void {
+  const prev = snapshot(current);
   current = s;
+  notify(prev);
 }
 
 function shallowEqual<T extends object>(a: T, b: T): boolean {

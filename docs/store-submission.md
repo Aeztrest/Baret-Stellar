@@ -41,7 +41,7 @@ Your secret key is encrypted with your passphrase and never leaves your device. 
 Open source: https://github.com/Aeztrest/Baret-Stellar
 ```
 
-**Ekran görüntüleri** (Chrome: 1280×800 veya 640×400, en az 1; AMO: isteğe bağlı). Showcase'i testnet'te açıp şunları çek:
+**Ekran görüntüleri** (Chrome: 1280×800 veya 640×400, en az 1; AMO: isteğe bağlı). 2026-12-16'da bu build'le testnet'te üretilen set (repoya girmez, sahipte): Blocked kararı (ClaimHub oltalama), Caution kararı (ClaimHub güvenli talep), popup ana ekranı, Policies; ayrıca küçük tanıtım karosu 440×280 ve marquee 1400×560. Yeniden çekmek için showcase'i testnet'te açıp şunları çek:
 
 1. Popup ana ekranı, üstte "Testnet" etiketi ve bakiye.
 2. ClaimHub güvenli talep: Safe kararı.

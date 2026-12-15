@@ -57,9 +57,9 @@ function Guard({ children }: { children: React.ReactNode }) {
   if (state.phase === "uninitialized" && loc.pathname !== "/onboarding") {
     return <Navigate to="/onboarding" replace />;
   }
-  if (state.phase !== "uninitialized" && loc.pathname === "/onboarding") {
-    return <Navigate to="/" replace />;
-  }
+  // No redirect out of /onboarding once a wallet exists: the wizard creates the
+  // wallet at step 3 and still has to show the recovery phrase, funding and
+  // policy steps. Onboarding itself sends an existing wallet home from step 1.
 
   if (POPUP_LIKE.has(loc.pathname)) return <>{children}</>;
   return (

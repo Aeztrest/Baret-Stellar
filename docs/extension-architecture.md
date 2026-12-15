@@ -97,7 +97,7 @@ src/background/
 ### 3.2 Service-worker lifecycle (MV3)
 
 The worker is not persistent. Module-level state (decrypted seed, sub-key cache, cached passphrase, pending sign queue, attempt-limiter counters, the 8-second monitor loop) **dies with the worker**. On the next wake `bootstrap()` rehydrates only
-non-secret state from the keystore and sets the phase to `locked`, so a suspended worker means the user must unlock again. This is deliberate: key material must not be persisted just to survive worker restarts. There is no keep-alive alarm (the `alarms` permission is not requested).
+non-secret state from the keystore and sets the phase to `locked`, so a suspended worker means the user must unlock again. Reading the keystore is async, so a page can ask for state first and get the `uninitialized` default; `rehydrate()` therefore emits `state.changed` like any dispatch (`background/state/store.test.ts`). This is deliberate: key material must not be persisted just to survive worker restarts. There is no keep-alive alarm (the `alarms` permission is not requested).
 
 ### 3.3 State machine
 
@@ -251,7 +251,7 @@ Transactions the wallet submits itself must be in history or they are reported a
 
 - **Popup** (`src/popup`): `PopupApp` switches on the phase: `UninitializedScreen` (opens onboarding in a tab), `LockedScreen`, `SignRequest` or `ConnectApproval` (chosen by polling `tx.peekRequest` every 600 ms), otherwise the tabbed shell (Home / Activity / Allowances / Settings). When opened as a window for a request the background appends `?window=1`.
   `SignRequest` renders the verdict (Safe / Caution / Blocked; overriding a Blocked verdict needs a 1.5 s press-and-hold) and the mandate terms for x402 approvals.
-- **Options** (`src/options`, `HashRouter`): `/onboarding` (8 steps: welcome, passphrase, generate/import, backup + quiz, fund, provision smart wallet, policy template, done), `/` Home, `/activity`, `/sites`, `/sites/:b64`, `/policies` (presets, toggles, raw JSON), `/x402` (console), `/settings` (network, export, reset). There is no standalone Allowances page in options.
+- **Options** (`src/options`, `HashRouter`): `/onboarding` (8 steps: welcome, passphrase, generate/import, backup + quiz, fund, provision smart wallet, policy template, done; the options shell does not redirect away from `/onboarding` once the wallet exists, because the wizard creates it at step 3 and still has the backup step to show. `Onboarding` sends an existing wallet home from step 1), `/` Home, `/activity`, `/sites`, `/sites/:b64`, `/policies` (presets, toggles, raw JSON), `/x402` (console), `/settings` (network, export, reset). There is no standalone Allowances page in options.
 - Both load the Google Fonts stylesheet from `fonts.googleapis.com` in their HTML (styles only; CSP restricts scripts).
 
 ---
