@@ -19,7 +19,7 @@
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
-| TS.6 | `agent-guard` 0.2.0 | ✅ kod, CHANGELOG, README | Mainnet servisi canlı olduktan sonra `npm publish` (sahip, etkileşimli terminal) |
+| TS.6 | `agent-guard` 0.2.0 | ✅ npm'de (2026-12-15): https://www.npmjs.com/package/@stellar-thorn/agent-guard (`latest` = 0.2.0) | — |
 | TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ şablonlar: [`pilot-templates.md`](./pilot-templates.md) | Kayıtlar, notlar, read-out (sahip) |
 
 ## TS.1: protocol 30
@@ -58,7 +58,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 - `network: "pubnet"` ve sunucu verilmemişse varsayılan `https://baret-api-mainnet.onrender.com`; `BARET_API_URL` önce gelir; testnet varsayılanı `localhost:8080` kaldı. Fail-closed değişmedi.
 - **Yayından önce:** mainnet servisi canlı ve `/health` `pubnet` diyor (2026-12-15 doğrulandı); adres varsayılanla aynı, kodda değişiklik gerekmedi.
-- Yayın: sahip, etkileşimli terminalde `cd packages/agent-guard && npm publish` (2FA). `prepublishOnly` typecheck + test + build'i koşar.
+- Yayın: sahip, etkileşimli terminalde `cd packages/agent-guard && npm publish` (2FA). `prepublishOnly` typecheck + test + build'i koşar. 0.2.0 yayımlandı (2026-12-15); boş klasöre kayıt defterinden kuruldu, `baret --help` çalıştı, paket mainnet sunucusunu gösteriyor.
 - Mainnet servisi canlı olunca kök `README.md` → "At a glance" (şu an "Testnet only") ve `LIMITATIONS.md` mainnet adresiyle güncellenir.
 
 ## Kanıtlar (SOW §6.1)
@@ -70,7 +70,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
 | D2 | Mainnet `/health` URL'si | ✅ https://baret-api-mainnet.onrender.com/health (2026-12-15) |
-| D2 | npm'de agent-guard 0.2.0 | ⏳ yayın |
+| D2 | npm'de agent-guard 0.2.0 | ✅ https://www.npmjs.com/package/@stellar-thorn/agent-guard (2026-12-15) |
 | D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | ⏳ sahip |
 | D2 | Anahtar başına sayıların ekran görüntüsü | ⏳ pilot anahtarları |
 | D3 | YouTube linkleri, oturum notları, geliştirici commit/tx linkleri, read-out | ⏳ sahip |
