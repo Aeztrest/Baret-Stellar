@@ -15,7 +15,7 @@
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
-| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Ekran görüntüleri; Chrome kaydı ve iki gönderim (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome: gönderildi 2026-12-16, incelemede. Kalan: onay/liste linki, AMO gönderimi (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
@@ -37,6 +37,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 - Manifest: kullanılmayan `alarms` izni ve `x402.org` host izinleri çıkarıldı; analiz sunucusu (`baret-stellar.onrender.com`) store build'inde izinli, `localhost` yalnız dev build'de. Açıklama "Stellar testnet wallet…" ile başlıyor. Firefox: `data_collection_permissions.required = ["financialAndPaymentInfo"]` (önceki `[]` AMO'nun yeni kurallarına uymuyordu).
 - Gizlilik politikası: showcase `/privacy` (`apps/showcase/src/pages/PrivacyPage.tsx`), footer'da link.
+- **Chrome gönderimi (2026-12-16):** sahip New item olarak gönderdi, incelemede. Store "geniş host izni" uyarısı verdi; `activeTab` ya da site listesi önerisi uygulanmadı, çünkü dApp'lerin cüzdanı kendisi çağırabilmesi için sağlayıcının her sayfada hazır olması gerekir (diğer cüzdan eklentileri de böyle).
 - Gönderim adımları, izin gerekçeleri, liste metni: [`store-submission.md`](./store-submission.md). AMO, küçültülmüş kod yüzünden kaynak arşivi ister; komutu orada.
 - **Ağ (2026-12-14):** sahip önce mainnet'in açık kalmasını istedi, sonra "her şey SOW'a uygun olsun" dedi. SOW D1 eklentinin "açıkça testnet" etiketlenmesini, §4.1 de eklentinin denetime kadar testnet'te kalmasını söylüyor. Kontrolde arayüzde zaten ağ değiştirme olmadığı görüldü (kurulum hep testnet cüzdanı oluşturur). Sonuç: liste, manifest, `/install` ve `/privacy` testnet diyor; store build'i mainnet sunucu iznini istemiyor. Pubnet isteklerini mainnet sunucusuna yönlendiren ve anahtarı kendisi alan kod (`apps/extension/src/background/baret/analyze-key.ts`) birim testli altyapı olarak duruyor, kullanıcıya açık değil.
 
@@ -65,7 +66,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 | Teslimat | Kanıt | Durum |
 |---|---|---|
-| D1 | Chrome ve AMO linki ya da gönderim onayı | ⏳ sahip |
+| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra. AMO ⏳ |
 | D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
