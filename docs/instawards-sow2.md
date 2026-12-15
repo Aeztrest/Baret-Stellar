@@ -66,7 +66,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 | Teslimat | Kanıt | Durum |
 |---|---|---|
-| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra. AMO ⏳ |
+| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi, item ID `efpbaelnjfblaedokgkfknoibbjdlpnl` (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra açılır: https://chromewebstore.google.com/detail/efpbaelnjfblaedokgkfknoibbjdlpnl. AMO ⏳ |
 | D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |

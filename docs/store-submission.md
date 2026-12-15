@@ -19,7 +19,7 @@ Gönderilen sürüm numarası `apps/extension/package.json` → `version`. Her y
 
 ## 2. Hem iki store'da ortak
 
-- **Ad:** Baret for Stellar. Chrome Web Store'daki "Baret" (`djhblncjpmnnnllhaobkjdpleokpmjjg`) Monad sürümüdür; Stellar eklentisi ona yeni sürüm olarak **yüklenmez**, aynı geliştirici hesabında **New item** olarak açılır.
+- **Ad:** Baret for Stellar. Chrome Web Store'daki "Baret" (`djhblncjpmnnnllhaobkjdpleokpmjjg`) Monad sürümüdür; Stellar eklentisi ona yeni sürüm olarak **yüklenmez**, aynı geliştirici hesabında **New item** olarak açılır. Açılan kaydın ID'si: `efpbaelnjfblaedokgkfknoibbjdlpnl` (2026-12-16).
 - **Kısa açıklama** (manifest'teki, ≤132 karakter): `Stellar testnet wallet that reads every transaction before you sign, says what it does, and blocks the dangerous ones.`
 - **Gizlilik politikası URL'si:** `https://baret-stellar.vercel.app/privacy` (sayfa: `apps/showcase/src/pages/PrivacyPage.tsx`). Showcase'i bu sürümle deploy etmeden gönderme: inceleyici linki açar.
 - **Testnet etiketi (SOW D1 şartı):** açıklamanın ilk satırı ve ekran görüntüleri testnet olduğunu göstermeli (popup üst şeridinde "Testnet" yazar). Arayüz yalnız testnet cüzdanı oluşturur; ağ değiştirme düğmesi yoktur.
