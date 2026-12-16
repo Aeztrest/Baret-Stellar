@@ -35,6 +35,7 @@ import { activeAccountEntry, readKeystore, updateAccountEntry } from "../db/keys
 import { getActiveIndex, useAuthority } from "../crypto/session";
 import { getNetworkPassphrase, getSorobanRpcUrl } from "../rpc/connection";
 import { SMART_WALLET_WASM_HASH } from "./smart-wallet-config";
+import { appendHistory } from "../db/history";
 
 export interface ProvisionResult {
   smartWalletAddress: string;
@@ -79,7 +80,24 @@ export async function provisionSmartWallet(
     );
   }
 
-  const smartWalletAddress = await deploySmartWallet(authority);
+  const { contractId: smartWalletAddress, txHash } = await deploySmartWallet(authority);
+
+  // The chain monitor flags any transaction on the authority that is not in
+  // history as "drift"; without this row every new wallet opened with a
+  // high-severity alert about its own deploy.
+  if (txHash) {
+    await appendHistory({
+      type: "send",
+      accountPubkey: acct.authorityPubkey,
+      signature: txHash,
+      origin: null,
+      summary: "Created your smart wallet on-chain",
+      decision: "allow",
+      reasons: [],
+      broadcast: true,
+      createdAt: Date.now(),
+    }).catch((err) => console.warn("[BARET] couldn't record the deploy:", err));
+  }
 
   await updateAccountEntry(row, getActiveIndex(), { smartWalletAddress });
 
@@ -95,7 +113,9 @@ export async function provisionSmartWallet(
  * transaction with `authority` as both the fee-paying source account and
  * the wallet's first (durable, unlimited) Ed25519 signer.
  */
-async function deploySmartWallet(authority: Keypair): Promise<string> {
+async function deploySmartWallet(
+  authority: Keypair,
+): Promise<{ contractId: string; txHash: string | null }> {
   const networkPassphrase = getNetworkPassphrase();
   const rpcUrl = getSorobanRpcUrl();
   const authorityRawPublicKey = authority.rawPublicKey();
@@ -159,7 +179,7 @@ async function deploySmartWallet(authority: Keypair): Promise<string> {
     );
   }
 
-  return contractId;
+  return { contractId, txHash: sendResult.sendTransactionResponse?.hash ?? null };
 }
 
 function authorityAddress(authority: Keypair): string {
