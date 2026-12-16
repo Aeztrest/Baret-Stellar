@@ -95,7 +95,11 @@ export function DetectorExplorer({ state }: { state: Loaded<{ count: number; det
             <p className="mt-1 text-sm font-semibold">{d.title}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d.description}</p>
             <p className="mt-2.5 text-xs text-muted-foreground">
-              {d.policyFlag ? (
+              {d.blocksUnless ? (
+                <>
+                  Blocks unless you set <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-foreground">{d.blocksUnless}</code>
+                </>
+              ) : d.policyFlag ? (
                 <>
                   Blocks when you set <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-foreground">{d.policyFlag}</code>
                 </>

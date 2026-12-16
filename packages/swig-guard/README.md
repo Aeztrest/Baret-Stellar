@@ -3,6 +3,8 @@
 The guard SDK: Baret's `GuardPolicy` type with the Strict / Balanced / Permissive templates, and a client for the analyze server's `POST /v1/analyze`. **It never signs and never submits**, and it does not depend on `@stellar/stellar-sdk` (it is bundled into the browser extension and the web wallet).
 (The name is legacy: "swig" was a Solana wallet in an earlier version of the project.)
 
+**Not on npm.** `@stellar-thorn/agent-guard` (on npm) re-exports `TransactionGuard`, the policy templates and the error types, so `npm i @stellar-thorn/agent-guard` gives you this SDK; it brings `@stellar/stellar-sdk` with it.
+
 Where it sits and why it is separate: [`docs/architecture/packages.md`](../../docs/architecture/packages.md). The policy fields and where each is enforced: [`docs/policy-dsl.md`](../../docs/policy-dsl.md).
 
 ```ts

@@ -76,7 +76,10 @@ export function registerDeveloperRoutes(app: FastifyInstance, deps: DeveloperDep
     reply.header("cache-control", "public, max-age=60");
     reply.header("vary", "Host");
     return reply.send(
-      buildOpenApi({ serverUrl: `${req.protocol}://${req.host}`, config }),
+      // The Host header, not req.host: behind trustProxy req.host follows
+      // X-Forwarded-Host, so the spec fetched through the showcase's /api
+      // rewrite named the Vercel site, where /v1 routes do not exist.
+      buildOpenApi({ serverUrl: `${req.protocol}://${req.headers.host ?? req.host}`, config }),
     );
   });
 

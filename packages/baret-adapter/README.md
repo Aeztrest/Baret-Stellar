@@ -2,6 +2,8 @@
 
 (Directory `packages/baret-adapter`, package name `@stellar-thorn/wallet-adapter`.)
 
+**Not on npm**, and the standalone wallet it talks to is not hosted: use it from a checkout of the monorepo with `pnpm dev:wallet`. A dApp that wants Baret for its users connects to the browser extension instead (`window.baretStellar`, see the [SDKs page](https://baret-docs.vercel.app/sdks#web-dapp)).
+
 A small `postMessage` bridge that lets a dApp talk to the **standalone web wallet** (`apps/wallet`): it opens the wallet's `/connect` or `/sign` page in a popup, performs a handshake and returns the signed transaction XDR.
 It has no runtime dependencies and does not touch the Stellar SDK; transport is base64 XDR strings.
 

@@ -42,6 +42,27 @@ interface GlobalFlags {
   json: boolean;
 }
 
+/**
+ * A 401 used to print "analyze server unreachable", which sent people
+ * debugging their network instead of their key. Say what the server said.
+ */
+function describeAnalyzeError(err: AnalyzeError): string {
+  if (err.status === 401 || err.status === 403) {
+    return `the analyze server refused the API key (HTTP ${err.status}). Set BARET_API_KEY to a key created with POST /v1/keys on this same server`;
+  }
+  if (err.status != null) {
+    let detail = "";
+    try {
+      const body = JSON.parse(err.responseBody ?? "") as { error?: { message?: string } };
+      if (body.error?.message) detail = `: ${body.error.message}`;
+    } catch {
+      /* not JSON */
+    }
+    return `the analyze server answered HTTP ${err.status}${detail}`;
+  }
+  return `analyze server unreachable: ${err.message}`;
+}
+
 function fail(message: string, json: boolean): never {
   if (json) {
     process.stdout.write(JSON.stringify({ ok: false, error: message }) + "\n");
@@ -154,7 +175,7 @@ async function cmdAnalyze(xdrArg: string | undefined, flags: GlobalFlags): Promi
     return ev.decision === "allow" ? EXIT_OK : EXIT_BLOCKED;
   } catch (err) {
     if (err instanceof AnalyzeError) {
-      fail(`analyze server unreachable (fail-closed): ${err.message}`, flags.json);
+      fail(`${describeAnalyzeError(err)} (fail-closed)`, flags.json);
     }
     fail(err instanceof Error ? err.message : String(err), flags.json);
   }
@@ -229,7 +250,7 @@ function handleSignError(err: unknown, flags: GlobalFlags): number {
     return EXIT_BLOCKED;
   }
   if (err instanceof AnalyzeError) {
-    fail(`analyze server unreachable (fail-closed, not signed): ${err.message}`, flags.json);
+    fail(`${describeAnalyzeError(err)} (fail-closed, not signed)`, flags.json);
   }
   fail(err instanceof Error ? err.message : String(err), flags.json);
 }

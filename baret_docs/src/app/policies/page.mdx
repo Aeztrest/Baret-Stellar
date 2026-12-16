@@ -175,7 +175,7 @@ curl https://baret-stellar.onrender.com/v1/policy/schema
 
 <Note>
   There are no named rule profiles or a rule DSL in the API. The MCP tool
-  `baret_list_profiles` lists some profile names and `baret_analyze` accepts a
-  `policyProfile` argument, but the server does not apply profiles to
-  analysis. Use the `policy` object.
+  `baret_list_profiles` lists some profile names that the server does not
+  apply. `baret_analyze` takes one of the three presets above as `policy`
+  (default `balanced`). Over HTTP, use the `policy` object.
 </Note>

@@ -154,9 +154,10 @@ function HowItWorks() {
 function Quickstart({ policyId }: { policyId: PolicyTemplateId }) {
   const sdkSnippet = `import { AgentWallet } from "@stellar-thorn/agent-guard";
 
-// Secret is read from BARET_AGENT_SECRET; never hard-code it.
+// Secret and key come from the environment; never hard-code them.
 const agent = AgentWallet.fromSecret(process.env.BARET_AGENT_SECRET!, {
-  serverUrl: "http://localhost:8080",
+  serverUrl: "https://baret-stellar.onrender.com", // hosted testnet server
+  apiKey: process.env.BARET_API_KEY,
   network: "testnet",
   policy: "${policyId}",
 });
@@ -166,8 +167,13 @@ const { hash, explorerUrl } = await agent.guardedSubmit(transactionXdr);
 //  ↳ throws GuardBlockedError if the policy blocks it. The key never signs.
 console.log("sent:", hash, explorerUrl);`;
 
-  const cliSnippet = `# One-time config (secret stays out of the file)
-baret init --server http://localhost:8080 --network testnet --policy ${policyId}
+  const cliSnippet = `# A free API key for the hosted testnet server (shown once)
+curl -s -X POST https://baret-stellar.onrender.com/v1/keys \\
+  -H 'content-type: application/json' -d '{"name":"my-agent"}'
+export BARET_API_KEY=baret_...
+
+# One-time config (secret stays out of the file)
+baret init --server https://baret-stellar.onrender.com --network testnet --policy ${policyId}
 
 # From any language: build XDR, pipe it in, branch on the exit code
 export BARET_AGENT_SECRET=S...your-agent-seed

@@ -44,7 +44,7 @@ Two behaviours worth knowing: an empty policy still blocks a failed Soroban simu
     Reserved for infrastructure errors while simulating. Nothing emits this code yet.
   </Property>
   <Property name="LOW_CONFIDENCE_INCOMPLETE_DATA" type="medium / high">
-    The analyzer could not see the whole transaction: a Soroban call ran without preflight, an amount could not be parsed, accounts were truncated, the auth tree exceeded the parser's safety cap, or a balance rule was set without `userWallet`. Blocks unless `allowWarnings` is true. Blocks when `allowWarnings` is on.
+    The analyzer could not see the whole transaction: a Soroban call ran without preflight, an amount could not be parsed, accounts were truncated, the auth tree exceeded the parser's safety cap, or a balance rule was set without `userWallet`. Blocks unless `allowWarnings` is true.
   </Property>
 </Properties>
 
@@ -172,7 +172,7 @@ Two behaviours worth knowing: an empty policy still blocks a failed Soroban simu
     Reserved for x402 payments that do not match the expected shape. Nothing emits this code yet.
   </Property>
   <Property name="X402_MEMO_MISSING" type="medium">
-    `requireMemo` is set and the transaction has no memo. Blocks when `requireMemo` is on.
+    `requireMemo` is set and the transaction has no memo. Advisory: reported but never blocks on its own.
   </Property>
   <Property name="X402_DESTINATION_MISMATCH" type="high">
     With `paymentRequirements`, the merchant's `payTo` address does not appear anywhere in the transaction. Advisory: reported but never blocks on its own.

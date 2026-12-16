@@ -155,16 +155,38 @@ async function fund(): Promise<void> {
   console.log(`funded ${o.walletAddress} with ${env("BARET_FUND_AMOUNT")}  ${txLink(sent.hash)}`);
 }
 
+/**
+ * The smart wallet runs the policy inside its own `__check_auth`, so a
+ * refusal by the policy reaches us as the wallet's auth failure, not as the
+ * policy's own error number (checked on testnet, 2026-12-16).
+ */
+const POLICY_REFUSED = "Error(Auth, InvalidAction)";
+
+/** Puts a plain sentence in front of the raw host error. */
+function explainPayFailure(msg: string): string {
+  if (msg.includes(POLICY_REFUSED)) {
+    return `the spending policy refused this payment: over a cap, paused, revoked or expired (\`baret limits status\` shows which).\n${msg}`;
+  }
+  if (msg.includes("Error(Contract, #13)")) {
+    return `the token transfer failed (Contract #13): the wallet does not hold enough of the token, or the merchant has no trustline for it.\n${msg}`;
+  }
+  return msg;
+}
+
 async function pay(amount: string): Promise<string> {
-  const res = await payMerchant({
-    ...netOpts(),
-    agent: agentKey(),
-    walletAddress: env("BARET_WALLET"),
-    token: token(),
-    merchant: env("BARET_MERCHANT"),
-    amount: toAtomic(amount),
-  });
-  return res.txHash;
+  try {
+    const res = await payMerchant({
+      ...netOpts(),
+      agent: agentKey(),
+      walletAddress: env("BARET_WALLET"),
+      token: token(),
+      merchant: env("BARET_MERCHANT"),
+      amount: toAtomic(amount),
+    });
+    return res.txHash;
+  } catch (e) {
+    throw new Error(explainPayFailure(e instanceof Error ? e.message : String(e)));
+  }
 }
 
 /** MerchantSpendPolicy error codes (contracts/contracts/merchant-spend-policy/src/lib.rs). */
@@ -182,9 +204,18 @@ async function expectRefused(reason: keyof typeof POLICY_ERRORS, amount: string)
     hash = await pay(amount);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    if (!msg.includes(code)) throw new Error(`Payment of ${amount} failed, but not with ${reason} ${code}:\n${msg}`);
-    console.log(`  ✓ ${amount} refused by the contract: ${reason} ${code}`);
-    return;
+    // Each call sets up exactly one reason (amount over the cap, allowance
+    // paused, day spent), so a policy refusal here is that reason even when
+    // the wallet reports it only as its own auth failure.
+    if (msg.includes(code)) {
+      console.log(`  ✓ ${amount} refused by the contract: ${reason} ${code}`);
+      return;
+    }
+    if (msg.includes(POLICY_REFUSED)) {
+      console.log(`  ✓ ${amount} refused by the spending policy (${reason}; the wallet reports ${POLICY_REFUSED})`);
+      return;
+    }
+    throw new Error(`Payment of ${amount} failed, but not with ${reason}:\n${msg}`);
   }
   throw new Error(`Expected ${reason}, but the payment of ${amount} went through: ${txLink(hash)}`);
 }

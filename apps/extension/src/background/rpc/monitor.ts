@@ -91,7 +91,9 @@ class Monitor {
     if (this.authorityAddr) {
       await this.pollAccount(this.authorityAddr, "authority", cursors);
     }
-    if (this.walletAddr && this.walletAddr !== this.authorityAddr) {
+    // Horizon lists transactions for G… accounts only; asking it about the
+    // C… smart wallet returned 400 every 8 s and watched nothing.
+    if (this.walletAddr && this.walletAddr !== this.authorityAddr && isClassicAccount(this.walletAddr)) {
       await this.pollAccount(this.walletAddr, "wallet", cursors);
     }
   }
@@ -148,6 +150,25 @@ class Monitor {
     const matched = recent.find((h) => h.signature === tx.hash);
     if (matched) return; // legitimate
 
+    // Someone paying the authority is not an intrusion: only a transaction
+    // that acts as the account (pays its fee, is its source, or has one of its
+    // operations sourced from it) needs the account's key. Incoming payments
+    // used to raise the same high-severity drift alert as a stolen key.
+    if (scope === "authority" && this.authorityAddr && !(await this.actsAs(tx, this.authorityAddr))) {
+      await appendHistory({
+        type: "receive",
+        accountPubkey,
+        signature: tx.hash,
+        origin: null,
+        summary: `Incoming transaction from ${tx.source_account.slice(0, 4)}…${tx.source_account.slice(-4)}`,
+        decision: "allow",
+        reasons: [],
+        broadcast: false,
+        createdAt: Date.now(),
+      });
+      return;
+    }
+
     // Unknown tx. drift.
     await appendAlert({
       severity: "high",
@@ -189,6 +210,18 @@ class Monitor {
     }
   }
 
+  /** Fail-closed: if the operations cannot be read, treat it as acting. */
+  private async actsAs(tx: Horizon.ServerApi.TransactionRecord, address: string): Promise<boolean> {
+    if (tx.source_account === address || tx.fee_account === address) return true;
+    if (!this.horizon) return true;
+    try {
+      const ops = await this.horizon.operations().forTransaction(tx.hash).limit(200).call();
+      return ops.records.some((op) => op.source_account === address);
+    } catch {
+      return true;
+    }
+  }
+
   private async backfill(): Promise<void> {
     if (!this.horizon || !this.authorityAddr) return;
     const cursors = await readLastSeen();
@@ -209,7 +242,7 @@ class Monitor {
       }
     }
 
-    if (this.walletAddr && !cursors.wallet) {
+    if (this.walletAddr && isClassicAccount(this.walletAddr) && !cursors.wallet) {
       try {
         const latest = await this.horizon
           .transactions()
@@ -234,6 +267,10 @@ class Monitor {
     last[scope] = { pagingToken };
     await browser.storage.local.set({ [LAST_SEEN_KEY]: last });
   }
+}
+
+function isClassicAccount(address: string): boolean {
+  return address.startsWith("G");
 }
 
 async function readLastSeen(): Promise<LastSeenCursors> {

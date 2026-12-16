@@ -54,6 +54,19 @@ async function bootstrap(): Promise<void> {
 
 browser.runtime.onInstalled.addListener(({ reason }) => {
   console.info(`[BARET] installed (${reason})`);
+  // A store install pins nothing to the toolbar, so without this the user
+  // has to find the icon under the puzzle menu before anything happens.
+  // Only on a fresh install: an update must not reopen setup over a wallet.
+  if (reason === "install") {
+    void hasKeystore()
+      .then((exists) => {
+        if (exists) return;
+        return browser.tabs.create({
+          url: browser.runtime.getURL("src/options/index.html#/onboarding"),
+        });
+      })
+      .catch((err) => console.warn("[BARET] could not open setup:", err));
+  }
 });
 
 void bootstrap().catch((err) => {

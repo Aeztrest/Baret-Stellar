@@ -30,12 +30,16 @@ From a checkout of the monorepo instead: `pnpm install && pnpm build:guard && pn
 
 The package has two independent parts:
 
-- **Transaction firewall** (`AgentWallet`, `baret analyze | sign | submit`): needs a reachable Baret analyze server. On **pubnet** the default is Baret's hosted mainnet server, `https://baret-api-mainnet.onrender.com` (`GET /health` answers `{"status":"ok","network":"pubnet"}`), so a mainnet agent needs no server of its own. On **testnet** the default is a local server (`apps/server` in the repo). `BARET_API_URL` overrides either.
+- **Transaction firewall** (`AgentWallet`, `baret analyze | sign | submit`): needs a reachable Baret analyze server. On **pubnet** the default is Baret's hosted mainnet server, `https://baret-api-mainnet.onrender.com` (`GET /health` answers `{"status":"ok","network":"pubnet"}`), so a mainnet agent needs no server of its own. On **testnet** the default is Baret's hosted testnet server, `https://baret-stellar.onrender.com`. `BARET_API_URL` overrides either (for example `http://localhost:8080` for a server you run from the repo).
 - **On-chain spending limits** (`@stellar-thorn/agent-guard/spend-policy`, `baret limits …`): needs no server, only Soroban RPC. Works on testnet and mainnet; the deployed contract addresses are built in.
 
-For the firewall the server needs an API key. Create a free one with `POST /v1/keys` on the server you use and pass it as `BARET_API_KEY`:
+For the firewall the server needs an API key. Create a free one with `POST /v1/keys` on the server you use and pass it as `BARET_API_KEY`. A key works only on the server that issued it:
 
 ```bash
+# testnet
+curl -s -X POST https://baret-stellar.onrender.com/v1/keys \
+  -H 'content-type: application/json' -d '{"name":"my-agent"}'
+# mainnet
 curl -s -X POST https://baret-api-mainnet.onrender.com/v1/keys \
   -H 'content-type: application/json' -d '{"name":"my-agent"}'
 # → {"key":"baret_…", …}  shown once; store it as BARET_API_KEY
@@ -51,7 +55,8 @@ If the server cannot be reached or answers with an error, nothing is signed (fai
 import { AgentWallet } from "@stellar-thorn/agent-guard";
 
 const agent = AgentWallet.fromSecret(process.env.BARET_AGENT_SECRET!, {
-  serverUrl: "http://localhost:8080",
+  // serverUrl defaults to Baret's hosted server for the network
+  apiKey: process.env.BARET_API_KEY,
   network: "testnet",
   policy: "balanced", // "strict" | "balanced" | "permissive" | GuardPolicy object
 });
@@ -63,7 +68,7 @@ try {
 } catch (err) {
   // GuardBlockedError → policy refused it; the key never signed.
   // AnalyzeError      → server unreachable; fail-closed, nothing signed.
-  console.error("not sent:", err.message);
+  console.error("not sent:", err instanceof Error ? err.message : err);
 }
 ```
 
@@ -105,13 +110,14 @@ baret <command> [<xdr>|-] [flags]
 | `baret policy list` | List the built-in policy templates | no |
 
 Flags: `--server <url>`, `--network testnet|pubnet`, `--policy <id\|json>`, `--address <G…>`, `--json`.
+Without `BARET_AGENT_SECRET`, give `analyze` the paying account with `--address G…`: the loss checks need it, and without it the Balanced policy blocks with `LOSS_PERCENT_UNAVAILABLE`.
 The API key is deliberately **not** a flag (it would land in shell history and `ps`); set `BARET_API_KEY`.
 
 `<xdr>` may be `-` to read from **stdin**, so an agent in any language can pipe a
 transaction in and branch on the exit code:
 
 ```bash
-baret init --server http://localhost:8080 --network testnet --policy balanced
+baret init --network testnet --policy balanced   # server defaults to the hosted testnet one
 export BARET_AGENT_SECRET=S...your-agent-seed
 
 echo "$XDR" | baret submit -
@@ -158,9 +164,13 @@ await payMerchant({
 ```
 
 `owner.pause / resume / revoke(merchant)` change the grant on chain; `revoke` is
-final until a new `grantMerchant`. A refused payment throws with the contract's
-error code (`Error(Contract, #5)` over the per-payment cap, `#6` over the 24 h
-cap, `#4` paused, `#11` revoked).
+final until a new `grantMerchant`. A refused payment throws. The
+policy runs inside the wallet's `__check_auth`, so the error you see is the
+wallet's `Error(Auth, InvalidAction)`, not the policy's own number (`#5` over
+the per-payment cap, `#6` over the 24 h cap, `#4` paused, `#11` revoked);
+`getAllowance` / `baret limits status` tells you which limit applied.
+`Error(Contract, #13)` comes from the token, not the policy: the wallet holds
+too little of it, or the merchant has no trustline for it.
 
 The policy contract defaults to the deployment for the chosen network (`MERCHANT_SPEND_POLICY_CONTRACT_IDS`; pass `policyContractId` to use your own).
 It is a separate entry point, not part of the root import, so the firewall doesn't load passkey-kit.
@@ -177,8 +187,10 @@ BARET_FUND_AMOUNT=5 baret limits fund              # owner moves token into the 
 export BARET_AGENT_SECRET=S… BARET_WALLET=C…       # agent side: no owner key
 baret limits pay 0.1
 baret limits status | pause | resume | revoke      # owner
-baret limits prove                                 # pays once, then shows over-cap and paused payments refused
+BARET_PAY_AMOUNT=0.1 baret limits prove            # pays once, then shows over-cap and paused payments refused
 ```
+
+Before `fund` and `pay` work, the owner account needs the token (on testnet, USDC from https://faucet.circle.com) and the merchant `G…` account needs a trustline for it. `BARET_DRY_RUN=1` with `BARET_OWNER_PUBLIC=G…` simulates the owner commands without the owner secret.
 
 `BARET_TOKEN` defaults to Circle USDC on the selected network, `BARET_MANDATE_DAYS` to 30, `BARET_RPC_URL` to a public Soroban RPC, `BARET_POLICY_CONTRACT_ID` to the built-in deployment.
 Secrets are read from the environment only and never written anywhere.
@@ -199,7 +211,7 @@ Resolved highest-priority first: **explicit options/flags → env → `~/.baret/
 
 | Setting | Env var | Notes |
 |---------|---------|-------|
-| Server URL | `BARET_API_URL` | default: `https://baret-api-mainnet.onrender.com` on pubnet, `http://localhost:8080` on testnet |
+| Server URL | `BARET_API_URL` | default: `https://baret-api-mainnet.onrender.com` on pubnet, `https://baret-stellar.onrender.com` on testnet. A server and key saved by `baret init` apply only to the network saved with them |
 | API key | `BARET_API_KEY` | A key from `POST /v1/keys` (`baret_…`) or one of the server's `DELTAG_API_KEYS` |
 | Network | `BARET_NETWORK` | `testnet` (default) or `pubnet` |
 | Policy | `BARET_POLICY` | template id or inline JSON |
