@@ -1,4 +1,4 @@
-import { Horizon, rpc as sorobanRpc, xdr } from "@stellar/stellar-sdk";
+import { Horizon, StrKey, rpc as sorobanRpc, xdr } from "@stellar/stellar-sdk";
 import type {
   AccountSigner,
   AssetBalance,
@@ -173,8 +173,9 @@ function extractDiagnosticEvents(
         const idOpt = inner.contractId();
         if (!idOpt) return null;
         try {
-          // xdr.Hash → underlying 32-byte buffer for hex display.
-          return Buffer.from(idOpt as unknown as Uint8Array).toString("hex");
+          // `C…` strkey, the form policies, the tx-asset collector and the
+          // docs use. Hex here meant `minPostAsset: "C…"` never matched.
+          return StrKey.encodeContract(Buffer.from(idOpt as unknown as Uint8Array));
         } catch {
           return null;
         }

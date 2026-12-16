@@ -100,7 +100,7 @@ export function extractEstimatedChanges(
     parseStaticApproveOperation(op, allowances);
   }
   for (const ev of simulation.events) {
-    parseSorobanTokenEvent(ev.contractId, ev.topicsXdr, ev.dataXdr, assets, allowances);
+    parseSorobanTokenEvent(ev.contractId, ev.topicsXdr, ev.dataXdr, native, assets, allowances);
   }
 
   // Finalize delta strings.
@@ -290,6 +290,7 @@ function parseSorobanTokenEvent(
   contractId: string | null,
   topicsXdr: string[],
   dataXdr: string,
+  native: Map<string, NativeBalanceChange>,
   assets: Map<string, AssetBalanceChange>,
   allowances: SorobanAllowanceChange[],
 ): void {
@@ -306,36 +307,46 @@ function parseSorobanTokenEvent(
   const fnName = scvAsString(topics[0]);
   if (!fnName) return;
 
-  const asset = `C:${contractId}`;
+  // A Stellar Asset Contract names its classic asset in the last topic
+  // ("native" or "CODE:ISSUER", SEP-11). Book those moves on the classic
+  // rows: a SAC transfer of XLM used to land on a separate `C:` row with a
+  // zero pre-balance, so `maxLossPercent` never saw the account drained.
+  const sacAsset = sep11Asset(topics[topics.length - 1]);
+  const move = (account: string, delta: bigint) => {
+    if (sacAsset === "native") {
+      applyNative(native, account, delta);
+    } else if (sacAsset) {
+      applyAsset(assets, account, `${sacAsset.code}:${sacAsset.issuer}`, delta, sacAsset.code, sacAsset.issuer);
+    } else {
+      applyAsset(assets, account, `C:${contractId}`, delta, "", null);
+    }
+  };
+  const amount = eventAmount(data);
 
   switch (fnName) {
     case "transfer": {
       const from = scvAsAddress(topics[1]);
       const to = scvAsAddress(topics[2]);
-      const amount = scvAsBigInt(data);
       if (!from || !to || amount == null) return;
-      applyAsset(assets, from, asset, -amount, "", null);
-      applyAsset(assets, to, asset, amount, "", null);
+      move(from, -amount);
+      move(to, amount);
       break;
     }
     case "burn": {
       const from = scvAsAddress(topics[1]);
-      const amount = scvAsBigInt(data);
       if (!from || amount == null) return;
-      applyAsset(assets, from, asset, -amount, "", null);
+      move(from, -amount);
       break;
     }
     case "mint": {
       const to = scvAsAddress(topics[1]);
-      const amount = scvAsBigInt(data);
       if (!to || amount == null) return;
-      applyAsset(assets, to, asset, amount, "", null);
+      move(to, amount);
       break;
     }
     case "approve": {
       const from = scvAsAddress(topics[1]);
       const spender = scvAsAddress(topics[2]);
-      const amount = scvAsBigInt(data);
       if (!from || !spender || amount == null) return;
       // Already captured by the static operation-body pass above.
       if (
@@ -473,6 +484,36 @@ function formatUnlimitedAwareAmount(raw: bigint, unlimitedAt: bigint): string {
   const frac = raw % STROOPS_PER_UNIT;
   if (frac === 0n) return whole.toString();
   return `${whole}.${frac.toString().padStart(7, "0").replace(/0+$/, "")}`;
+}
+
+/** SEP-11 asset string in a SAC event topic: "native" or "CODE:ISSUER". */
+function sep11Asset(
+  v: xdr.ScVal | undefined,
+): "native" | { code: string; issuer: string } | null {
+  const raw = scvAsString(v);
+  if (!raw) return null;
+  if (raw === "native") return "native";
+  const m = /^([A-Za-z0-9]{1,12}):(G[A-Z2-7]{55})$/.exec(raw);
+  return m ? { code: m[1]!, issuer: m[2]! } : null;
+}
+
+/**
+ * Event data is the amount, or since CAP-67 a map `{ amount, to_muxed_id }`
+ * when the receiver is muxed. Missing the map form would drop the transfer.
+ */
+function eventAmount(data: xdr.ScVal): bigint | null {
+  const direct = scvAsBigInt(data);
+  if (direct != null) return direct;
+  try {
+    if (data.switch().value === xdr.ScValType.scvMap().value) {
+      for (const entry of data.map() ?? []) {
+        if (scvAsString(entry.key()) === "amount") return scvAsBigInt(entry.val());
+      }
+    }
+  } catch {
+    /* fall through */
+  }
+  return null;
 }
 
 function scvAsString(v: xdr.ScVal | undefined): string | null {

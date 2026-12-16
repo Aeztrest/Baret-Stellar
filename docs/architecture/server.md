@@ -191,7 +191,7 @@ Not: audit kayıtları **süreç geneldir**, anahtar bazlı ayrılmaz. Herhangi 
 | 3 | `userWallet` doğrula | - | Verilmişse geçerli `G…` olmalı |
 | 4 | Hesap/kontrat/varlık topla | `simulation/account-keys.ts` | `MAX_SIMULATION_OPERATIONS`'a kırpılırsa `truncatedAccounts` → düşük güven |
 | 5 | Simüle et | `simulation/stellar-simulator.ts` | Horizon `loadAccount`'lar **paralel** + (Soroban op'u varsa) `simulateTransaction`. Preflight'tan önce auth girdileri temizlenir |
-| 6 | Delta çıkar | `analysis/extract-deltas.ts` | native/asset/trustline/allowance; `approve` op gövdesinden doğrudan da okunur. `changeTrust` hedefi SDK'da `line` alanındadır (`account-keys.ts` `changeTrustAsset`); likidite havuzu payı trustline'ı tek varlık taşımadığı için trustline dedektörlerine düşmez |
+| 6 | Delta çıkar | `analysis/extract-deltas.ts` | native/asset/trustline/allowance; `approve` op gövdesinden doğrudan da okunur. Soroban token event'leri `C…` strkey ile gelir; Stellar Asset Contract event'inin son topic'i (SEP-11: `native` ya da `CODE:ISSUER`) varsa hareket klasik satıra yazılır (XLM → native, klasik varlık → `CODE:ISSUER`), böylece SAC üzerinden boşaltma da `maxLossPercent`'e takılır. CAP-67 map biçimli tutar (`{amount, to_muxed_id}`) da okunur. `changeTrust` hedefi SDK'da `line` alanındadır (`account-keys.ts` `changeTrustAsset`); likidite havuzu payı trustline'ı tek varlık taşımadığı için trustline dedektörlerine düşmez |
 | 7 | Auth ağacı + özet | `simulation/cpi-parser.ts`, `analysis/instruction-decoder.ts` | Ağaç derinlik 64 / düğüm 5.000'de kesilir (`truncated`) |
 | 8 | Dedektörler | `risk/index.ts` | §8 |
 | 9 | Policy | `policy/engine.ts` | §9 |
@@ -322,7 +322,7 @@ hangi alanın nerede uygulandığı: [`docs/policy-dsl.md`](../policy-dsl.md). S
 - Her `block*` bayrağı, ilgili bulgu koduna bağlıdır (§8 tablosu).
 - `maxLossPercent` (yalnız **native XLM**, `userWallet` gerekli): kayıp yüzdesi `bigint` ile hesaplanır (>900M XLM'de bile hassas).
   `userWallet` ya da pre-state yoksa **blok** (fail-closed, `LOSS_PERCENT_UNAVAILABLE`).
-- `minPostUsdcBalance`: varsayılan varlık ağın USDC'si (klasik `USDC:G…` ya da `C:<SAC>`); projeksiyon yoksa blok.
+- `minPostUsdcBalance`: varsayılan varlık ağın USDC'si (klasik `USDC:G…`; SAC event'leri de bu satıra yazılır); projeksiyon yoksa blok.
 - `LOW_CONFIDENCE_INCOMPLETE_DATA` var ve `allowWarnings !== true` → blok. (Bu yüzden **boş policy** eksik veride bloklar.)
 - Danışma bulguları (`requireMemo`, ücret tavanları, `allowedAssets`, `KNOWN_MALICIOUS_ADDRESS`, auth-tree) `safe`'i değiştirmez.
 

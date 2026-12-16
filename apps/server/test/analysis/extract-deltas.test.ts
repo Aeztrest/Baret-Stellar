@@ -126,3 +126,63 @@ describe("extractEstimatedChanges — Soroban token events", () => {
     });
   });
 });
+
+// A SAC transfer of XLM (or of a classic asset) has to land on the account's
+// classic balance, or `maxLossPercent` compares against a zero pre-balance
+// and a drain goes through as safe. Found in the 2026-12-16 pilot rehearsal.
+describe("extractEstimatedChanges — Stellar Asset Contract events", () => {
+  const holder = Keypair.random().publicKey();
+  const thief = Keypair.random().publicKey();
+  const issuer = Keypair.random().publicKey();
+  const pre = new Map([
+    [
+      holder,
+      {
+        accountId: holder,
+        exists: true,
+        nativeBalance: "10000.0000000",
+        balances: [{ assetCode: "USDC", assetIssuer: issuer, balance: "50.0000000" }],
+        sequence: "1",
+        signers: [],
+      } as never,
+    ],
+  ]);
+  const transfer = (asset: string, data: string) =>
+    baseSimulation([
+      {
+        type: "contract",
+        contractId: CONTRACT_ID,
+        topicsXdr: [
+          scv("transfer", "symbol"),
+          scv(holder, "address"),
+          scv(thief, "address"),
+          nativeToScVal(asset, { type: "string" }).toXDR("base64"),
+        ],
+        dataXdr: data,
+      },
+    ]);
+
+  it("books a native SAC transfer on the XLM balance", () => {
+    const r = extractEstimatedChanges(pre, transfer("native", scv(90_000_000_000n, "i128")), minimalTx(), holder);
+    const row = r.native.find((n) => n.accountId === holder);
+    expect(row?.preStroops).toBe("100000000000");
+    expect(row?.deltaStroops).toBe("-90000000000");
+    expect(r.assets.some((a) => a.asset.startsWith("C:"))).toBe(false);
+  });
+
+  it("books a classic-asset SAC transfer on the trustline row", () => {
+    const r = extractEstimatedChanges(pre, transfer(`USDC:${issuer}`, scv(400_000_000n, "i128")), minimalTx(), holder);
+    const row = r.assets.find((a) => a.accountId === holder && a.asset === `USDC:${issuer}`);
+    expect(row?.preBalance).toBe("500000000");
+    expect(row?.delta).toBe("-400000000");
+  });
+
+  it("reads the amount from the CAP-67 map form", () => {
+    const data = nativeToScVal(
+      { amount: 90_000_000_000n, to_muxed_id: 7n },
+      { type: { amount: ["symbol", "i128"], to_muxed_id: ["symbol", "u64"] } },
+    ).toXDR("base64");
+    const r = extractEstimatedChanges(pre, transfer("native", data), minimalTx(), holder);
+    expect(r.native.find((n) => n.accountId === holder)?.deltaStroops).toBe("-90000000000");
+  });
+});
