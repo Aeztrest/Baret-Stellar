@@ -14,7 +14,7 @@
 
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
-| TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
+| TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Testnet ClaimHub demo kaydı alındı 2026-12-16 (sahipte, repoda değil); YouTube'a yükleme (sahip) |
 | TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: gönderildi 2026-12-16, ikisi de incelemede. Kalan: onaylar ve liste linkleri (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
@@ -72,6 +72,6 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
 | D2 | Mainnet `/health` URL'si | ✅ https://baret-api-mainnet.onrender.com/health (2026-12-15) |
 | D2 | npm'de agent-guard 0.2.0 | ✅ https://www.npmjs.com/package/@stellar-thorn/agent-guard (2026-12-15) |
-| D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | ⏳ sahip |
+| D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | 🟡 kayıt alındı 2026-12-16 (sahipte, repoda değil): npm'deki `baret analyze`, canlı mainnet sunucusuna agent hesabının (`GD6PYZFO…`) iki imzasız işlemini sordu. 0,5 XLM ödeme → ALLOW, saldırgan imzacı ekleyip ana anahtarı sıfırlayan işlem → BLOCK (çıkış kodu 1). Hiçbir işlem imzalanmadı ve gönderilmedi. Kalan: yükleyip linki buraya yazmak (sahip) |
 | D2 | Anahtar başına sayıların ekran görüntüsü | ⏳ pilot anahtarları |
 | D3 | YouTube linkleri, oturum notları, geliştirici commit/tx linkleri, read-out | ⏳ sahip |
