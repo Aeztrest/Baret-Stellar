@@ -654,6 +654,7 @@ export function buildOpenApi(opts: { serverUrl: string; config: AppConfig }): Sc
                   severities: arrayOf({ type: "string", enum: ["low", "medium", "high"] }),
                   status: { type: "string", enum: ["active", "reserved"] },
                   policyFlag: str("The `policy` option that makes this finding blocking; absent = advisory only."),
+                  blocksUnless: str("For a finding that blocks by default: the `policy` option that turns the block off."),
                 },
                 ["code", "category", "title", "description", "severities", "status"],
               ),

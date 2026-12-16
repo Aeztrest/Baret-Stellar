@@ -150,7 +150,30 @@ describe("batch/replay/mcp error sanitization", () => {
     expect(result.isError).toBe(true);
     const text = result.content[0]?.text ?? "";
     expect(text).not.toMatch(/horizon\.invalid\.example|soroban\.invalid\.example/);
-    expect(text).toMatch(/unexpected server error/i);
+    // A malformed XDR is the caller's error and is named as such.
+    expect(text).toMatch(/Invalid transaction XDR/);
+  });
+
+  it("mcp baret_analyze hides RPC internals behind the generic error", async () => {
+    const source = Keypair.random().publicKey();
+    const xdr = new TransactionBuilder(new Account(source, "1"), { fee: BASE_FEE, networkPassphrase: Networks.TESTNET })
+      .addOperation(Operation.payment({ destination: Keypair.random().publicKey(), asset: Asset.native(), amount: "1" }))
+      .setTimeout(60)
+      .build()
+      .toXDR();
+    const result = await handleMcpToolCall("baret_analyze", { transactionXdr: xdr, network: "testnet" }, makeDeps());
+    const text = result.content[0]?.text ?? "";
+    expect(text).not.toMatch(/horizon\.invalid\.example|soroban\.invalid\.example/);
+  });
+
+  it("mcp baret_analyze refuses an unknown policy by name", async () => {
+    const result = await handleMcpToolCall(
+      "baret_analyze",
+      { transactionXdr: "AAAAAgAAAAA=", policy: "yolo" },
+      makeDeps(),
+    );
+    expect(result.isError).toBe(true);
+    expect(result.content[0]?.text).toMatch(/unknown policy "yolo".*strict, balanced, permissive/);
   });
 
   it("invalid XDR yields a generic BAD_REQUEST-style message without echoing SDK internals", async () => {

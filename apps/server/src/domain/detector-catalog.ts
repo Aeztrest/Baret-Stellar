@@ -31,6 +31,12 @@ export type DetectorInfo = {
    * `safe` to false on their own.
    */
   policyFlag?: string;
+  /**
+   * For findings that block by default: the option that turns the block off.
+   * `allowWarnings` used to sit in `policyFlag`, so every client printed
+   * "Blocks when you set allowWarnings", the opposite of what it does.
+   */
+  blocksUnless?: string;
 };
 
 /**
@@ -62,7 +68,7 @@ const CATALOG: Record<RiskFindingCode, Omit<DetectorInfo, "code">> = {
       "The analyzer could not see the whole transaction: a Soroban call ran without preflight, an amount could not be parsed, accounts were truncated, the auth tree exceeded the parser's safety cap, or a balance rule was set without `userWallet`. Blocks unless `allowWarnings` is true.",
     severities: ["medium", "high"],
     status: "active",
-    policyFlag: "allowWarnings",
+    blocksUnless: "allowWarnings",
   },
   RISKY_CONTRACT_INTERACTION: {
     category: "contracts",
@@ -258,7 +264,6 @@ const CATALOG: Record<RiskFindingCode, Omit<DetectorInfo, "code">> = {
     description: "`requireMemo` is set and the transaction has no memo.",
     severities: ["medium"],
     status: "active",
-    policyFlag: "requireMemo",
   },
   X402_DESTINATION_MISMATCH: {
     category: "x402",
@@ -296,7 +301,6 @@ const CATALOG: Record<RiskFindingCode, Omit<DetectorInfo, "code">> = {
     description: "An asset in the transaction is not on the policy's `allowedAssets` list.",
     severities: ["medium"],
     status: "active",
-    policyFlag: "allowedAssets",
   },
 };
 

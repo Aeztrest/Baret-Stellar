@@ -1,5 +1,6 @@
 import type { AnalyzeDeps } from "../application/analyze-transaction.js";
-import { analyzeTransaction } from "../application/analyze-transaction.js";
+import { AnalyzeValidationError, analyzeTransaction } from "../application/analyze-transaction.js";
+import { POLICY_PRESETS } from "../api/policy-schema.js";
 import type { AnalyzeRequestBody } from "../domain/policy.js";
 import type { Decision } from "../domain/decision.js";
 import type { StellarNetwork } from "../config/index.js";
@@ -41,10 +42,12 @@ export function getMcpToolDescriptors(): McpToolDescriptor[] {
             type: "string",
             description: "Optional wallet G… address for user-specific analysis",
           },
-          policyProfile: {
+          policy: {
             type: "string",
+            enum: POLICY_PRESETS.map((p) => p.id),
             description:
-              "Optional policy profile ID (strict, defi-permissive, monitor-only)",
+              "Policy preset the verdict is judged against. Defaults to balanced: drains, account takeover and unlimited approvals are blocked.",
+            default: "balanced",
           },
         },
         required: ["transactionXdr"],
@@ -101,16 +104,43 @@ async function handleAnalyze(
   args: Record<string, unknown>,
   deps: AnalyzeDeps,
 ): Promise<McpToolResult> {
+  // An empty policy blocks almost nothing, so the tool used to answer
+  // "SAFE" for an account takeover. Judge against a preset; `policyProfile`
+  // is the old, never-applied argument name.
+  const requested = (args.policy ?? args.policyProfile ?? "balanced") as string;
+  const preset = POLICY_PRESETS.find((p) => p.id === requested);
+  if (!preset) {
+    return {
+      content: [
+        {
+          type: "text",
+          text: `Error: unknown policy "${requested}". Use one of: ${POLICY_PRESETS.map((p) => p.id).join(", ")}.`,
+        },
+      ],
+      isError: true,
+    };
+  }
+
   const body: AnalyzeRequestBody = {
     network: (args.network as StellarNetwork) ?? deps.config.stellar.network,
     transactionXdr: args.transactionXdr as string,
     userWallet: args.userWallet as string | undefined,
-    policy: {},
+    policy: preset.policy,
   };
 
-  const decision: Decision = await analyzeTransaction(body, deps);
+  let decision: Decision;
+  try {
+    decision = await analyzeTransaction(body, deps);
+  } catch (e) {
+    // Bad XDR or the wrong network is the caller's to fix; say what it is
+    // instead of the generic server-error text.
+    if (e instanceof AnalyzeValidationError) {
+      return { content: [{ type: "text", text: `Error: ${e.message}` }], isError: true };
+    }
+    throw e;
+  }
 
-  const summary = formatDecisionForAgent(decision);
+  const summary = formatDecisionForAgent(decision, preset.id);
   return { content: [{ type: "text", text: summary }] };
 }
 
@@ -147,11 +177,15 @@ function handleListProfiles(): McpToolResult {
   };
 }
 
-function formatDecisionForAgent(decision: Decision): string {
+function formatDecisionForAgent(decision: Decision, policyId: string): string {
   const parts: string[] = [];
 
   parts.push(`## Transaction Analysis Result`);
-  parts.push(`**Verdict**: ${decision.safe ? "SAFE" : "BLOCKED"}`);
+  parts.push(
+    `**Verdict**: ${decision.safe ? "ALLOWED" : "BLOCKED"} by the ${policyId} policy${
+      decision.safe && decision.riskFindings.length > 0 ? " (read the findings before signing)" : ""
+    }`,
+  );
   parts.push(`**Confidence**: ${decision.meta.confidence}`);
 
   if (decision.annotation?.summary) {

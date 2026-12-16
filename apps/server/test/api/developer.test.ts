@@ -75,6 +75,16 @@ describe("public discovery", () => {
     }
   });
 
+  it("/openapi.json names the server it was fetched from, not a proxy in front of it", async () => {
+    const app = await boot({ DELTAG_TRUST_PROXY: "true" });
+    const res = await app.inject({
+      method: "GET",
+      url: "/openapi.json",
+      headers: { host: "api.example.org", "x-forwarded-host": "site.example.app", "x-forwarded-proto": "https" },
+    });
+    expect(res.json().servers[0].url).toBe("https://api.example.org");
+  });
+
   it("/v1/meta describes the server and leaks no secrets", async () => {
     const app = await boot({ BARET_SIGNING_SECRET: "" });
     const res = await app.inject({ method: "GET", url: "/v1/meta" });
@@ -106,6 +116,7 @@ describe("public discovery", () => {
     const options = new Set(schema.options.map((o: { name: string }) => o.name));
     for (const d of DETECTOR_CATALOG) {
       if (d.policyFlag) expect(options.has(d.policyFlag), `${d.code} → ${d.policyFlag}`).toBe(true);
+      if (d.blocksUnless) expect(options.has(d.blocksUnless), `${d.code} → ${d.blocksUnless}`).toBe(true);
     }
   });
 });
