@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SERVER_URLS, loadConfig, resolvePolicy } from "./config.js";
 import { BALANCED_POLICY, STRICT_POLICY } from "@stellar-thorn/swig-guard";
@@ -49,8 +52,8 @@ describe("loadConfig server URL", () => {
     expect(c.serverUrl).toMatch(/^https:\/\//);
   });
 
-  it("keeps a local server as the testnet default", () => {
-    expect(loadConfig({}, opts({})).serverUrl).toBe("http://localhost:8080");
+  it("uses the hosted testnet server as the testnet default", () => {
+    expect(loadConfig({}, opts({})).serverUrl).toBe("https://baret-stellar.onrender.com");
   });
 
   it("lets BARET_API_URL override the network default", () => {
@@ -62,5 +65,20 @@ describe("loadConfig server URL", () => {
   it("lets an explicit serverUrl win over BARET_API_URL", () => {
     const c = loadConfig({ serverUrl: "https://explicit.example" }, opts({ BARET_API_URL: "https://env.example" }));
     expect(c.serverUrl).toBe("https://explicit.example");
+  });
+
+  it("ignores a saved server and key when the run is on another network", () => {
+    const dir = mkdtempSync(join(tmpdir(), "baret-config-"));
+    const configPath = join(dir, "config.json");
+    writeFileSync(
+      configPath,
+      JSON.stringify({ network: "testnet", serverUrl: "http://localhost:8080", apiKey: "baret_testnet_key" }),
+    );
+    const pubnet = loadConfig({ network: "pubnet" }, { env: {}, configPath });
+    expect(pubnet.serverUrl).toBe(DEFAULT_SERVER_URLS.pubnet);
+    expect(pubnet.apiKey).toBeUndefined();
+    const testnet = loadConfig({}, { env: {}, configPath });
+    expect(testnet.serverUrl).toBe("http://localhost:8080");
+    expect(testnet.apiKey).toBe("baret_testnet_key");
   });
 });

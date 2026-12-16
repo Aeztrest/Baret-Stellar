@@ -35,10 +35,11 @@ export const HORIZON_ENDPOINTS: Record<StellarNetwork, string> = {
  * file) names one. On pubnet that is Baret's hosted mainnet server, so a
  * mainnet agent gets pre-sign checks without running a server of its own; it
  * needs an API key from `POST /v1/keys` on that server (BARET_API_KEY). On
- * testnet it stays a local server, as in 0.1.x.
+ * testnet it is Baret's hosted testnet server (0.1.x and 0.2.0 used a local
+ * one, which a newcomer following the README did not have).
  */
 export const DEFAULT_SERVER_URLS: Record<StellarNetwork, string> = {
-  testnet: "http://localhost:8080",
+  testnet: "https://baret-stellar.onrender.com",
   pubnet: "https://baret-api-mainnet.onrender.com",
 };
 /** The testnet default. Kept for callers that imported it from 0.1.x. */
@@ -198,14 +199,22 @@ export function loadConfig(
   const network = (pick("network") as StellarNetwork) ?? DEFAULT_NETWORK;
   const policy = resolvePolicy(pick("policy"));
 
+  // A server and key saved by `baret init` belong to the network saved with
+  // them: after `init --network testnet`, a `--network pubnet` run used to
+  // send mainnet transactions to the testnet server with the testnet key.
+  const fileNetwork = (file as RawConfig).network;
+  const fileFits = !fileNetwork || fileNetwork === network;
+  const pickForNetwork = <K extends keyof RawConfig>(key: K): RawConfig[K] =>
+    explicit[key] ?? env[key] ?? (fileFits ? (file as RawConfig)[key] : undefined);
+
   return {
-    serverUrl: (pick("serverUrl") as string) ?? DEFAULT_SERVER_URLS[network],
-    apiKey: pick("apiKey") as string | undefined,
+    serverUrl: (pickForNetwork("serverUrl") as string) ?? DEFAULT_SERVER_URLS[network],
+    apiKey: pickForNetwork("apiKey") as string | undefined,
     network,
     policy,
     // Secret is intentionally only sourced from explicit/env (never the file).
     agentSecret: explicit.agentSecret ?? env.agentSecret,
-    horizonUrl: resolveHorizonUrl(network, pick("horizonUrl") as string),
-    pinnedServerPublicKey: pick("pinnedServerPublicKey") as string | undefined,
+    horizonUrl: resolveHorizonUrl(network, pickForNetwork("horizonUrl") as string),
+    pinnedServerPublicKey: pickForNetwork("pinnedServerPublicKey") as string | undefined,
   };
 }
