@@ -62,16 +62,16 @@
     "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "^16.4.1"
+    "@stellar/stellar-sdk": "^17.5.0"
   },
   "devDependencies": {
     "@stellar-thorn/swig-guard": "workspace:*",
-    "@types/node": "^25.6.0",
-    "passkey-kit": "^0.14.0",
-    "passkey-kit-sdk": "^0.8.0",
-    "tsup": "^8",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2",
-    "vitest": "^2.1.9"
+    "@types/node": "^26.6.12",
+    "passkey-kit": "^0.20.1",
+    "passkey-kit-sdk": "^0.9.0",
+    "tsup": "^9",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
