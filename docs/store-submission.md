@@ -74,7 +74,7 @@ Panel: Chrome Web Store Developer Dashboard → **New item** → `baret-chrome.z
 
 ## 4. Firefox AMO
 
-Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On this site" → `baret-firefox.zip`.
+Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On this site" → `baret-firefox.zip`. Gönderildi 2026-12-16; liste adresi (onaydan sonra): `https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/`.
 
 - **Kaynak kodu zorunlu:** paket Vite ile derlenip küçültülmüştür (minify), bu yüzden AMO kaynak kodu ister. Kaynak arşivini temiz ağaçtan üret ve yükle:
 
