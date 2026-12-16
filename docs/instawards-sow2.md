@@ -15,7 +15,7 @@
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Demoların tarayıcıda eklentiyle testnet'te koşturulup kaydedilmesi (sahip) |
-| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome: gönderildi 2026-12-16, incelemede. Kalan: onay/liste linki, AMO gönderimi (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: gönderildi 2026-12-16, ikisi de incelemede. Kalan: onaylar ve liste linkleri (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
@@ -66,7 +66,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 | Teslimat | Kanıt | Durum |
 |---|---|---|
-| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi, item ID `efpbaelnjfblaedokgkfknoibbjdlpnl` (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra açılır: https://chromewebstore.google.com/detail/efpbaelnjfblaedokgkfknoibbjdlpnl. AMO ⏳ |
+| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi, item ID `efpbaelnjfblaedokgkfknoibbjdlpnl` (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra açılır: https://chromewebstore.google.com/detail/efpbaelnjfblaedokgkfknoibbjdlpnl. AMO: 2026-12-16'da kaynak arşiviyle gönderildi (sahip bildirdi), incelemede; liste adresi https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/ (2026-12-16'da AMO API'si kaydı henüz herkese açık göstermiyordu) |
 | D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
