@@ -81,10 +81,13 @@ export function AnalysisReport({ result }: { result: AnalyzeResponse }) {
       n.deltaStroops !== null &&
       n.deltaStroops !== "0",
   );
+  // A path the simulation touched but did not move (the claimant's own LUMA
+  // in a merge, say) is noise next to the real deltas.
+  const significantAssets = changes.assets.filter((a) => !isZeroDelta(a.delta));
 
   const hasAnyChange =
     significantNative.length > 0 ||
-    changes.assets.length > 0 ||
+    significantAssets.length > 0 ||
     changes.allowances.length > 0 ||
     changes.trustlines.length > 0;
 
@@ -127,10 +130,12 @@ export function AnalysisReport({ result }: { result: AnalyzeResponse }) {
                 negative={(n.deltaStroops ?? "0").startsWith("-")}
               />
             ))}
-            {changes.assets.map((a, i) => (
+            {significantAssets.map((a, i) => (
               <DeltaRow
                 key={`asset-${i}`}
-                label={a.assetCode || shortAddr(a.asset)}
+                // Whose balance moves, like the XLM rows: the code alone made
+                // a payment read as "LUMA +2500 / LUMA -2500".
+                label={shortAddr(a.accountId)}
                 value={`${formatAssetDelta(a.delta, a.decimals)} ${a.assetCode || ""}`.trim()}
                 negative={a.delta.startsWith("-")}
               />
@@ -180,6 +185,10 @@ export function AnalysisReport({ result }: { result: AnalyzeResponse }) {
   );
 }
 
+function isZeroDelta(delta: string): boolean {
+  return /^[-+]?0*(\.0*)?$/.test(delta.trim());
+}
+
 function DeltaRow({
   label,
   value,
@@ -222,7 +231,7 @@ function FindingRow({ finding }: { finding: RiskFindingPayload }) {
       />
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
-          <p className="text-[11px] font-bold text-text leading-snug">
+          <p className="text-[11px] font-bold text-text leading-snug min-w-0 [overflow-wrap:anywhere]">
             {finding.message}
           </p>
           <span

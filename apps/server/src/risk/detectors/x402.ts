@@ -44,7 +44,8 @@ export function detectX402Findings(input: {
         findings.push({
           code: "X402_NON_CANONICAL_ASSET",
           severity: "medium",
-          message: `Asset ${asset} is not on the policy allowedAssets list.`,
+          // Plain words: this shows up on ordinary payments too, not only x402.
+          message: `Uses ${assetLabel(asset)}, which is not on your policy's list of allowed assets.`,
           details: { asset },
         });
       }
@@ -85,4 +86,12 @@ export function detectX402Findings(input: {
   }
 
   return findings;
+}
+
+/** `native` → XLM, `CODE:ISSUER` → `CODE (GABC…WXYZ)`, a contract id stays as is. */
+function assetLabel(asset: string): string {
+  if (asset === "native") return "XLM";
+  const [code, issuer] = asset.split(":");
+  if (issuer && issuer.length > 8 && code !== "C") return `${code} (${issuer.slice(0, 4)}…${issuer.slice(-4)})`;
+  return asset;
 }
