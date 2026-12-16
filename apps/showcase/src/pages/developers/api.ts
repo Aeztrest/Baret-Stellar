@@ -133,6 +133,7 @@ export type DetectorInfo = {
   severities: Severity[];
   status: "active" | "reserved";
   policyFlag?: string;
+  blocksUnless?: string;
 };
 
 export type PolicyOption = {

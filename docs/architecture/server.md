@@ -2,7 +2,7 @@
 
 > Paket: `@stellar-thorn/server`. Fastify 5 + TypeScript (ESM, NodeNext), tek süreç, **tek ağ** (testnet ya da
 > pubnet). Bu doküman koddan doğrulanmıştır (2026-09-19). Üst düzey resim için [`ARCHITECTURE.md`](../../ARCHITECTURE.md).
-> HTTP sözleşmesinin makinece okunur kaynağı canlı **`GET /openapi.json`**'dır (`src/api/openapi.ts`); bu doküman
+> HTTP sözleşmesinin makinece okunur kaynağı canlı **`GET /openapi.json`**'dır (`src/api/openapi.ts`; `servers` adresi gerçek `Host` başlığından, `X-Forwarded-Host`'tan değil, böylece showcase'in `/api` proxy'si üzerinden indirilen dosya da sunucuyu gösterir); bu doküman
 > onu tekrar etmez, iç işleyişi anlatır.
 
 ## İçindekiler
@@ -352,7 +352,7 @@ Bkz. [`ARCHITECTURE.md` §4.4](../../ARCHITECTURE.md#44-x402-satıcı-tarafı-su
 ## 11. MCP
 
 `mcp/server.ts`, rotalar `api/routes/mcp.ts`. `GET /mcp/tools` araç tanımlarını, `POST /mcp/call` `{tool, arguments}` çağrısını işler
-(hata → **422**). Araçlar: `baret_analyze` (metin biçiminde özet döner; `policy` boş), `baret_health`, `baret_list_profiles`.
+(hata → **422**). Araçlar: `baret_analyze` (metin biçiminde özet döner; `policy` argümanı `strict`/`balanced`/`permissive` preset'i, varsayılan `balanced`; eskiden boş policy ile hesap ele geçirmeye "SAFE" diyordu; bozuk XDR/yanlış ağ kendi mesajıyla döner), `baret_health`, `baret_list_profiles` (listelenen profiller uygulanmaz).
 İki uç da anahtar ister.
 
 ## 12. Audit ve reputation

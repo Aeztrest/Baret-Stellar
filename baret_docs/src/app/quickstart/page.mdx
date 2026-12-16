@@ -9,10 +9,20 @@ export const metadata = {
 This guide takes you from nothing to your first analysis: create a key, build a transaction, send it to Baret, read the verdict. You do not need to sign or submit anything. {{ className: 'lead' }}
 
 <Note>
-  The examples use the hosted demo server, `https://baret-stellar.onrender.com`,
-  which analyses **Stellar testnet** and sleeps when idle (the first request can
-  take about 30 seconds). Running your own? Use `http://localhost:8080`.
+  The examples use the hosted testnet server. It sleeps when idle, so the first
+  request can take about 30 seconds. Running your own? Use `http://localhost:8080`.
 </Note>
+
+## Servers
+
+Each server analyses one network and issues its own keys: a key from one does not work on the other.
+
+| Network | Server | `network` in requests |
+|---|---|---|
+| Stellar testnet | `https://baret-stellar.onrender.com` | `"testnet"` |
+| Stellar mainnet | `https://baret-api-mainnet.onrender.com` | `"pubnet"` (not `"mainnet"`) |
+
+The Baret browser extension runs on testnet only.
 
 ## 1. Create a free API key
 
@@ -53,7 +63,16 @@ Baret takes a base64 `TransactionEnvelope` XDR. It may be signed or unsigned; fo
 <CodeGroup>
 
 ```js {{ title: 'Build an unsigned payment' }}
-import { Asset, BASE_FEE, Horizon, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk'
+import { Asset, BASE_FEE, Horizon, Keypair, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk'
+
+// Two throwaway testnet accounts, funded by Friendbot. Use your own addresses in a real app.
+const sender = Keypair.random()
+const receiver = Keypair.random()
+for (const kp of [sender, receiver]) {
+  await fetch(`https://friendbot.stellar.org?addr=${kp.publicKey()}`)
+}
+const SOURCE_ADDRESS = sender.publicKey()
+const DESTINATION = receiver.publicKey()
 
 const horizon = new Horizon.Server('https://horizon-testnet.stellar.org')
 const source = await horizon.loadAccount(SOURCE_ADDRESS)

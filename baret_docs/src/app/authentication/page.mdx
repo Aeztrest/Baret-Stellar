@@ -80,10 +80,10 @@ A missing or invalid key returns `401` with the error code `UNAUTHORIZED` and a 
 
 <Note>
   Keep your key secret and out of client-side code. If a server keeps keys only
-  in memory or on a disk that is wiped on restart (the free hosted demo does
-  this), the response includes a `warning` and issued keys can stop working; the
-  fix is to create a new one. `GET /v1/meta` reports `auth.keyIssuance` so you
-  can tell whether a server issues keys at all. An operator can switch
+  in memory or on a disk that is wiped on restart, `GET /v1/meta` reports
+  `auth.keyIssuance.persistent: false`, the key response includes a `warning`, and issued keys
+  can stop working after a restart; the fix is to create a new one. `auth.keyIssuance.enabled` in the same response
+  tells you whether a server issues keys at all. An operator can switch
   self-service keys off, in which case `POST /v1/keys` returns `403 FORBIDDEN`.
 </Note>
 

@@ -7,6 +7,7 @@ export const metadata = {
 export const sections = [
   { title: 'Agent SDK and CLI', id: 'agent-sdk' },
   { title: 'Guard SDK for wallets', id: 'guard-sdk' },
+  { title: 'Web dApps and the extension', id: 'web-dapp' },
   { title: 'MCP tools', id: 'mcp-server' },
   { title: 'REST API', id: 'rest-api' },
 ]
@@ -16,10 +17,11 @@ export const sections = [
 Baret is an HTTP API first. On top of it there are two TypeScript packages, a command-line tool and MCP tools for LLM agents. {{ className: 'lead' }}
 
 <Note>
-  The TypeScript packages live in the Baret repository as workspace packages
-  (`@stellar-thorn/agent-guard`, `@stellar-thorn/swig-guard`) and are marked
-  private: they are **not published to npm**. Use them from a checkout of the
-  monorepo, or call the REST API directly from any language.
+  `@stellar-thorn/agent-guard` is on npm (`npm i @stellar-thorn/agent-guard`).
+  It also re-exports `TransactionGuard`, the policy templates and the error
+  types, so it is the one package to install. `@stellar-thorn/swig-guard` and
+  `@stellar-thorn/wallet-adapter` are **not on npm**; use them from a checkout
+  of the monorepo, or call the REST API directly from any language.
 </Note>
 
 ---
@@ -85,12 +87,14 @@ Commands: `baret analyze`, `sign`, `submit`, `address`, `init`, `policy list`. C
 
 ## Guard SDK for wallets {{ id: 'guard-sdk' }}
 
-`@stellar-thorn/swig-guard` is the SDK the Baret extension itself is built on. It has **no dependency on the Stellar SDK** so it is safe to bundle in a browser. It holds the wallet policy type and the Strict, Balanced and Permissive templates, and a client for `/v1/analyze`. It never signs or submits.
+`TransactionGuard` checks a transaction and returns a decision. It never signs or submits. Install it from npm as part of `@stellar-thorn/agent-guard`. It comes from `@stellar-thorn/swig-guard`, the SDK the Baret extension is built on; that package has no dependency on the Stellar SDK, but it is only available from the repository.
+
+Run it on your backend: the API key must stay out of code you ship to browsers.
 
 <CodeGroup>
 
 ```ts {{ title: 'TransactionGuard' }}
-import { TransactionGuard, BALANCED_POLICY } from '@stellar-thorn/swig-guard'
+import { TransactionGuard, BALANCED_POLICY } from '@stellar-thorn/agent-guard'
 
 const guard = new TransactionGuard({
   analyze: { baseUrl: 'https://baret-stellar.onrender.com', apiKey: BARET_KEY },
@@ -112,6 +116,31 @@ if (result.decision === 'block') {
 
 If the server cannot be reached, `evaluate` throws `AnalyzeError`: treat that as "unsafe to sign" unless you deliberately choose otherwise. A plain `http://` server URL is refused unless it is a loopback address (or you set `allowInsecureHttp`), because without TLS a network attacker could forge a `safe: true` answer. Pass `paymentRequirements` when the transaction is an x402 payment.
 
+The Balanced template lists only USDC in `allowedAssets`, so a plain XLM payment comes back allowed with an `X402_NON_CANONICAL_ASSET` advisory. It never blocks; pass your own `allowedAssets`, or none, if that note is noise for you.
+
+---
+
+## Web dApps and the extension {{ id: 'web-dapp' }}
+
+A dApp does not need an API key to get Baret's protection for its users: when a user has the Baret extension, every transaction the dApp asks it to sign is analysed and shown with its verdict before the user decides. The extension exposes a Freighter-compatible provider as `window.baretStellar` and announces itself to wallet kits with the `stellar:walletConnected` event.
+
+<CodeGroup>
+
+```js {{ title: 'window.baretStellar' }}
+const baret = window.baretStellar
+if (baret) {
+  const { address, error } = await baret.requestAccess() // opens the connect prompt
+  const { signedTxXdr } = await baret.signTransaction(transactionXdr, {
+    networkPassphrase: 'Test SDF Network ; September 2015',
+  })
+  // Declined or blocked: signedTxXdr is "" and `error` says why.
+}
+```
+
+</CodeGroup>
+
+The extension is on testnet only. To check a transaction on your side before you ask the wallet, call `/v1/analyze` from your backend (see [Quickstart](/quickstart)); the API key must not ship in browser code.
+
 ---
 
 ## MCP tools {{ id: 'mcp-server' }}
@@ -129,7 +158,7 @@ Baret exposes [Model Context Protocol](https://modelcontextprotocol.io/)-style t
 
 <Properties>
   <Property name="baret_analyze" type="tool">
-    Input: `transactionXdr` (required), `network` (defaults to the server's network), `userWallet`. Returns a Markdown summary of the verdict, findings, balance changes and the authorization trace, written for a model to read. It runs with an **empty policy**; the `policyProfile` argument the descriptor lists is not applied.
+    Input: `transactionXdr` (required), `network` (defaults to the server's network), `userWallet`, `policy` (`strict`, `balanced` or `permissive`; default `balanced`). Returns a Markdown summary of the verdict, findings, balance changes and the authorization trace, written for a model to read. The verdict line names the policy it was judged against (`ALLOWED by the balanced policy`). A malformed XDR or wrong network comes back as an error that says so.
   </Property>
   <Property name="baret_health" type="tool">
     Reports the server's network and endpoints.
@@ -146,7 +175,7 @@ curl -X POST https://baret-stellar.onrender.com/mcp/call \
   -H "Authorization: Bearer $BARET_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "tool": "baret_analyze", "arguments": { "transactionXdr": "AAAAAgAAAACd…", "network": "testnet" } }'
-# { "content": [ { "type": "text", "text": "## Transaction Analysis Result\n**Verdict**: SAFE\n…" } ] }
+# { "content": [ { "type": "text", "text": "## Transaction Analysis Result\n**Verdict**: ALLOWED by the balanced policy\n…" } ] }
 ```
 
 </CodeGroup>
