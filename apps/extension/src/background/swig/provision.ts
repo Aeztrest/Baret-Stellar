@@ -69,7 +69,7 @@ export async function provisionSmartWallet(
   const horizonAccount = await horizon.loadAccount(authorityAddress).catch(() => null);
   if (!horizonAccount) {
     throw new Error(
-      `Authority ${authorityAddress} not funded on-chain. run an airdrop first.`,
+      `Authority ${authorityAddress} not funded on-chain: run an airdrop first.`,
     );
   }
   const nativeBalance =

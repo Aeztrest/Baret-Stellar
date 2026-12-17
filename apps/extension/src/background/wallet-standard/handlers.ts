@@ -126,7 +126,7 @@ export const wsConnect: WsHandler = async (raw) => {
   const s = getState();
   if (s.phase === "uninitialized") {
     throw new Error(
-      "Baret wallet not initialized. open the wallet to set it up first.",
+      "Baret wallet not initialized: open the wallet to set it up first.",
     );
   }
   if (!s.walletAddress || !s.authorityAddress) {
@@ -228,7 +228,7 @@ export const wsIsConnected: WsHandler = async (raw) => {
 export const wsGetAddress: WsHandler = async (_raw) => {
   const s = getState();
   if (!s.authorityAddress)
-    throw new Error("Wallet not ready. no authority address.");
+    throw new Error("Wallet not ready: no authority address.");
   return { authorityAddress: s.authorityAddress };
 };
 
@@ -488,7 +488,7 @@ export async function tryAutoApproveX402AuthEntry(
     origin,
     summary,
     decision: "allow",
-    reasons: ["Live mandate within policy caps. auto-approved"],
+    reasons: ["Live mandate within policy caps: auto-approved"],
     broadcast: false,
     createdAt: Date.now(),
   });

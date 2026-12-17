@@ -72,7 +72,7 @@ export function evaluatePolicy(input: PolicyEvaluationInput): Decision {
       reasons.push("Soroban preflight failed; blocking under policy");
     } else {
       infoReasons.push(
-        "Soroban preflight failed, but policy does not require successful simulation. allowed",
+        "Soroban preflight failed, but policy does not require successful simulation: allowed",
       );
     }
   }

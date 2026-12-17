@@ -71,7 +71,7 @@ export async function buildX402Payment(
   const pending = tx.needsNonInvokerSigningBy();
   if (!pending.includes(payerAddress)) {
     throw new Error(
-      `x402 payment can't be authorized by your wallet. tx needs [${pending.join(", ") || "no one"}], not ${payerAddress}.`,
+      `x402 payment can't be authorized by your wallet: tx needs [${pending.join(", ") || "no one"}], not ${payerAddress}.`,
     );
   }
   if (!tx.built) {

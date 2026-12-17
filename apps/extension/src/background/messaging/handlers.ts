@@ -628,7 +628,7 @@ const balanceHandler: Handler<"wallet.balance"> = async ({ address }) => {
   const snap = getSnapshot();
   const target = address ?? snap.authorityAddress;
   if (!target)
-    throw new Error("No address available. wallet not initialized.");
+    throw new Error("No address available: wallet not initialized.");
   const horizon = getHorizon();
   try {
     const account = await horizon.loadAccount(target);
@@ -830,7 +830,7 @@ const ledgerRevokeHandler: Handler<"ledger.revoke"> = async ({
       accountPubkey,
       signature: null,
       origin: merchantOrigin,
-      summary: `Revoked allowance for ${merchantOrigin} (local-only. no on-chain sub-key)`,
+      summary: `Revoked allowance for ${merchantOrigin} (local-only: no on-chain sub-key)`,
       decision: "block",
       reasons: ["No active smart-wallet sub-key registered for this merchant"],
       broadcast: false,
@@ -934,7 +934,7 @@ const txAnalyzeRequestHandler: Handler<"tx.analyzeRequest"> = async ({
   const req = peekById(requestId);
   if (!req)
     throw new Error(
-      "Sign request not found. it may already have been processed.",
+      "Sign request not found: it may already have been processed.",
     );
   const snap = getSnapshot();
   if (!snap.authorityAddress) throw new Error("Wallet not initialized.");
@@ -942,7 +942,7 @@ const txAnalyzeRequestHandler: Handler<"tx.analyzeRequest"> = async ({
     const note =
       req.kind === "connect"
         ? "Site is requesting connection. No funds move until you approve a signature."
-        : "Plain message. no funds move on-chain.";
+        : "Plain message: no funds move on-chain.";
     return {
       decision: "advisory" as const,
       safe: true,
@@ -1183,7 +1183,7 @@ const txSignHandler: Handler<"tx.sign"> = async ({
   const req = takeSign(requestId);
   if (!req)
     throw new Error(
-      "Unknown sign request. it may have already been processed.",
+      "Unknown sign request: it may have already been processed.",
     );
   const accountPubkey = requireActiveAccountPubkey();
 
