@@ -97,7 +97,14 @@ Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On 
 - **Category:** Privacy & Security. **License:** depodaki lisans.
 - **Gizlilik politikası:** URL alanına `/privacy` linkini ya da metnini gir.
 
-## 5. Sonra
+## 5. Güncelleme gönderme
+
+İlk gönderimler (2026-12-16) `0.1.0` idi; sonraki düzeltmeler (pilot provası, PR #78–#82) `0.1.1`'dedir. Aynı sürüm numarası ikinci kez yüklenemez.
+
+- **Chrome:** Developer Dashboard → öğe → **Package** → *Upload new package* → `baret-chrome.zip` → **Submit for review**. İnceleme sürerken yeni paket yüklemek için önce bekleyen incelemeyi iptal etmek gerekir; onayı beklemek daha hızlıdır.
+- **Firefox:** Developer Hub → eklenti → **Upload New Version** → `baret-firefox.zip`; kaynak arşivini (`git archive`) ve inceleyici notunu yeniden ekle.
+
+## 6. Sonra
 
 - Onay gelince liste linklerini `apps/showcase/src/pages/InstallPage.tsx` → `STORE_LINKS`'e yaz; `/install` sayfası store kurulumunu öne alır.
 - Linkleri ya da gönderim onaylarını [`instawards-sow2.md`](./instawards-sow2.md)'ye kanıt olarak işle.
