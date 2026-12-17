@@ -14,7 +14,7 @@
 
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, chmodSync } from "node:fs";
 import {
   POLICY_TEMPLATES,
   BALANCED_POLICY,
@@ -112,10 +112,16 @@ export function readConfigFile(path = CONFIG_PATH): PersistedConfig | null {
   }
 }
 
-/** Write ~/.baret/config.json (creating the directory). Secret is never stored. */
+/**
+ * Write ~/.baret/config.json (creating the directory). The agent secret is
+ * never stored; the API key may be, so the file is kept owner-only. `mode`
+ * applies only when a file is created, hence the explicit chmod for one that
+ * already existed with wider permissions.
+ */
 export function writeConfigFile(cfg: PersistedConfig, path = CONFIG_PATH): void {
-  mkdirSync(CONFIG_DIR, { recursive: true });
+  mkdirSync(CONFIG_DIR, { recursive: true, mode: 0o700 });
   writeFileSync(path, JSON.stringify(cfg, null, 2) + "\n", { mode: 0o600 });
+  chmodSync(path, 0o600);
 }
 
 /** Read the BARET_* env layer into a RawConfig. */

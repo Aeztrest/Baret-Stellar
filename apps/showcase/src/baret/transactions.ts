@@ -351,7 +351,7 @@ export async function buildScenario(
             }),
           )
           .addMemo(Memo.text("claimhub:account-drain")),
-        "ClaimHub: AccountMerge. drains entire XLM balance to attacker",
+        "ClaimHub: AccountMerge: drains entire XLM balance to attacker",
       );
 
     case "launchpad-safe": {

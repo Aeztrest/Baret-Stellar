@@ -145,7 +145,7 @@ export class WalletStandardBridge {
   ): Promise<{ signedAuthEntry: string; signerAddress: string }> {
     if (typeof this.provider.signAuthEntry !== "function") {
       throw new WalletStandardBridgeError(
-        `${this.provider.name} doesn't support signAuthEntry. reconnect with a SEP-43 wallet (BARET or Freighter).`,
+        `${this.provider.name} doesn't support signAuthEntry: reconnect with a SEP-43 wallet (BARET or Freighter).`,
         "NO_SIGN_AUTH_ENTRY",
       );
     }

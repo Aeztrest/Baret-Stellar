@@ -6,7 +6,7 @@ import {
   ArrowUpRight, BookOpen, Shield, FileText, Zap, Layers, Globe,
 } from "lucide-react";
 import { Eyebrow, Reveal, RevealGroup, RevealItem, SpotlightCard } from "@stellar-thorn/ui";
-import { BackdropGrid, LandingHeader, LandingFooter } from "../components/LandingChrome";
+import { BackdropGrid, LandingHeader, LandingFooter, API_DOCS_URL } from "../components/LandingChrome";
 
 const DOCS = [
   { title: "Vision",                 desc: "Why a transaction firewall belongs in the wallet, not the dApp.",      file: "vision.md",                 icon: BookOpen },
@@ -37,6 +37,12 @@ export default function DocsPage() {
           <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
             Specs, protocols, and design notes that back every claim on the home page.
             Each entry below maps to a file in the project's <code className="font-mono text-foreground/80 bg-secondary px-1.5 py-0.5 rounded">docs/</code> tree.
+          </p>
+          <p className="mt-4 text-muted-foreground leading-relaxed max-w-2xl">
+            Integrating Baret? The API reference, quickstart and SDK guides are at{" "}
+            <a href={API_DOCS_URL} target="_blank" rel="noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+              baret-docs.vercel.app
+            </a>.
           </p>
         </motion.div>
 

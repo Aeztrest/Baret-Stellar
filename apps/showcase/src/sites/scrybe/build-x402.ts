@@ -129,7 +129,7 @@ export async function createX402PaymentHeader(
   const pending = tx.needsNonInvokerSigningBy();
   if (!pending.includes(signer.address)) {
     throw new Error(
-      `Payment can't be authorized by your wallet. the transaction needs [${pending.join(", ") || "no one"}], not ${signer.address}.`,
+      `Payment can't be authorized by your wallet: the transaction needs [${pending.join(", ") || "no one"}], not ${signer.address}.`,
     );
   }
 

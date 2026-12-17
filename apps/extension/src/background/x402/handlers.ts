@@ -339,7 +339,7 @@ export async function x402Review(rawReq: unknown): Promise<Decision> {
       origin,
       summary,
       decision: "allow",
-      reasons: ["Live mandate within policy caps. auto-approved"],
+      reasons: ["Live mandate within policy caps: auto-approved"],
       broadcast: false,
       createdAt: Date.now(),
     });

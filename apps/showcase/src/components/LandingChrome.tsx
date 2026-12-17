@@ -22,6 +22,7 @@ import { Menu } from "lucide-react";
 
 export const SOCIAL_GITHUB = "https://github.com/Aeztrest/Baret-Stellar";
 export const SOCIAL_X = "https://x.com/baretxyz";
+export const API_DOCS_URL = "https://baret-docs.vercel.app";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -248,6 +249,14 @@ export function LandingFooter() {
                 {l.label}
               </Link>
             ))}
+            <a
+              href={API_DOCS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              API docs ↗
+            </a>
             <span className="mx-2 hidden h-4 w-px bg-border md:inline-block" />
             <a
               href={SOCIAL_GITHUB}

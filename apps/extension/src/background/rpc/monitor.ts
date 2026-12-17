@@ -185,7 +185,7 @@ class Monitor {
       accountPubkey,
       signature: tx.hash,
       origin: null,
-      summary: `Drift detected. unauthorized tx on ${scope === "wallet" ? "smart wallet" : "authority"}`,
+      summary: `Drift detected: unauthorized tx on ${scope === "wallet" ? "smart wallet" : "authority"}`,
       decision: "block",
       reasons: [
         "Baret didn't sign this transaction. Investigate before continuing.",

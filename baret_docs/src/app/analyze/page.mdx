@@ -36,10 +36,10 @@ The core call. Send a base64 `TransactionEnvelope` and get back what it would do
     Reserved for human-readable simulation warnings. Currently always empty.
   </Property>
   <Property name="annotation" type="object">
-    `summary`: the operations in plain language (`operations`, `humanReadable`, `primaryAction`, `involvedContracts`, `involvedAssets`). `cpiTrace`: the Soroban authorization tree (`roots`, `allContractAddresses`, `maxDepth`, `totalInvocations`).
+    `summary`: the operations in plain language (`operations`, `humanReadable`, `primaryAction`, `involvedContracts`, `involvedAssets`). `cpiTrace`: the Soroban authorization tree (`roots`, `allContractAddresses`, `maxDepth`, `totalInvocations`, `truncated`). `truncated: true` means the tree hit the parser's safety cap and was not fully expanded: the counts are lower bounds and the transaction also gets a high `LOW_CONFIDENCE_INCOMPLETE_DATA` finding. A contract called straight from the source account, with no auth entries, does not appear in the tree; look for it in `summary.involvedContracts`.
   </Property>
   <Property name="suggestions" type="array">
-    Optional advice such as a high fee or an unlimited approval. Never blocks. Each has `id`, `severity` (`info`, `warning`, `critical`), `category`, `title`, `description`.
+    Optional advice such as a high fee or an unlimited approval. Never blocks. Each has `id`, `severity` (`info`, `warning`, `critical`), `category`, `title`, `description` and `autoFixAvailable`. `autoFixAvailable: true` means the issue can be avoided by rebuilding the transaction yourself (today: an allowance grant, by approving a smaller amount or an earlier expiration ledger); Baret never rebuilds or signs it for you.
   </Property>
   <Property name="meta" type="object">
     `analysisVersion`, `network`, `simulatedAt`, `confidence` and your `integratorRequestId`. `confidence` is `high` when Soroban preflight ran, `medium` for classic-only transactions (there is nothing to preflight), and `low` when data was incomplete or the simulation failed.

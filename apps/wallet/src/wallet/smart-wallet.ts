@@ -43,7 +43,7 @@ export async function provisionSmartWallet(
   const account = await horizon.loadAccount(authorityAddress).catch(() => null);
   if (!account) {
     throw new ProvisionError(
-      `Authority ${authorityAddress} is not funded on-chain. fund it first.`,
+      `Authority ${authorityAddress} is not funded on-chain: fund it first.`,
     );
   }
   const nativeBalance =

@@ -303,14 +303,16 @@ function cmdInit(flags: GlobalFlags): number {
   writeConfigFile(next);
   const existing = readConfigFile();
   if (flags.json) {
-    process.stdout.write(JSON.stringify({ ok: true, path: CONFIG_PATH, config: existing }) + "\n");
+    // Agents log their stdout; never echo the key back.
+    const shown = existing?.apiKey ? { ...existing, apiKey: "set" } : existing;
+    process.stdout.write(JSON.stringify({ ok: true, path: CONFIG_PATH, config: shown }) + "\n");
   } else {
     process.stdout.write(`\n  Wrote ${CONFIG_PATH}\n`);
     process.stdout.write(`    server:  ${next.serverUrl}\n`);
     process.stdout.write(`    network: ${next.network}\n`);
     process.stdout.write(`    policy:  ${typeof next.policy === "string" ? next.policy : "custom"}\n`);
-    process.stdout.write(`    apiKey:  ${next.apiKey ? "set" : ". "}\n`);
-    process.stdout.write(`\n  The agent secret is never stored here. pass BARET_AGENT_SECRET at runtime.\n\n`);
+    process.stdout.write(`    apiKey:  ${next.apiKey ? "set" : "not set"}\n`);
+    process.stdout.write(`\n  The agent secret is never stored here: pass BARET_AGENT_SECRET at runtime.\n\n`);
   }
   return EXIT_OK;
 }
@@ -321,7 +323,7 @@ function isTemplateId(v: string | undefined): v is "strict" | "balanced" | "perm
 
 function printHelp(): void {
   process.stdout.write(`
-  baret. pre-sign firewall for agent & program wallets
+  baret: pre-sign firewall for agent & program wallets
 
   Usage
     baret <command> [<xdr>|-] [flags]
@@ -348,7 +350,7 @@ function printHelp(): void {
 
   Secrets (env vars only — never as a flag, to keep them out of shell
   history / process listings)
-    BARET_AGENT_SECRET   ed25519 seed (S…). required only for sign / submit.
+    BARET_AGENT_SECRET   ed25519 seed (S…): required only for sign / submit.
     BARET_API_KEY        Bearer key for the analyze server, if it requires one.
 
   Exit codes: 0 allowed/ok · 1 blocked by policy · 2 error

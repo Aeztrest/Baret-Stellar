@@ -145,7 +145,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const provision = useCallback(
     async (onProgress?: (p: ProvisionProgress) => void): Promise<void> => {
-      if (!identity) throw new Error("No wallet identity. create one first");
+      if (!identity) throw new Error("No wallet identity: create one first");
       if (identity.smartWalletAddress) return;
       if (provisioningRef.current) return provisioningRef.current;
 
