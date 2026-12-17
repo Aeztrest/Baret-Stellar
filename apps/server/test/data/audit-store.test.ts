@@ -57,3 +57,20 @@ describe("AuditStore.contractStats bound", () => {
     expect(store.getContractStats(keep)).not.toBeNull();
   });
 });
+
+describe("AuditStore contract addresses", () => {
+  it("keeps contracts named in the tx when the trace has none (call with no auth entries)", () => {
+    const store = new AuditStore();
+    const d = decisionForContract("CTRACE");
+    (d.annotation!.cpiTrace as { allContractAddresses: string[] }).allContractAddresses = [];
+    const entry = store.record(d, { txContractAddresses: ["CDIRECT"] });
+    expect(entry.contractAddresses).toEqual(["CDIRECT"]);
+    expect(store.getContractStats("CDIRECT")?.totalSeen).toBe(1);
+  });
+
+  it("does not list a contract twice when both sources name it", () => {
+    const store = new AuditStore();
+    const entry = store.record(decisionForContract("CSAME"), { txContractAddresses: ["CSAME"] });
+    expect(entry.contractAddresses).toEqual(["CSAME"]);
+  });
+});

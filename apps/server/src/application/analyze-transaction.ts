@@ -173,6 +173,7 @@ export async function analyzeTransaction(
     getAuditStore().record(decision, {
       durationMs: t3 - t0,
       userWallet,
+      txContractAddresses: txAccounts.contractAddresses,
     });
   } catch {
     /* audit is best-effort */

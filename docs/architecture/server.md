@@ -358,7 +358,7 @@ Bkz. [`ARCHITECTURE.md` §4.4](../../ARCHITECTURE.md#44-x402-satıcı-tarafı-su
 ## 12. Audit ve reputation
 
 - `AuditStore`: son **10.000** kayıt bellekte (`id, timestamp, network, safe, confidence, riskCodes, contractAddresses, primaryAction,
-  userWallet, integratorRequestId, durationMs`) + kontrat başına istatistik (LRU, en fazla 10.000 kontrat). Kalıcı değil, süreç geneli, anahtardan bağımsız.
+  userWallet, integratorRequestId, durationMs`; `contractAddresses` = işlemin kendisinde geçen kontratlar ∪ `cpiTrace.allContractAddresses`, böylece auth girdisi olmadan kaynak hesaptan çağrılan kontrat da sayılır) + kontrat başına istatistik (LRU, en fazla 10.000 kontrat). Kalıcı değil, süreç geneli, anahtardan bağımsız.
 - `ReputationDatabase`: bellek içi seed (şu an tek örnek kayıt). `addEntry/addBatch` API'si var, dışarıdan beslenmiyor.
 
 ## 13. Attestation

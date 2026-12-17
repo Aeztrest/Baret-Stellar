@@ -50,7 +50,12 @@ export class AuditStore {
 
   record(
     decision: Decision,
-    extra?: { durationMs?: number; userWallet?: string | null },
+    extra?: {
+      durationMs?: number;
+      userWallet?: string | null;
+      /** Contracts named in the tx itself (host function target, auth entries). */
+      txContractAddresses?: string[];
+    },
   ): AuditEntry {
     const entry: AuditEntry = {
       id: crypto.randomUUID(),
@@ -59,8 +64,15 @@ export class AuditStore {
       safe: decision.safe,
       confidence: decision.meta.confidence,
       riskCodes: decision.riskFindings.map((f) => f.code as RiskFindingCode),
-      contractAddresses:
-        decision.annotation?.cpiTrace?.allContractAddresses ?? [],
+      // The trace only sees calls that carry auth entries; a contract called
+      // straight from the source account (no auth) is in the tx alone, and
+      // its audit row and per-contract stats used to come out empty.
+      contractAddresses: [
+        ...new Set([
+          ...(extra?.txContractAddresses ?? []),
+          ...(decision.annotation?.cpiTrace?.allContractAddresses ?? []),
+        ]),
+      ],
       primaryAction:
         decision.annotation?.summary?.primaryAction ?? "unknown",
       userWallet: extra?.userWallet ?? null,
