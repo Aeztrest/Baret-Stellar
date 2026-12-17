@@ -15,20 +15,20 @@
     "keys-report": "tsx src/scripts/keys-report.ts"
   },
   "dependencies": {
-    "@fastify/rate-limit": "10.3.0",
-    "@stellar/stellar-sdk": "^16.4.1",
-    "@x402/core": "~2.31.0",
-    "@x402/stellar": "~2.31.0",
-    "dotenv": "^16.4.7",
-    "fastify": "^5.2.1",
-    "pino": "^9.6.0",
-    "zod": "^3.24.1"
+    "@fastify/rate-limit": "11.3.0",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/core": "~2.34.0",
+    "@x402/stellar": "~2.34.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.9",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.10.5",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"
