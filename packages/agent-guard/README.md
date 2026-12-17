@@ -226,6 +226,11 @@ Resolved highest-priority first: **explicit options/flags → env → `~/.baret/
 - **The secret is never persisted.** `baret init` writes everything *except* the
   seed; the agent key is only ever read from `BARET_AGENT_SECRET` (or an explicit
   `agentSecret` option) at runtime.
+- **The API key may be.** If `BARET_API_KEY` is set when you run `baret init`, the
+  key is saved in `~/.baret/config.json`, which is kept readable by your user only
+  (`0600`, directory `0700`) and never printed back (`--json` shows `"set"`). To
+  keep it out of the file, unset `BARET_API_KEY` while running `init` and pass it
+  at runtime instead.
 - **Fail-closed.** If the analyze server is unreachable, `evaluate` throws and no
   signing happens. `guardedSign({ allowOffline: true })` is an explicit emergency
   override — use only with out-of-band trust.
