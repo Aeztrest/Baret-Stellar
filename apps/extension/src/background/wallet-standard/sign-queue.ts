@@ -51,7 +51,13 @@ export interface SignRequest {
 }
 
 export type SignSuccess =
-  | { kind: "transaction"; signedTxXdr: string; signerAddress: string }
+  | {
+      kind: "transaction";
+      signedTxXdr: string;
+      signerAddress: string;
+      /** Hash of the signed tx; the dApp submits it, so history keys on this. */
+      hash: string;
+    }
   | {
       kind: "transactionAndSend";
       signedTxXdr: string;
