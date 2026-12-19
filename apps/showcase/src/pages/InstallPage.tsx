@@ -24,8 +24,8 @@ interface ArtefactSpec {
  * developer-mode download below as the fallback (docs/store-submission.md).
  */
 const STORE_LINKS: Record<Exclude<Browser, "other">, string | null> = {
-  chrome: null,
-  firefox: null,
+  chrome: "https://chromewebstore.google.com/detail/baret-for-stellar/efpbaelnjfblaedokgkfknoibbjdlpnl",
+  firefox: "https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/",
 };
 
 const ARTEFACTS: Record<Exclude<Browser, "other">, ArtefactSpec> = {

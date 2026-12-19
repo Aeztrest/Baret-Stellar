@@ -231,8 +231,8 @@ A standalone landing site + interactive demo. Every page is real React.
   showcase strip, x402 section, stats bar.
 - **`/showcase`** — the Hub: demo dApps in a card grid, each with a one-line
   threat-model tag.
-- **`/install`** — one-click extension installer with browser auto-detect
-  (Chrome / Brave / Edge / Firefox) and step-by-step "load unpacked" guidance.
+- **`/install`** — extension install page with browser auto-detect: the
+  store listing first, plus a zip with "load unpacked" steps.
 - **`/developers`** — the public **API portal**: get a free key, try `/v1/analyze` on real (and
   attack) transactions, copy the code in cURL / JS / Python / Go, browse the reference, and copy
   a ready-made **prompt that wires Baret into an AI agent's own wallet** (block unsafe signatures, warn on risky ones).
@@ -340,7 +340,8 @@ address; send ~0.05 testnet XLM there from any wallet, then rerun.
 
 ### Install the extension
 
-Open <http://localhost:5175/install> for a one-click download with the right
+From the store: [Chrome Web Store](https://chromewebstore.google.com/detail/baret-for-stellar/efpbaelnjfblaedokgkfknoibbjdlpnl) (Chrome, Brave, Edge) or
+[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/). To run your own build instead, open <http://localhost:5175/install> for a one-click download with the right
 "load unpacked" steps, or build it manually:
 
 ```bash
@@ -495,8 +496,8 @@ stellar contract build --package merchant-spend-policy
 
 The MerchantSpendPolicy contract is deployed on testnet (address above); a
 wallet installs it as a signer the first time it approves a merchant. The
-extension installs as an unpacked / temporary add-on, not yet on the Chrome
-Web Store or AMO. The analyze + merchant server runs locally or on a free
+extension is on the [Chrome Web Store](https://chromewebstore.google.com/detail/baret-for-stellar/efpbaelnjfblaedokgkfknoibbjdlpnl) and
+[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/) (testnet only), or can be loaded unpacked from a build. The analyze + merchant server runs locally or on a free
 Render instance (testnet, sleeps when idle) and the showcase on Vercel; see
 [`DEPLOY.md`](./DEPLOY.md). The per-area state is in [At a glance](#at-a-glance);
 known limits and follow-on work are tracked in

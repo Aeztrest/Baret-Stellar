@@ -15,7 +15,7 @@
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Testnet ClaimHub demo kaydı alındı 2026-12-16 (sahipte, repoda değil); YouTube'a yükleme (sahip) |
-| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: 0.1.0 gönderildi 2026-12-16, ikisi de incelemede. Eklenti 0.1.1 (pilot provası düzeltmeleri) repoda hazır, onaydan sonra güncelleme olarak yüklenecek ([`store-submission.md`](./store-submission.md) §5). Kalan: onaylar, liste linkleri, 0.1.1 yüklemesi (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: 0.1.0 yayında (2026-12-19). Eklenti 0.1.1 (pilot provası düzeltmeleri) repoda hazır, güncelleme olarak yüklenecek ([`store-submission.md`](./store-submission.md) §5). Kalan: 0.1.1 yüklemesi (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
@@ -37,7 +37,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 - Manifest: kullanılmayan `alarms` izni ve `x402.org` host izinleri çıkarıldı; analiz sunucusu (`baret-stellar.onrender.com`) store build'inde izinli, `localhost` yalnız dev build'de. Açıklama "Stellar testnet wallet…" ile başlıyor. Firefox: `data_collection_permissions.required = ["financialAndPaymentInfo"]` (önceki `[]` AMO'nun yeni kurallarına uymuyordu).
 - Gizlilik politikası: showcase `/privacy` (`apps/showcase/src/pages/PrivacyPage.tsx`), footer'da link.
-- **Chrome gönderimi (2026-12-16):** sahip New item olarak gönderdi, incelemede. Store "geniş host izni" uyarısı verdi; `activeTab` ya da site listesi önerisi uygulanmadı, çünkü dApp'lerin cüzdanı kendisi çağırabilmesi için sağlayıcının her sayfada hazır olması gerekir (diğer cüzdan eklentileri de böyle).
+- **Chrome gönderimi (2026-12-16):** sahip New item olarak gönderdi; 2026-12-19'da yayında. Store "geniş host izni" uyarısı verdi; `activeTab` ya da site listesi önerisi uygulanmadı, çünkü dApp'lerin cüzdanı kendisi çağırabilmesi için sağlayıcının her sayfada hazır olması gerekir (diğer cüzdan eklentileri de böyle).
 - Gönderim adımları, izin gerekçeleri, liste metni: [`store-submission.md`](./store-submission.md). AMO, küçültülmüş kod yüzünden kaynak arşivi ister; komutu orada.
 - **Ağ (2026-12-14):** sahip önce mainnet'in açık kalmasını istedi, sonra "her şey SOW'a uygun olsun" dedi. SOW D1 eklentinin "açıkça testnet" etiketlenmesini, §4.1 de eklentinin denetime kadar testnet'te kalmasını söylüyor. Kontrolde arayüzde zaten ağ değiştirme olmadığı görüldü (kurulum hep testnet cüzdanı oluşturur). Sonuç: liste, manifest, `/install` ve `/privacy` testnet diyor; store build'i mainnet sunucu iznini istemiyor. Pubnet isteklerini mainnet sunucusuna yönlendiren ve anahtarı kendisi alan kod (`apps/extension/src/background/baret/analyze-key.ts`) birim testli altyapı olarak duruyor, kullanıcıya açık değil.
 
@@ -66,7 +66,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 | Teslimat | Kanıt | Durum |
 |---|---|---|
-| D1 | Chrome ve AMO linki ya da gönderim onayı | 🟡 Chrome: "Baret for Stellar" New item olarak 2026-12-16'da incelemeye gönderildi, item ID `efpbaelnjfblaedokgkfknoibbjdlpnl` (sahip bildirdi; onay ekranı görüntüsü sahipte). Geniş host izni uyarısı alındı: cüzdan sağlayıcısını her siteye enjekte eden içerik betiği (`<all_urls>`) yüzünden, ayrıntılı inceleme süreyi uzatabilir. Liste linki onaydan sonra açılır: https://chromewebstore.google.com/detail/efpbaelnjfblaedokgkfknoibbjdlpnl. AMO: 2026-12-16'da kaynak arşiviyle gönderildi (sahip bildirdi), incelemede; liste adresi https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/ (2026-12-16'da AMO API'si kaydı henüz herkese açık göstermiyordu) |
+| D1 | Chrome ve AMO linki ya da gönderim onayı | ✅ ikisi de yayında, 0.1.0 (2026-12-19 doğrulandı): Chrome https://chromewebstore.google.com/detail/baret-for-stellar/efpbaelnjfblaedokgkfknoibbjdlpnl · Firefox https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/ (AMO API `status: public`). `/install` sayfası store linklerini öne alır. Kalan: 0.1.1 güncellemesini yüklemek (sahip, [`store-submission.md`](./store-submission.md) §5) |
 | D1 | Docs sitesi URL'si | ✅ https://baret-docs.vercel.app |
 | D1 | Protocol 30 sürüm notu + test koşusu linki | ✅ [`release-notes-protocol-30.md`](./release-notes-protocol-30.md), CI ve canlı testnet koşusu linkli; tarayıcıda demo kaydı sahipte |
 | D1 | Analytics ekran görüntüsü | 🟡 Vercel'de açık, kod canlıda (2026-12-14); birkaç gün veri bekleniyor |
