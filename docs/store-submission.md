@@ -74,7 +74,7 @@ Panel: Chrome Web Store Developer Dashboard → **New item** → `baret-chrome.z
 
 ## 4. Firefox AMO
 
-Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On this site" → `baret-firefox.zip`. Gönderildi 2026-12-16; liste adresi (onaydan sonra): `https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/`.
+Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On this site" → `baret-firefox.zip`. Gönderildi 2026-12-16, yayında (2026-12-19): `https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/`.
 
 - **Kaynak kodu zorunlu:** paket Vite ile derlenip küçültülmüştür (minify), bu yüzden AMO kaynak kodu ister. Kaynak arşivini temiz ağaçtan üret ve yükle:
 
@@ -106,5 +106,5 @@ Panel: addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On 
 
 ## 6. Sonra
 
-- Onay gelince liste linklerini `apps/showcase/src/pages/InstallPage.tsx` → `STORE_LINKS`'e yaz; `/install` sayfası store kurulumunu öne alır.
+- Liste linkleri `apps/showcase/src/pages/InstallPage.tsx` → `STORE_LINKS`'te (2026-12-19); `/install` sayfası store kurulumunu öne alır.
 - Linkleri ya da gönderim onaylarını [`instawards-sow2.md`](./instawards-sow2.md)'ye kanıt olarak işle.

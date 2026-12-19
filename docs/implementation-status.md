@@ -147,7 +147,7 @@ Bu doküman yazılırken canlı testnet doğrulaması yapılmamıştı. **Sonrad
 
 | Özellik | Durum |
 |---|---|
-| Chrome Web Store / AMO | 🟡 Gönderime hazır (SOW2, 2026-12-11): en az izinli manifest, Firefox veri beyanı, `/privacy`, liste metni ve adımlar [`store-submission.md`](./store-submission.md). Chrome ve AMO: 2026-12-16'da gönderildi, ikisi de incelemede (sahip) |
+| Chrome Web Store / AMO | ✅ İkisi de yayında, 0.1.0 (2026-12-19 doğrulandı): [Chrome Web Store](https://chromewebstore.google.com/detail/baret-for-stellar/efpbaelnjfblaedokgkfknoibbjdlpnl), [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/baret-for-stellar/). 0.1.1 (pilot provası düzeltmeleri) repoda, güncelleme olarak yüklenecek (sahip) · `apps/showcase/src/pages/InstallPage.tsx` `STORE_LINKS` |
 | Protocol 30 (SDK ^16.4.1) | ✅ kodda ve testlerde, `chain-check` testnet'te geçiyor (2026-12-11) · ⏳ showcase demolarının tarayıcıda eklentiyle koşusu · [`release-notes-protocol-30.md`](./release-notes-protocol-30.md) |
 | Barındırılan mainnet analiz sunucusu | ✅ 2026-12-15: https://baret-api-mainnet.onrender.com (`/health` → `pubnet`, `/health/ready` → `ready`, anahtarsız istek 401); yalnız üretilmiş anahtarlarla çalışır · `render.yaml` → `baret-api-mainnet`, `DEPLOY.md` §1b |
 | Eklentide mainnet analizi | 🟡 yalnız altyapı (2026-12-14): pubnet istekleri `baret-api-mainnet.onrender.com`'a yönlenir, eklenti ilk kullanımda kendi API anahtarını alır (`apps/extension/src/background/baret/analyze-key.ts`), birim testli. Arayüzde ağ değiştirme yok ve store build'i mainnet sunucusu iznini istemiyor, yani kullanıcıya açık değil. SOW2 gereği eklenti testnet olarak listelenir; on-chain tavan mainnet'te yok (`smart-wallet-config.ts` pubnet `null`) |
