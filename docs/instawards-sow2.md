@@ -15,11 +15,11 @@
 | ID | İş | Kod | Kalan (kim) |
 |---|---|---|---|
 | TS.1 | Protocol 30: SDK yükseltmesi, bozuk akışlar | ✅ PR #67; CI ve canlı testnet `chain-check` geçti | Testnet ClaimHub demo kaydı alındı 2026-12-16 (sahipte, repoda değil); YouTube'a yükleme (sahip) |
-| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: gönderildi 2026-12-16, ikisi de incelemede. Kalan: onaylar ve liste linkleri (sahip) |
+| TS.2 | Store gönderimleri | ✅ manifest, gizlilik sayfası (canlı: `https://baret-stellar.vercel.app/privacy`), liste metni, kontrol listesi | Chrome ve AMO: 0.1.0 gönderildi 2026-12-16, ikisi de incelemede. Eklenti 0.1.1 (pilot provası düzeltmeleri) repoda hazır, onaydan sonra güncelleme olarak yüklenecek ([`store-submission.md`](./store-submission.md) §5). Kalan: onaylar, liste linkleri, 0.1.1 yüklemesi (sahip) |
 | TS.3 | Docs sitesi, kurulum rehberi, analytics | ✅ docs `https://baret-docs.vercel.app`, `/install`, Vercel Web Analytics (hepsi canlı, 2026-12-14) | Birkaç gün sonra analytics ekran görüntüsü (sahip) |
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
-| TS.6 | `agent-guard` 0.2.0 | ✅ npm'de (2026-12-15): https://www.npmjs.com/package/@stellar-thorn/agent-guard (`latest` = 0.2.0) | — |
+| TS.6 | `agent-guard` 0.2.0 | ✅ npm'de (2026-12-15): https://www.npmjs.com/package/@stellar-thorn/agent-guard. 0.2.1 (pilot provası düzeltmeleri) `latest` (2026-12-18) | — |
 | TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ şablonlar: [`pilot-templates.md`](./pilot-templates.md) | Kayıtlar, notlar, read-out (sahip) |
 
 ## TS.1: protocol 30
@@ -57,7 +57,7 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 
 ## TS.6: agent-guard 0.2.0
 
-- `network: "pubnet"` ve sunucu verilmemişse varsayılan `https://baret-api-mainnet.onrender.com`; `BARET_API_URL` önce gelir; testnet varsayılanı `localhost:8080` kaldı. Fail-closed değişmedi.
+- `network: "pubnet"` ve sunucu verilmemişse varsayılan `https://baret-api-mainnet.onrender.com`; `BARET_API_URL` önce gelir. Testnet varsayılanı 0.2.1'de `https://baret-stellar.onrender.com` oldu (önceden `localhost:8080`). Fail-closed değişmedi.
 - **Yayından önce:** mainnet servisi canlı ve `/health` `pubnet` diyor (2026-12-15 doğrulandı); adres varsayılanla aynı, kodda değişiklik gerekmedi.
 - Yayın: sahip, etkileşimli terminalde `cd packages/agent-guard && npm publish` (2FA). `prepublishOnly` typecheck + test + build'i koşar. 0.2.0 yayımlandı (2026-12-15); boş klasöre kayıt defterinden kuruldu, `baret --help` çalıştı, paket mainnet sunucusunu gösteriyor.
 - Mainnet servisi canlı olunca kök `README.md` → "At a glance" (şu an "Testnet only") ve `LIMITATIONS.md` mainnet adresiyle güncellenir.
