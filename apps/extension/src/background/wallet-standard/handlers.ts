@@ -637,6 +637,7 @@ export async function performSign(
       kind: "transaction",
       signedTxXdr,
       signerAddress: signer.publicKey(),
+      hash: tx.hash().toString("hex"),
     };
   }
 

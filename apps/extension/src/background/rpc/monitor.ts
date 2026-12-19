@@ -29,6 +29,8 @@ import { dispatch, subscribe, getState } from "../state/store";
 
 const LAST_SEEN_KEY = "baret.monitor.lastSeen.v1";
 const POLL_INTERVAL_MS = 8_000;
+/** How long a confirmed transaction may wait for the wallet's own history write. */
+const OWN_TX_GRACE_MS = 10_000;
 
 interface LastSeenCursors {
   authority?: { pagingToken: string };
@@ -146,9 +148,14 @@ class Monitor {
       return;
     }
 
-    const recent = await listHistory({ accountPubkey, limit: 200 });
-    const matched = recent.find((h) => h.signature === tx.hash);
-    if (matched) return; // legitimate
+    // The wallet writes its own transactions to history only after the
+    // network confirms them, and this poll can see the confirmation first
+    // (the smart-wallet deploy lost that race by 4 ms in a fresh-install
+    // test and raised a high drift alert). Look once more after a grace
+    // period before calling it drift; an unknown transaction still alerts.
+    if (await this.inHistory(accountPubkey, tx.hash)) return;
+    await new Promise((r) => setTimeout(r, OWN_TX_GRACE_MS));
+    if (await this.inHistory(accountPubkey, tx.hash)) return;
 
     // Someone paying the authority is not an intrusion: only a transaction
     // that acts as the account (pays its fee, is its source, or has one of its
@@ -208,6 +215,11 @@ class Monitor {
     } catch (err) {
       console.warn("[BARET] notification failed:", err);
     }
+  }
+
+  private async inHistory(accountPubkey: string, hash: string): Promise<boolean> {
+    const recent = await listHistory({ accountPubkey, limit: 200 });
+    return recent.some((h) => h.signature === hash);
   }
 
   /** Fail-closed: if the operations cannot be read, treat it as acting. */

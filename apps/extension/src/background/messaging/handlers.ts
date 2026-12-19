@@ -1265,8 +1265,15 @@ const txSignHandler: Handler<"tx.sign"> = async ({
       }
     }
 
+    // A dApp submits what it asked us to sign; without the hash here the
+    // post-sign monitor saw every dApp transaction as unknown and raised a
+    // high drift alert for it (found in the 2026-12-19 pilot rehearsal).
     const signature =
-      result.kind === "transactionAndSend" ? result.signature : null;
+      result.kind === "transactionAndSend"
+        ? result.signature
+        : result.kind === "transaction"
+          ? result.hash
+          : null;
     await appendHistory({
       type: "dapp",
       accountPubkey,
