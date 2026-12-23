@@ -20,9 +20,9 @@
 | H6 | Q5: would you install this extension? | "I'd install it." (02:32); "It felt very handy. Yes, I'd use it." (02:38) | supports (stated intent; store vs developer-mode zip not asked) |
 
 ## Problems they hit
-- Q2: would press Claim on a page he called untrustworthy, out of curiosity (01:15). That is the behaviour Baret is for.
-- Q4: the Caution screen scared him rather than informed him (02:22), yet he would continue (02:26). The reason for the warning did not come across.
+- Q2: would press Claim on a page they called untrustworthy, out of curiosity (01:15). That is the behaviour Baret is for.
+- Q4: the Caution screen scared them rather than informed them (02:22), yet they would continue (02:26). The reason for the warning did not come across.
 - Q6: "What would I change? For now it looks OK. Nothing comes to mind." (02:58)
 
 ## Follow-up
-- 2026-12-29: ask whether he installed it from the store.
+- 2026-12-29: ask whether they installed it from the store.

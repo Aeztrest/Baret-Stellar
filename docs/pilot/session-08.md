@@ -25,4 +25,4 @@
 - Q4 answer does not distinguish Caution from Blocked (01:29).
 
 ## Follow-up
-- 2026-12-30: ask whether he installed it from the store.
+- 2026-12-30: ask whether they installed it from the store.

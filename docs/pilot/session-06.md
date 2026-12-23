@@ -24,4 +24,4 @@
 - Q4 (Caution screen): no answer on the recording that can be tied to the slide. The "I wouldn't sign it." at 03:52 is spoken while slide 11 (Q5) is already on screen; not counted.
 
 ## Follow-up
-- 2026-12-30: ask whether he installed it from the store.
+- 2026-12-30: ask whether they installed it from the store.

@@ -24,4 +24,4 @@
 - Q6: "a new user may not know what [account merge] means" (05:40); suggests one sentence on top, e.g. "If you approve this, the balance in your account will be moved to another account." (05:52)
 
 ## Follow-up
-- 2026-12-30: ask whether he installed it from the store and used it with a dApp. Q7: would recommend, "especially to friends new to crypto" (06:05).
+- 2026-12-30: ask whether they installed it from the store and used it with a dApp. Q7: would recommend, "especially to friends new to crypto" (06:05).

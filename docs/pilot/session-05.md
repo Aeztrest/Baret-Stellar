@@ -2,7 +2,7 @@
 
 - Participant: P5, co-founder and CTO of A-Identity (00:00). A-Identity is an external project that integrated Baret.
 - Recording: https://youtu.be/oAimbJ78ELw (5:56, Turkish, English subtitles: yes, burned into the video; separate English .srt: `pilot-meric-2026-12-22-en.srt`, machine transcription + translation, not checked word by word)
-- Date: not in the file metadata (no `creation_time`). Inferred 2026-12-22: he speaks of 20 December in the past (00:58), and GitHub on screen at 05:51 shows the PR opened "2 days ago" (PR created 2026-12-20 00:33 UTC). Not verified.
+- Date: not in the file metadata (no `creation_time`). Inferred 2026-12-22: they speak of 20 December in the past (00:58), and GitHub on screen at 05:51 shows the PR opened "2 days ago" (PR created 2026-12-20 00:33 UTC). Not verified.
 - Consent: confirmed in writing; the consent slide is shown at [00:04](https://youtu.be/oAimbJ78ELw?t=4).
 - Setup: self-recorded screen walk-through of a 6-question developer deck, with the participant's own PR, `buy.log` and stellar.expert on screen; integration against the hosted mainnet server (`https://baret-api-mainnet.onrender.com`), plain `fetch`, no Baret package; own machine.
 
@@ -27,7 +27,7 @@
 ## Problems they hit
 - "The hardest part was this: understanding which finding stops a transaction and which is only a warning." (04:44–04:46)
 - Unknown policy options are ignored without an error: "In a security tool, that means thinking I'm protected when I'm not." (04:52–05:02)
-- `KNOWN_MALICIOUS_ADDRESS` never blocks on its own; he wrote that rule himself and asks for a blocking option (05:03–05:13).
+- `KNOWN_MALICIOUS_ADDRESS` never blocks on its own; they wrote that rule themselves and asks for a blocking option (05:03–05:13).
 - A payment to an account that does not exist came back safe; it would fail on chain (05:15–05:20).
 - No way to assert "expected recipient, amount and memo" (05:21–05:27).
 - Keys are per server and the docs' examples show testnet; a testnet key does not work on mainnet (05:31–05:36).
