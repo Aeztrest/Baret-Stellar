@@ -1,0 +1,36 @@
+# Baret pilot read-out, 2026-11-05 to 2026-12-23
+
+Sessions recorded: 10 of 10 committed (1 developer, 9 end users). Links: [P1](https://youtu.be/gZsDNcZszME) · [P2](https://youtu.be/IlFrfeSrah8) · [P3](https://youtu.be/CTlTZTWzKlU) · [P4](https://youtu.be/wW8D7Li4Bho) · [P5, developer](https://youtu.be/oAimbJ78ELw) · [P6](https://youtu.be/JviO7sxouds) · [P7](https://youtu.be/0FGRkiO5oZI) · [P8](https://youtu.be/pQr2Idwn4AE) · [P9](https://youtu.be/Eps4J3gEVXA) · [P10](https://youtu.be/1GcA9bVoTXQ). Notes: `session-01.md` … `session-10.md`.
+Developers running Baret in their own project: 1 of 2 committed. Links: P5, A-Identity [PR #111](https://github.com/getA-Identity/A-Identity/pull/111) (**open, not merged** on 2026-12-23), mainnet txs [0e07c837…6fa9](https://stellar.expert/explorer/public/tx/0e07c837bbb92712dd9069361571a65f28126810403d1e517d895dcec1316fa9) and [7671d477…e76d](https://stellar.expert/explorer/public/tx/7671d477e9c12647124e053314db7b566ccb78bc2bb7ffa5af7c6ae14993e76d) (both successful, 2026-12-20), API key name `a-identity-trust-mcp`.
+
+**Disclosure.** A-Identity is the Baret owner's own project, and P5 is its co-founder and CTO, on the same team. The one integration is therefore not an independent developer adopting Baret. Read every developer row (H1–H4, H7–H9) as one insider's answer.
+
+**How the end-user sessions ran.** P1 (2026-11-05, before the SOW2 start date of 2026-11-10) installed the extension in developer mode and ran ClaimHub live on testnet. P2–P4 and P6–P9 walked through a 14-slide deck of screenshots and answered 7 questions aloud; nothing was installed or signed. P10 answered the same 7 questions on a video call while browsing the live site; the Blocked and Caution screens were not on her screen while she answered. So H5 and H6 below are stated intentions, except P1.
+
+## Hypotheses
+
+| Hyp. | Held / did not hold / not enough data | Evidence (links) | What we change |
+|---|---|---|---|
+| H1 | Not enough data (1 developer, from the owner's team). That one supports it: spending went wrong once | P5 01:21–02:07: limits in several layers of his own code; an old version bought "the same $16 batch check ... 3 times" | Recruit outside developers before drawing a conclusion. Note his lesson ("the limit must be on repetition too") for agent-guard docs |
+| H2 | Not enough data: not run with anyone | P5 integrated before the session, untimed, not README-only, as an insider ("I finished in one night", 04:40). Not valid for H2 | Run the timed README-only task with the next outside developer |
+| H3 | Not enough data (n=1, mixed) | P5 02:07–02:29: yes for a long-lived agent wallet; for a one-time wallet 45 XLM is "too expensive"; wants the TTL upkeep cost and who pays it stated (02:44) | Show upkeep cost and payer next to the ~45 XLM figure |
+| H4 | Not enough data (n=1). Leans hosted, on conditions | P5 02:50 "Today I use your server, because there is nothing to set up"; would self-host unless audit log is split per key, keys survive restarts and uptime is promised (03:04–03:28) | Separate `/v1/audit` per key; state the mainnet key-persistence and uptime terms in the docs |
+| H5 | Held for the decision; did not fully hold for understanding | Sign decision: 0 of 9 would sign; 7 said so outright (P1 live, P2, P3, P6, P7, P9, P10), P4 and P8 recognised the block or fake without a sign/no-sign answer. Understanding: 5 of 9 said what the transaction would do before being told (P1, P2, P4, P9, P10); 4 could not (P3, P6, P7, P8), 2 of them because the screen is English only (P3 02:07, P8 01:49) | One plain sentence of the result at the top of Blocked ("If you approve, your whole balance goes to another account and your account closes", P9 05:52, P10 03:36); Turkish UI; make "Hold to sign anyway" less prominent (P10 06:31) |
+| H6 | Held as stated intent for a store install; not enough data for a developer-mode zip; no installs measured | Would install: 6 of 9 (P1, P2, P4, P6, P7, P8); "would consider" or conditional: 2 (P9; P10 wants audits and open source first); "maybe": 1 (P3). The zip question was not asked; P1 did a developer-mode install only with step-by-step help | Ask at follow-up whether they actually installed from the store; check store dashboards |
+| H7 | Not enough data (n=1). Leans per-check | P5 03:30 "I prefer paying per check"; ~1.5 cents per user; "Automatic payment would be even better" (x402) | Keep per-check / x402 pricing as the first option |
+| H8 | Not enough data (n=1). That one supports it | P5 04:05–04:28: Stellar, Algorand, Arc, Base, Arbitrum, Celo; one check, one rule set, one log "would help me a lot" | Record the demand; multi-chain is out of SOW2 scope |
+| H9 | Guess written before the data: 2 of 5. Result: 1 of 1 developer interviewed (1 of 2 committed); the one is the owner's own team, PR not merged | PR #111, txs above, key `a-identity-trust-mcp` | From P5's gaps (04:44–05:36): error on unknown policy options instead of ignoring them; a blocking option for `KNOWN_MALICIOUS_ADDRESS`; flag a payment to an account that does not exist; let a caller assert expected recipient, amount and memo; say in the docs that keys are per server (testnet key fails on mainnet) |
+
+## What we missed
+- **Second developer integration: 0.** Committed 2, reached 1, and that one is from the owner's own team and not yet merged.
+- **Developer sessions: 1 of 10.** Six developer hypotheses (H1–H4, H7, H8) rest on one insider's answers; none can be called held.
+- **H2 timed README-only integration: not run** with any participant.
+- **Consent:** on the recording for 7 of 10. Not on the recording for P5 and P10 (written consent pending); P1's recorded consent covered use "as evidence in an application", not YouTube publication.
+- **Real behaviour vs. stated intent:** 8 of 9 end users saw screenshots, not the extension; only P1 installed it, with dictated steps. No store install was observed in any session.
+- **Caution screen:** a harmless claim scared P2 and P4 more than it informed them, P7 would not sign it, and P6 gave no answer that can be tied to it.
+- **P1 was recorded on 2026-11-05**, before the proposed SOW2 start (2026-11-10), with an earlier script (no Q4 or Q7).
+- **How participants were recruited is not on any recording.**
+- **Not yet done:** one-week follow-ups.
+
+## Next phase
+End users did what Baret is for: none of the nine would sign the drain, including the two who said they would press Claim (P2 out of curiosity, P8 because the page looked trustworthy to him). The weak point is the words on the screen, not the verdict: four of nine could not say what the transaction would do, two because it is in English, and the Caution state read as a scarier version of Blocked. So the next build is a plain one-line result at the top of each verdict, a Turkish UI, a clearer Caution reason, and a less prominent override. On the developer side the evidence is one insider, so the first job is recruiting outside Stellar developers and running the timed README-only test. The one integration did produce a concrete API list worth doing first: reject unknown policy options, a blocking switch for known-malicious addresses, a check for payments to accounts that do not exist, an "expect exactly this payment" assertion, and per-key audit logs. Multi-chain demand (H8) is recorded but stays out of scope.
