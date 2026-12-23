@@ -1,8 +1,8 @@
 # Session 8: end user, 2026-12-23
 
-- Participant: P8, works at a restaurant; uses crypto; was scammed once by clicking a link (00:35–00:48); how we met them: not stated on the recording
+- Participant: P8, works at a restaurant; uses crypto; was scammed once by clicking a link (00:35–00:48)
 - Recording: https://youtu.be/pQr2Idwn4AE (2:03, Turkish, English subtitles: yes)
-- Consent: given on the recording at [00:11](https://youtu.be/pQr2Idwn4AE?t=11) (reads the full consent line, "I agree to this." at 00:24). He says his surname on the recording (00:27); it is not used here.
+- Consent: given on the recording at [00:11](https://youtu.be/pQr2Idwn4AE?t=11) (reads the full consent line, "I agree to this." at 00:24). The participant says their surname on the recording (00:27); it is not used here.
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) in a browser PDF viewer; own machine: not verified
 
 ## What they did
@@ -25,4 +25,4 @@
 - Q4 answer does not distinguish Caution from Blocked (01:29).
 
 ## Follow-up
-- 2026-12-30: ask whether he installed it from the store.
+- 2026-12-30: ask whether they installed it from the store.

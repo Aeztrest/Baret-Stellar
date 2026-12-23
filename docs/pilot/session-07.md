@@ -1,6 +1,6 @@
 # Session 7: end user, 2026-12-23
 
-- Participant: P7, recent graduate (medical secretarial), not working; does not use crypto, never scammed (00:18–00:40); how we met them: not stated on the recording
+- Participant: P7, recent graduate (medical secretarial), not working; does not use crypto, never scammed (00:18–00:40)
 - Recording: https://youtu.be/0FGRkiO5oZI (3:51, Turkish, English subtitles: yes)
 - Consent: given on the recording at [00:01](https://youtu.be/0FGRkiO5oZI?t=1) (reads the full consent line, "I agree to this." at 00:12)
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) on a phone, screen-recorded; own device: not verified

@@ -20,7 +20,7 @@
 | TS.4 | Barındırılan mainnet analizi | ✅ canlı (2026-12-15): https://baret-api-mainnet.onrender.com/health → `pubnet`, `/health/ready` → `ready`; anahtarsız `/v1/analyze` → 401 | — |
 | TS.5 | Kalıcı anahtarlar, anahtar başına sayılar | ✅ yeniden başlatma testi, `keys-report` | Pilot başına anahtar üretimi, ekran görüntüsü (sahip) |
 | TS.6 | `agent-guard` 0.2.0 | ✅ npm'de (2026-12-15): https://www.npmjs.com/package/@stellar-thorn/agent-guard. 0.2.1 (pilot provası düzeltmeleri) `latest` (2026-12-18) | — |
-| TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ 10 oturum YouTube'da (liste dışı), notlar ve read-out: [`pilot/readout.md`](./pilot/readout.md) (2026-12-23). Şablonlar: [`pilot-templates.md`](./pilot-templates.md) | 2. entegrasyon yok (1/2; A-Identity PR #111 açık, birleşmedi). P5 ve P10 için yazılı onay; bir haftalık takip (sahip) |
+| TS.7–9 | Pilot (10 oturum, 2 entegrasyon, read-out) | ✅ 10 oturum YouTube'da (liste dışı), 2/2 geliştirici entegrasyonu, notlar ve read-out: [`pilot/readout.md`](./pilot/readout.md) (2026-12-23). Şablonlar: [`pilot-templates.md`](./pilot-templates.md) | Bir haftalık takip (sahip) |
 
 ## TS.1: protocol 30
 
@@ -74,4 +74,4 @@ Ayrıntı ve kanıt: [`release-notes-protocol-30.md`](./release-notes-protocol-3
 | D2 | npm'de agent-guard 0.2.0 | ✅ https://www.npmjs.com/package/@stellar-thorn/agent-guard (2026-12-15) |
 | D2 | Bir agent'ın mainnet kararı aldığı kısa ekran kaydı | 🟡 kayıt alındı 2026-12-16 (sahipte, repoda değil): npm'deki `baret analyze`, canlı mainnet sunucusuna agent hesabının (`GD6PYZFO…`) iki imzasız işlemini sordu. 0,5 XLM ödeme → ALLOW, saldırgan imzacı ekleyip ana anahtarı sıfırlayan işlem → BLOCK (çıkış kodu 1). Hiçbir işlem imzalanmadı ve gönderilmedi. Kalan: yükleyip linki buraya yazmak (sahip) |
 | D2 | Anahtar başına sayıların ekran görüntüsü | ⏳ pilot anahtarları |
-| D3 | YouTube linkleri, oturum notları, geliştirici commit/tx linkleri, read-out | 🟡 10/10 oturum kaydı YouTube'da, notlar ve read-out: [`pilot/readout.md`](./pilot/readout.md). Geliştirici entegrasyonu 1/2: A-Identity [PR #111](https://github.com/getA-Identity/A-Identity/pull/111) (açık), mainnet tx'leri read-out'ta. Kalan: 2. entegrasyon, P5/P10 yazılı onay |
+| D3 | YouTube linkleri, oturum notları, geliştirici commit/tx linkleri, read-out | ✅ 10/10 oturum kaydı YouTube'da (tüm katılımcıların onayı var), notlar ve read-out: [`pilot/readout.md`](./pilot/readout.md). Geliştirici entegrasyonu 2/2: A-Identity [PR #111](https://github.com/getA-Identity/A-Identity/pull/111) (mainnet tx'leri) ve ArrivalPAY [a534ec3](https://github.com/nisabegum05-beep/ArrivalPAY/commit/a534ec3421b69e06910391799b28f4b4ad6c29bd) (testnet tx'leri); linkler read-out'ta |
