@@ -44,6 +44,7 @@ Durum sözlüğü (özellikle `implementation-status.md`'de): ✅ uygulanmış �
 | [`instawards-sow.md`](./instawards-sow.md) | Instawards SOW: SOW'dan sapmalar, teslimat durumu, sahipten gerekenler | TR |
 | [`instawards-payment-proof.md`](./instawards-payment-proof.md) | Instawards D3 kanıt notu: mainnet agent ödemesi, sade dille, zincirden nasıl doğrulanır | EN |
 | [`instawards-sow2.md`](./instawards-sow2.md) | Instawards SOW2: kapsam, iş durumu (TS.1–TS.9), kanıtlar, sahipten gerekenler | TR |
+| [`usage-report-sow2.md`](./usage-report-sow2.md) | SOW2 30 günlük kullanım raporu: anahtar başına sayılar, npm, site analytics; kanıt dosyaları `evidence/` altında | EN |
 | [`release-notes-protocol-30.md`](./release-notes-protocol-30.md) | SOW2 D1 kanıtı: protocol 30 kırılması, SDK yükseltmesi, test koşusu | EN |
 | [`store-submission.md`](./store-submission.md) | Chrome Web Store / Firefox AMO gönderim listesi, izin gerekçeleri, liste metni | TR |
 | [`pilot-templates.md`](./pilot-templates.md) | SOW2 D3 şablonları: onay metni, oturum notu (H1–H9), read-out, 30 günlük rapor | EN |
