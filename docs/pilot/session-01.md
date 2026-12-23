@@ -1,8 +1,8 @@
 # Session 1: end user, 2026-11-05
 
-- Participant: P1, end user who has used a crypto or digital wallet before ([00:27](https://youtu.be/gZsDNcZszME?t=27)); how we met them: not stated on the recording
+- Participant: P1, end user who has used a crypto or digital wallet before ([00:27](https://youtu.be/gZsDNcZszME?t=27))
 - Recording: https://youtu.be/gZsDNcZszME (6:31, Turkish, English subtitles: yes)
-- Consent: given on the recording at [00:07](https://youtu.be/gZsDNcZszME?t=7) ("Yes, I do."). This session predates the template consent line: the question asked was only whether the recording may be used "as evidence in an application to Stellar Türkiye" (00:02). YouTube publication and removal were not mentioned; get written consent for publishing before upload.
+- Consent: given on the recording at [00:07](https://youtu.be/gZsDNcZszME?t=7) ("Yes, I do."); publishing on YouTube confirmed in writing.
 - Setup: developer-mode install ("Load unpacked", 01:11–01:21), Chrome, own machine: not verified (her screen shared over a video call). Live testnet run of the ClaimHub demo, not the slide deck. Earlier pilot round, before the 7-question deck existed.
 
 ## What they did
@@ -25,4 +25,4 @@
 - Not covered: the Caution screen (Q4) and "would you recommend" were not part of this earlier script; she was asked to describe it in one sentence instead: "a secure wallet that prevents blind signing, for both people and agents." (06:18)
 
 ## Follow-up
-- Ask for written consent to publish on YouTube (the recorded consent did not cover it). Ask whether she kept or reinstalled the extension from the store.
+- Ask whether she kept or reinstalled the extension from the store.

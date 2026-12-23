@@ -1,6 +1,6 @@
 # Session 4: end user, 2026-12-22
 
-- Participant: P4, web developer; does not use crypto; has been targeted by scams in other areas (00:20–00:31); how we met them: not stated on the recording
+- Participant: P4, web developer; does not use crypto; has been targeted by scams in other areas (00:20–00:31)
 - Recording: https://youtu.be/wW8D7Li4Bho (3:33, Turkish, English subtitles: yes)
 - Consent: given on the recording at [00:01](https://youtu.be/wW8D7Li4Bho?t=1) (reads the full consent line, "I agree to this." at 00:13)
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) on a Mac in Preview; own machine: not verified

@@ -1,8 +1,8 @@
 # Session 10: end user, 2026-12-23
 
-- Participant: P10, founder of a positioning consultancy and strategic advisor (AI, behavioural science, Web3 trust and identity) (00:01–00:36); how we met them: not stated on the recording
+- Participant: P10, founder of a positioning consultancy and strategic advisor (AI, behavioural science, Web3 trust and identity) (00:01–00:36)
 - Recording: https://youtu.be/1GcA9bVoTXQ (8:34, English, English subtitles: yes)
-- Consent: not on the recording; written consent pending. The recording starts with her introduction (00:01); no consent line or "I agree" is said anywhere in the subtitles.
+- Consent: confirmed in writing.
 - Setup: no install shown; on a video call, sharing her screen while browsing the live site (showcase, /agents, /developers) and answering the 7 deck questions read out as "Question 1" ... "Question 7"; own machine: not verified
 
 ## What they did
@@ -25,4 +25,4 @@
 - Q6: "I would also reconsider how prominent the option to override critical security warnings is ... The safest action should also be the easiest action to take." (06:31–06:45)
 
 ## Follow-up
-- Get written consent before publishing or quoting. Then no install check planned; she asked for audit and open-source evidence first.
+- No install check planned; she asked for audit and open-source evidence first.

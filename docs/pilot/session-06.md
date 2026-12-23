@@ -1,8 +1,8 @@
 # Session 6: end user, 2026-12-23
 
-- Participant: P6, software student at a coding school, builds games and automation; used Phantom and a Sui wallet in the past (00:28–01:01); how we met them: not stated on the recording
+- Participant: P6, software student at a coding school, builds games and automation; used Phantom and a Sui wallet in the past (00:28–01:01)
 - Recording: https://youtu.be/JviO7sxouds (6:59, Turkish, English subtitles: yes)
-- Consent: given on the recording at [00:02](https://youtu.be/JviO7sxouds?t=2) (reads the consent line, "I agree." at 00:14). He says his surname on the recording (00:17); it is not used here.
+- Consent: given on the recording at [00:02](https://youtu.be/JviO7sxouds?t=2) (reads the consent line, "I agree." at 00:14). The participant says their surname on the recording (00:17); it is not used here.
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) in a browser PDF viewer; own machine: not verified
 
 ## What they did
@@ -10,7 +10,7 @@
 - [01:36](https://youtu.be/JviO7sxouds?t=96) Q1: "it looks like AI slop, but at a glance it seems okay. It makes you want to hit Claim right away." (01:46–01:59)
 - [01:59](https://youtu.be/JviO7sxouds?t=119) Q2: no spoken answer between 01:59 and 02:36 (no subtitle; slide on screen at 02:10).
 - [02:36](https://youtu.be/JviO7sxouds?t=156) Q3: would not sign, pointed at "Account merge detected"; understood that "it all goes to the attacker" only on the explanation slide (03:13).
-- [04:00](https://youtu.be/JviO7sxouds?t=240) Q5 and Q7: would install and recommend, explained it in his own words (05:57–06:54).
+- [04:00](https://youtu.be/JviO7sxouds?t=240) Q5 and Q7: would install and recommend, explained it in their own words (05:57–06:54).
 
 ## Answers by hypothesis
 

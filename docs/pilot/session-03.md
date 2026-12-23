@@ -1,8 +1,8 @@
 # Session 3: end user, 2026-12-22
 
-- Participant: P3, software developer at a company; used crypto (looked at things on an exchange) years ago and stopped (00:32–00:50); how we met them: not stated on the recording
+- Participant: P3, software developer at a company; used crypto (looked at things on an exchange) years ago and stopped (00:32–00:50)
 - Recording: https://youtu.be/CTlTZTWzKlU (4:37, Turkish, English subtitles: yes)
-- Consent: given on the recording at [00:10](https://youtu.be/CTlTZTWzKlU?t=10) (reads the full consent line, "I agree to this." at 00:22). He then says the date as "22 December 2027" (00:23), a slip; the file and session are 2026-12-22.
+- Consent: given on the recording at [00:10](https://youtu.be/CTlTZTWzKlU?t=10) (reads the full consent line, "I agree to this." at 00:22).
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) on a Mac in Preview; own machine: not verified
 
 ## What they did

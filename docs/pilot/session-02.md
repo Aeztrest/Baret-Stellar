@@ -1,6 +1,6 @@
 # Session 2: end user, 2026-12-22
 
-- Participant: P2, systems and network specialist; used crypto briefly to pay a foreign company, never scammed (00:35–00:47); how we met them: not stated on the recording
+- Participant: P2, systems and network specialist; used crypto briefly to pay a foreign company, never scammed (00:35–00:47)
 - Recording: https://youtu.be/IlFrfeSrah8 (3:33, Turkish, English subtitles: yes)
 - Consent: given on the recording at [00:17](https://youtu.be/IlFrfeSrah8?t=17) (reads the full consent line, "I agree to this." at 00:30)
 - Setup: no install; 14-slide pilot deck (PDF of screenshots) on a Mac in Preview; own machine: not verified
@@ -8,7 +8,7 @@
 ## What they did
 - [00:59](https://youtu.be/IlFrfeSrah8?t=59) Q1, fake ClaimHub page: "the page isn't trustworthy at all. It's obvious it was made by an AI with 2–3 prompts" and noted the short deadline.
 - [01:15](https://youtu.be/IlFrfeSrah8?t=75) Q2: "Even if it doesn't feel trustworthy, I might go ahead and press it. I'm curious what happens next."
-- [01:25](https://youtu.be/IlFrfeSrah8?t=85) Q3, Blocked screen: read it as rejected by his policies, would stop.
+- [01:25](https://youtu.be/IlFrfeSrah8?t=85) Q3, Blocked screen: read it as rejected by the participant's policies, would stop.
 - [02:03](https://youtu.be/IlFrfeSrah8?t=123) Q4, Caution screen: "It scared me. It didn't really reassure me ... But I'd still keep going." (02:22–02:28)
 - [03:06](https://youtu.be/IlFrfeSrah8?t=186) Q7: knows no one deep into crypto to recommend it to; would show the deck to someone who was.
 
