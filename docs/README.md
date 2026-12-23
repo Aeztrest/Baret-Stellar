@@ -47,6 +47,7 @@ Durum sözlüğü (özellikle `implementation-status.md`'de): ✅ uygulanmış �
 | [`release-notes-protocol-30.md`](./release-notes-protocol-30.md) | SOW2 D1 kanıtı: protocol 30 kırılması, SDK yükseltmesi, test koşusu | EN |
 | [`store-submission.md`](./store-submission.md) | Chrome Web Store / Firefox AMO gönderim listesi, izin gerekçeleri, liste metni | TR |
 | [`pilot-templates.md`](./pilot-templates.md) | SOW2 D3 şablonları: onay metni, oturum notu (H1–H9), read-out, 30 günlük rapor | EN |
+| [`pilot/readout.md`](./pilot/readout.md) | SOW2 D3 pilot read-out ve 10 oturum notu (oturumlar: [1](./pilot/session-01.md) [2](./pilot/session-02.md) [3](./pilot/session-03.md) [4](./pilot/session-04.md) [5](./pilot/session-05.md) [6](./pilot/session-06.md) [7](./pilot/session-07.md) [8](./pilot/session-08.md) [9](./pilot/session-09.md) [10](./pilot/session-10.md)), YouTube linkleriyle | EN |
 | [`extension-architecture.md`](./extension-architecture.md) | Eklenti yüzeyleri, mesajlar, DB, kripto, build | EN |
 | [`x402-defense.md`](./x402-defense.md) | x402 protokolü, saldırı matrisi, attestation, zincir üstü alt anahtar | EN |
 | [`policy-dsl.md`](./policy-dsl.md) | `GuardPolicy` şeması ve nerede uygulandığı | EN |
